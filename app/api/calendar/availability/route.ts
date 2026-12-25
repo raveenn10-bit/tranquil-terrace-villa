@@ -14,6 +14,7 @@ export async function GET(request: Request) {
     return Response.json({
       villa: availability.villa,
       blockedDates: availability.blockedDates,
+      dayVisits: availability.dayVisits,
       bookedRanges: availability.bookedRanges.map(({ start, end }) => ({ start, end, source: "Reserved" })),
       lastUpdated: availability.lastUpdated,
     }, {

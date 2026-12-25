@@ -169,8 +169,8 @@ html, body {
     
     /* Luxury card styling */
     background: #FFFFFF !important;
-    border: 1px solid rgba(200, 164, 93, 0.22) !important;
-    box-shadow: 0 12px 36px rgba(20, 22, 21, 0.06), 0 2px 6px rgba(20, 22, 21, 0.03) !important;
+    border: 1px solid rgba(138, 90, 0, 0.22) !important;
+    box-shadow: 0 12px 36px rgba(42, 27, 46, 0.06), 0 2px 6px rgba(42, 27, 46, 0.03) !important;
     
     /* Perfect Center Alignment for Card Content */
     text-align: center !important;
@@ -298,10 +298,10 @@ html, body {
   .villa-facts li {
     font-size: 0.8rem !important;
     padding: 4px 10px !important;
-    background: #F8F5F0 !important;
-    border: 1px solid rgba(200, 164, 93, 0.2) !important;
+    background: #fffaec !important;
+    border: 1px solid rgba(138, 90, 0, 0.2) !important;
     border-radius: 100px !important;
-    color: #4A4E49 !important;
+    color: #4a3a4f !important;
   }
 
   .meta-villa-rates {
@@ -356,17 +356,17 @@ html, body {
 
   .booking-cat-title {
     font-size: 1.15rem !important;
-    font-family: var(--font-editorial, 'Cormorant Garamond', serif) !important;
-    color: #141615 !important;
+    font-family: var(--font-editorial, "Yeseva One", serif) !important;
+    color: #2a1b2e !important;
     gap: 8px !important;
     margin: 0 0 16px !important;
     padding-bottom: 10px !important;
-    border-bottom: 1px solid rgba(200, 164, 93, 0.25) !important;
+    border-bottom: 1px solid rgba(138, 90, 0, 0.25) !important;
     width: 100% !important;
   }
 
   .booking-cat-bullet {
-    color: #C8A45D !important;
+    color: #8a5a00 !important;
   }
 
   .booking-amenity-list {
@@ -384,7 +384,7 @@ html, body {
     justify-content: space-between !important;
     gap: 10px !important;
     padding: 7px 0 !important;
-    border-bottom: 1px dashed rgba(52, 53, 47, 0.09) !important;
+    border-bottom: 1px dashed rgba(42, 27, 46, 0.09) !important;
     font-size: 0.85rem !important;
     line-height: 1.4 !important;
     text-align: left !important;
@@ -393,7 +393,7 @@ html, body {
   /* Packages (.luxury-package-card) */
   .luxury-package-card {
     padding: 26px 20px !important;
-    border: 1px solid rgba(200, 164, 93, 0.3) !important;
+    border: 1px solid rgba(138, 90, 0, 0.3) !important;
     /* Fix: use flex-start so content stacks tight — no big empty gap */
     justify-content: flex-start !important;
     gap: 0 !important;
@@ -414,16 +414,16 @@ html, body {
     letter-spacing: 0.12em !important;
     padding: 4px 12px !important;
     border-radius: 100px !important;
-    background: #F8F5F0 !important;
-    color: #8C703B !important;
-    border: 1px solid rgba(200, 164, 93, 0.3) !important;
+    background: #fffaec !important;
+    color: #7a4e00 !important;
+    border: 1px solid rgba(138, 90, 0, 0.3) !important;
     margin-bottom: 10px !important;
   }
 
   .pkg-card-title {
-    font-family: var(--font-editorial, 'Cormorant Garamond', serif) !important;
+    font-family: var(--font-editorial, "Yeseva One", serif) !important;
     font-size: 1.65rem !important;
-    color: #141615 !important;
+    color: #2a1b2e !important;
     margin: 0 0 8px !important;
   }
 
@@ -439,13 +439,13 @@ html, body {
     font-size: 0.72rem !important;
     padding: 3px 8px !important;
     border-radius: 100px !important;
-    background: rgba(200, 164, 93, 0.1) !important;
-    color: #8C703B !important;
+    background: rgba(138, 90, 0, 0.1) !important;
+    color: #7a4e00 !important;
   }
 
   .pkg-card-usd {
     font-size: 0.76rem !important;
-    color: #6C726B !important;
+    color: #5b4a60 !important;
     margin-bottom: 12px !important;
   }
 
@@ -552,9 +552,9 @@ html, body {
 
   .pkg-amenities-list li {
     font-size: 0.82rem !important;
-    color: #4A4E49 !important;
+    color: #4a3a4f !important;
     padding: 6px 0 !important;
-    border-bottom: 1px dashed rgba(20, 22, 21, 0.06) !important;
+    border-bottom: 1px dashed rgba(42, 27, 46, 0.06) !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -576,7 +576,7 @@ html, body {
 
   /* Celebration Packages (.special-offer-card) */
   .special-offer-card {
-    border: 1px solid rgba(200, 164, 93, 0.3) !important;
+    border: 1px solid rgba(138, 90, 0, 0.3) !important;
   }
 
   .offer-tag {
@@ -588,31 +588,31 @@ html, body {
     letter-spacing: 0.12em !important;
     padding: 4px 12px !important;
     border-radius: 100px !important;
-    background: rgba(20, 22, 21, 0.82) !important;
+    background: rgba(42, 27, 46, 0.82) !important;
     backdrop-filter: blur(6px) !important;
-    color: #F8F5F0 !important;
+    color: #fffaec !important;
     border: 1px solid rgba(255, 255, 255, 0.2) !important;
     white-space: nowrap !important;
     z-index: 2 !important;
   }
 
   .offer-card-body h3 {
-    font-family: var(--font-editorial, 'Cormorant Garamond', serif) !important;
+    font-family: var(--font-editorial, "Yeseva One", serif) !important;
     font-size: 1.5rem !important;
-    color: #141615 !important;
+    color: #2a1b2e !important;
     margin: 0 0 6px !important;
   }
 
   .offer-highlight-text {
     font-size: 0.84rem !important;
-    color: #C17C60 !important;
+    color: #7a2a1f !important;
     font-weight: 600 !important;
     margin-bottom: 10px !important;
   }
 
   .offer-desc {
     font-size: 0.84rem !important;
-    color: #6C726B !important;
+    color: #5b4a60 !important;
     line-height: 1.6 !important;
     margin-bottom: 14px !important;
   }
@@ -628,9 +628,9 @@ html, body {
   .offer-features span {
     font-size: 0.74rem !important;
     padding: 3px 8px !important;
-    background: #F8F5F0 !important;
+    background: #fffaec !important;
     border-radius: 100px !important;
-    color: #4A4E49 !important;
+    color: #4a3a4f !important;
   }
 
   .offer-cta-link,
@@ -646,26 +646,26 @@ html, body {
 
   /* Signature Experiences (.experience-marquee-card) */
   .experience-marquee-card {
-    border: 1px solid rgba(200, 164, 93, 0.25) !important;
+    border: 1px solid rgba(138, 90, 0, 0.25) !important;
   }
 
   .card-number {
     font-size: 0.7rem !important;
     letter-spacing: 0.12em !important;
-    color: #8C703B !important;
+    color: #7a4e00 !important;
     margin-bottom: 6px !important;
   }
 
   .card-body h3 {
-    font-family: var(--font-editorial, 'Cormorant Garamond', serif) !important;
+    font-family: var(--font-editorial, "Yeseva One", serif) !important;
     font-size: 1.55rem !important;
-    color: #141615 !important;
+    color: #2a1b2e !important;
     margin: 0 0 8px !important;
   }
 
   .card-body p {
     font-size: 0.86rem !important;
-    color: #6C726B !important;
+    color: #5b4a60 !important;
     line-height: 1.6 !important;
   }
 
@@ -708,7 +708,7 @@ html, body {
     transform: translateX(-50%) !important;
     width: 86% !important;
     text-align: center !important;
-    background: rgba(20, 22, 21, 0.76) !important;
+    background: rgba(42, 27, 46, 0.76) !important;
     backdrop-filter: blur(8px) !important;
     -webkit-backdrop-filter: blur(8px) !important;
     color: #FFFFFF !important;
@@ -729,7 +729,7 @@ html, body {
 
   .meta-review-stars,
   .review-stars {
-    color: #C8A45D !important;
+    color: #8a5a00 !important;
     font-size: 1.15rem !important;
     letter-spacing: 2px !important;
     display: flex !important;
@@ -741,7 +741,7 @@ html, body {
   .review-marquee-card p {
     font-size: 0.92rem !important;
     line-height: 1.65 !important;
-    color: #4A4E49 !important;
+    color: #4a3a4f !important;
     font-style: italic !important;
     text-align: center !important;
     margin: 0 0 16px !important;
@@ -764,7 +764,7 @@ html, body {
   .meta-review-author-name,
   .author-name {
     font-weight: 600 !important;
-    color: #141615 !important;
+    color: #2a1b2e !important;
     font-size: 0.88rem !important;
     display: block !important;
   }
@@ -772,7 +772,7 @@ html, body {
   .meta-review-author-country,
   .author-date {
     font-size: 0.74rem !important;
-    color: #8C703B !important;
+    color: #7a4e00 !important;
     display: block !important;
   }
 
@@ -783,32 +783,32 @@ html, body {
   }
 
   .guide-grid > article > span {
-    font-family: var(--font-editorial, 'Cormorant Garamond', serif) !important;
+    font-family: var(--font-editorial, "Yeseva One", serif) !important;
     font-size: 2.2rem !important;
     font-weight: 700 !important;
-    color: #C8A45D !important;
+    color: #8a5a00 !important;
     display: block !important;
     margin-bottom: 8px !important;
     text-align: center !important;
   }
 
   .guide-grid > article h3 {
-    font-family: var(--font-editorial, 'Cormorant Garamond', serif) !important;
+    font-family: var(--font-editorial, "Yeseva One", serif) !important;
     font-size: 1.55rem !important;
-    color: #141615 !important;
+    color: #2a1b2e !important;
     margin: 0 0 10px !important;
   }
 
   .guide-grid > article p {
     font-size: 0.88rem !important;
-    color: #6C726B !important;
+    color: #5b4a60 !important;
     line-height: 1.65 !important;
     margin: 0 0 16px !important;
   }
 
   .guide-grid > article .text-link {
     font-size: 0.84rem !important;
-    color: #C17C60 !important;
+    color: #7a2a1f !important;
     font-weight: 600 !important;
   }
 
@@ -839,7 +839,7 @@ html, body {
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    background: rgba(20, 22, 21, 0.45) !important;
+    background: rgba(42, 27, 46, 0.45) !important;
     opacity: 0 !important;
     transition: opacity 0.3s ease !important;
     border-radius: 22px !important;
@@ -868,7 +868,7 @@ html, body {
     width: 6px !important;
     height: 6px !important;
     border-radius: 50% !important;
-    background: rgba(200, 164, 93, 0.3) !important;
+    background: rgba(138, 90, 0, 0.3) !important;
     transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
     cursor: pointer !important;
     border: none !important;
@@ -880,8 +880,8 @@ html, body {
   .carousel-dot.active {
     width: 22px !important;
     border-radius: 4px !important;
-    background: #C8A45D !important;
-    box-shadow: 0 0 10px rgba(200, 164, 93, 0.55) !important;
+    background: #8a5a00 !important;
+    box-shadow: 0 0 10px rgba(138, 90, 0, 0.55) !important;
   }
 }
 
@@ -964,29 +964,29 @@ html, body {
 .meta-review-card blockquote,
 .review-marquee-card blockquote,
 .meta-review-quote {
-  color: #1C1E1D !important;
-  font-family: var(--font-editorial, 'Cormorant Garamond', Georgia, serif) !important;
+  color: #2a1b2e !important;
+  font-family: var(--font-editorial, "Yeseva One", Georgia, serif) !important;
   font-size: 1.15rem !important;
   line-height: 1.6 !important;
   font-style: italic !important;
 }
 .review-marquee-card .avatar,
 .meta-review-avatar {
-  background: rgba(200, 164, 93, 0.15) !important;
-  color: #8C703B !important;
-  border: 1px solid rgba(200, 164, 93, 0.35) !important;
+  background: rgba(138, 90, 0, 0.15) !important;
+  color: #7a4e00 !important;
+  border: 1px solid rgba(138, 90, 0, 0.35) !important;
 }
 .review-marquee-card .review-stars,
 .meta-review-stars {
-  color: #C8A45D !important;
+  color: #8a5a00 !important;
 }
 .review-author-row strong,
 .meta-review-author-info strong {
-  color: #141615 !important;
+  color: #2a1b2e !important;
 }
 .review-author-row small,
 .meta-review-author-info small {
-  color: #8C703B !important;
+  color: #7a4e00 !important;
 }
 
 
@@ -1057,6 +1057,6 @@ html, body {
     font-size: 0.84rem !important;
     line-height: 1.6 !important;
     text-align: left !important;
-    color: #4A4E49 !important;
+    color: #4a3a4f !important;
   }
 }

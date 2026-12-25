@@ -5,10 +5,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link rel="dns-prefetch" href="https://fonts.googleapis.com"/>
   <link rel="dns-prefetch" href="https://fonts.gstatic.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=Mulish:wght@400;600;700&family=Yeseva+One&display=swap" rel="stylesheet"/>
   <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-  <meta content="#141615" name="theme-color"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta content="#ffffff" name="theme-color"/>
   <title>Tranquil Terrace Galle | Luxury Private Pool Villas</title>
   <meta name="description" content="Discover Tranquil Terrace Galle, a romantic private pool villa getaway in Karapitiya with couples’ day-out packages, luxury stays and direct booking."/>
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
@@ -28,8 +28,8 @@
   <meta name="twitter:description" content="Discover Tranquil Terrace Galle, a romantic private pool villa getaway in Karapitiya with couples’ day-out packages, luxury stays and direct booking."/>
   <meta name="twitter:image" content="https://www.tranquilterracegalle.com/assets/villa-0.webp"/>
   <!-- Core & Redesign Stylesheets -->
-  <link rel="preload" as="image" href="videos/hero-poster.webp"/>
-  <link href="style.css" rel="stylesheet"/>
+  <link rel="preload" as="image" href="videos/hero-poster-portrait.webp" media="(max-width: 760px)"/>
+  <link rel="preload" as="image" href="videos/hero-poster.webp" media="(min-width: 761px)"/>
   <!-- Favicons & Mobile Web App Metadata -->
   <link rel="icon" href="/favicon.ico?v=20261101" sizes="any"/>
   <link rel="shortcut icon" href="/favicon.ico?v=20261101"/>
@@ -41,15 +41,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=20261101"/>
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261101"/>
   <link rel="manifest" href="/site.webmanifest"/>
-  <link href="booking.css" rel="stylesheet"/>
-  <link href="motion.css" rel="stylesheet"/>
-  <link href="cinematic-3d.css" rel="stylesheet"/>
-  <link href="meta-redesign.css" rel="stylesheet"/>
   
-  <link href="whatsapp-booking.css" rel="stylesheet"/>
-  <link href="tranquil-sand-theme.css" rel="stylesheet"/>
-  <link href="mobile-carousels.css" rel="stylesheet"/>
-  <link rel="stylesheet" href="sticky-nav.css"/>
   <meta name="geo.region" content="LK-3"/>
   <meta name="geo.placename" content="Karapitiya, Galle, Sri Lanka"/>
   <meta name="geo.position" content="6.0750215;80.2264243"/>
@@ -419,1646 +411,235 @@
   ]
 }
   </script>
+  <link href="shell.css" rel="stylesheet"/>
+  <link href="home.css" rel="stylesheet"/>
+  <link href="footer.css" rel="stylesheet"/>
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="page-home" id="top">
-  <a class="skip" href="#main">Skip to content</a>
-
-<header class="taru-header luxury-hotel-header" id="site-header">
-  <div class="luxury-header-grid">
-    <!-- 1. LEFT MENU (Desktop) -->
-    <nav class="luxury-nav luxury-nav-left" aria-label="Main menu left">
-      <ul class="luxury-menu-list">
-        <li><a class="luxury-nav-link active" href="index.html" aria-current="page">HOME</a></li>
-        <li><a class="luxury-nav-link " href="villas.html" >OUR VILLAS</a></li>
-        <li><a class="luxury-nav-link" href="index.html#packages">PACKAGES</a></li>
-        <li><a class="luxury-nav-link " href="gallery.html" >GALLERY</a></li>
-      </ul>
-    </nav>
-
-    <!-- 2. MOBILE HAMBURGER BUTTON (Mobile only) -->
-    <div class="luxury-mobile-burger-wrap">
-      <button class="luxury-burger-btn" id="luxury-burger-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="luxury-mobile-drawer">
-        <span class="burger-line line-1"></span>
-        <span class="burger-line line-2"></span>
-        <span class="burger-line line-3"></span>
-      </button>
-    </div>
-
-    <!-- 3. CENTER EMBLEM / CREST -->
-    <div class="luxury-brand-center">
-      <a class="luxury-crest-link" href="index.html" aria-label="Tranquil Terrace Galle — Private Villa">
-        <img class="luxury-crest-svg official-brand-logo" src="/assets/tranquil-terrace-logo.webp?v=20261101" alt="Tranquil Terrace" width="422" height="150" decoding="async" style="width:clamp(96px,12vw,140px)!important;max-width:140px!important;height:auto!important;max-height:78px!important;object-fit:contain;"/>
-      </a>
-    </div>
-
-    <!-- 4. RIGHT MENU (Desktop) -->
-    <nav class="luxury-nav luxury-nav-right" aria-label="Main menu right">
-      <ul class="luxury-menu-list">
-        <li><a class="luxury-nav-link " href="experiences.html" >ABOUT</a></li>
-        <li><a class="luxury-nav-link" href="index.html#faq">FAQ</a></li>
-        <li><a class="luxury-nav-link " href="contact.html" >CONTACT</a></li>
-        <li><a class="luxury-nav-link luxury-book-link" href="#booking-card" data-book="" aria-label="Book your escape">BOOK NOW</a></li>
-      </ul>
-
-      <span class="luxury-nav-sep" aria-hidden="true">|</span>
-
-      <div class="luxury-currency-toggle currency-toggle" role="group" aria-label="Currency toggle">
-        <button type="button" class="luxury-curr-btn active" data-curr="LKR" aria-pressed="true">LKR</button>
-        <span class="luxury-curr-slash">/</span>
-        <button type="button" class="luxury-curr-btn" data-curr="USD" aria-pressed="false">USD</button>
-      </div>
-
-      <span class="luxury-nav-sep luxury-nav-sep-status" aria-hidden="true">|</span>
-
-      <div class="luxury-nav-status" aria-label="Location and weather: 29 degrees Celsius in Galle">
-        <span class="status-sun" aria-hidden="true">☀</span>
-        <span class="status-text">29°C GALLE</span>
-      </div>
-    </nav>
-
-    <!-- 5. MOBILE BOOK BUTTON (Mobile only) -->
-    <div class="luxury-mobile-book-wrap">
-      <a class="luxury-mobile-book-btn" href="#booking-card" data-book="" aria-label="Book your escape">
-        <span>BOOK</span>
-      </a>
+  <a class="tv-skip" href="#main">Skip to content</a>
+<!-- tv-shell -->
+  <div class="tv-bar" role="banner">
+    <div class="tv-bar-in">
+      <a class="tv-logo" href="index.html" aria-label="Tranquil Terrace home"><img src="/assets/tranquil-terrace-logo.webp?v=20261101" alt="Tranquil Terrace" width="422" height="150"/></a>
+      <nav class="tv-nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="villas.html">Villas</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="experiences.html">Experiences</a>
+        <a href="explore-galle.html">Explore Galle</a>
+        <a href="contact.html">Contact</a>
+        <a class="tv-cta" href="#book">Book now</a>
+      </nav>
+      <button type="button" class="tv-burger" aria-label="Open menu" aria-expanded="false" aria-controls="tv-menu"><span></span><span></span></button>
     </div>
   </div>
-</header>
-
-<!-- MOBILE DRAWER / FULLSCREEN OVERLAY -->
-<div class="luxury-mobile-drawer" id="luxury-mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true">
-  <div class="drawer-scroller">
-    <!-- Top Bar with Close Button -->
-    <div class="drawer-top-bar">
-      <span class="drawer-eyebrow">TRANQUIL TERRACE · GALLE</span>
-      <button class="drawer-close-btn" id="luxury-drawer-close" aria-label="Close navigation menu">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-
-    <!-- Centered Mini Crest -->
-    <div class="drawer-crest-center">
-      <a href="index.html" aria-label="Tranquil Terrace Galle home" class="drawer-crest-link">
-        <img class="luxury-crest-svg official-brand-logo" src="/assets/tranquil-terrace-logo.webp?v=20261101" alt="Tranquil Terrace" width="422" height="150" decoding="async" style="width:clamp(96px,12vw,140px)!important;max-width:140px!important;height:auto!important;max-height:78px!important;object-fit:contain;"/>
-      </a>
-    </div>
-
-    <!-- Centered Navigation Links with Thin Dividers -->
-    <nav class="drawer-nav-menu" aria-label="Mobile menu links">
-      <ul class="drawer-links-list">
-        <li style="--stagger: 1;"><a class="drawer-nav-link active" href="index.html" aria-current="page">HOME</a></li>
-        <li style="--stagger: 2;"><a class="drawer-nav-link " href="villas.html" >OUR VILLAS</a></li>
-        <li style="--stagger: 3;" class="drawer-sub-item"><a class="drawer-nav-link drawer-nav-sub" href="villas.html#araliya">↳ Villa Araliya</a></li>
-        <li style="--stagger: 4;" class="drawer-sub-item"><a class="drawer-nav-link drawer-nav-sub" href="villas.html#olu">↳ Villa Olu</a></li>
-        <li style="--stagger: 5;"><a class="drawer-nav-link " href="gallery.html" >GALLERY</a></li>
-        <li style="--stagger: 6;"><a class="drawer-nav-link" href="index.html#packages">PACKAGES &amp; BOOKING</a></li>
-        <li style="--stagger: 7;"><a class="drawer-nav-link " href="experiences.html" >ABOUT / EXPERIENCES</a></li>
-        <li style="--stagger: 8;"><a class="drawer-nav-link" href="index.html#faq">FAQ</a></li>
-        <li style="--stagger: 9;"><a class="drawer-nav-link " href="contact.html" >CONTACT</a></li>
-      </ul>
+  <div class="tv-menu" id="tv-menu">
+    <nav aria-label="Phone menu">
+      <a href="index.html" aria-current="page" style="--i:0">Home</a>
+      <a href="villas.html" style="--i:1">Villas</a>
+      <a href="gallery.html" style="--i:2">Gallery</a>
+      <a href="experiences.html" style="--i:3">Experiences</a>
+      <a href="explore-galle.html" style="--i:4">Explore Galle</a>
+      <a href="contact.html" style="--i:5">Contact</a>
+      <a href="index.html#faq" style="--i:6">Questions</a>
     </nav>
-
-    <!-- Drawer Actions & CTA -->
-    <div class="drawer-footer-actions" style="--stagger: 10;">
-      <a class="drawer-book-cta" href="#booking-card" data-book="" aria-label="Book your stay at Tranquil Terrace">
-        <span>BOOK YOUR STAY</span>
-        <span class="cta-arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <!-- Currency & Weather Row in Drawer -->
-      <div class="drawer-meta-row">
-        <div class="luxury-currency-toggle currency-toggle drawer-curr-toggle" role="group" aria-label="Mobile currency selector">
-          <button type="button" class="luxury-curr-btn active" data-curr="LKR" aria-pressed="true">LKR</button>
-          <span class="luxury-curr-slash">/</span>
-          <button type="button" class="luxury-curr-btn" data-curr="USD" aria-pressed="false">USD</button>
-        </div>
-        <span class="drawer-meta-dot">·</span>
-        <span class="drawer-weather">☀ 29°C GALLE</span>
-      </div>
-
-      <!-- Quick Contact Links -->
-      <div class="drawer-direct-contacts">
-        <a href="tel:+94770682366" class="drawer-contact-tel">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <span>+94 77 068 2366</span>
-        </a>
-        <a href="https://wa.me/94770682366" target="_blank" rel="noopener" class="drawer-contact-wa" data-whatsapp-book="" aria-label="WhatsApp Concierge">
-          <svg class="official-wa-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path fill="#25D366" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.63C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2Z"/>
-            <path fill="#FFFFFF" fill-rule="evenodd" d="M17.51 14.38C17.21 14.23 15.74 13.51 15.47 13.41C15.19 13.31 15 13.26 14.8 13.56C14.6 13.86 14.04 14.52 13.86 14.72C13.69 14.92 13.52 14.94 13.22 14.79C12.92 14.64 11.96 14.33 10.82 13.31C9.94 12.52 9.34 11.55 9.17 11.25C9 10.95 9.15 10.79 9.3 10.64C9.43 10.51 9.6 10.29 9.75 10.12C9.9 9.94 9.95 9.82 10.05 9.62C10.15 9.42 10.1 9.24 10.02 9.09C9.95 8.94 9.35 7.47 9.1 6.86C8.86 6.27 8.61 6.35 8.43 6.34C8.26 6.33 8.06 6.33 7.86 6.33C7.66 6.33 7.34 6.41 7.06 6.71C6.79 7.01 6.02 7.73 6.02 9.19C6.02 10.65 7.08 12.06 7.23 12.26C7.38 12.46 9.32 15.46 12.3 16.74C13.01 17.05 13.57 17.23 14 17.37C14.71 17.6 15.36 17.57 15.87 17.49C16.44 17.4 17.63 16.77 17.88 16.06C18.13 15.36 18.13 14.75 18.05 14.63C17.98 14.5 17.81 14.43 17.51 14.28V14.38Z"/>
-          </svg>
-          <span>WhatsApp Concierge ↗</span>
-        </a>
-      </div>
+    <div class="tv-menu-foot">
+      <a href="#book">Book now</a>
+      <a href="https://wa.me/94770682366">WhatsApp +94 77 068 2366</a>
     </div>
   </div>
-</div><!-- /luxury-mobile-drawer -->
+<!-- /tv-shell -->
 
-<main id="main">
-    <!-- 3. Cinematic Hero Section with Real Video & Floating Booking Card -->
-    <section class="meta-hero" id="home">
-      <div class="meta-hero-video-wrap">
-        <video 
-          id="meta-hero-video"
-          class="meta-hero-video" 
-          autoplay 
-          muted 
-          loop 
-          playsinline 
-          webkit-playsinline
-          poster="videos/hero-poster.webp"
-          preload="none"
-          aria-hidden="true">
-          <source src="videos/hero-cinematic-portrait.mp4" type="video/mp4" media="(orientation: portrait) and (max-width: 1024px)"/>
-          <source src="videos/hero-cinematic-portrait.mp4" type="video/mp4" media="(max-width: 768px)"/>
+<main id="main" class="tv">
+  <section class="tv-hero" id="home">
+    <div class="tv-stage">
+      <div class="tv-screen">
+        <video autoplay muted loop playsinline preload="metadata" poster="videos/hero-poster.webp" aria-hidden="true">
+          <source src="videos/hero-cinematic-portrait.mp4" type="video/mp4" media="(max-width: 760px)"/>
           <source src="videos/hero-cinematic.mp4" type="video/mp4"/>
         </video>
-        <div class="meta-hero-overlay"></div>
       </div>
-
-      <div class="meta-hero-container">
-        <!-- Hero Centered Luxury Content -->
-        <div class="meta-hero-copy">
-          <span class="meta-eyebrow">
-            <span class="sparkle">✦</span> PRIVATE POOL VILLAS IN KARAPITIYA, GALLE
-          </span>
-          <h1 class="meta-hero-title">Tranquil Terrace Villa —<br/><em>Private Pool Villas in Galle</em></h1>
-          <p class="meta-hero-desc">Welcome to Tranquil Terrace Villa in Karapitiya, Galle. Designed as an intimate couples villa retreat, Villa Araliya and Villa Olu each feature one king bedroom suite, private bathroom, and secluded plunge pool for up to two guests.</p>
-          </div>
+      <div class="tv-hero-text">
+        <h1 data-words>Two villas in Galle. Choose the one that's yours.</h1>
+        <p data-fade="up" style="--d:8">A private pool villa for two in Karapitiya. The pool and the terrace are only yours.</p>
       </div>
-    </section>
-
-    <!-- 4. Booking.com Style Luxury Horizontal Booking Search Strip & Sub-navigation Tabs -->
-    <section class="meta-search-strip-section" id="booking-strip" aria-label="Find availability and dates">
-      <div id="booking-card" style="position: absolute; top: -100px; left: 0;"></div>
-      <div class="meta-search-strip-container">
-        <form class="meta-search-strip-bar" id="meta-horizontal-search-form">
-          <!-- Segment 1: VILLA -->
-          <div class="search-strip-segment search-strip-villa">
-            <div class="search-strip-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/>
-              </svg>
-            </div>
-            <div class="search-strip-content">
-              <label for="strip-villa-select" class="search-strip-label">CHOOSE VILLA</label>
-              <select id="strip-villa-select" class="search-strip-select" name="villa">
-                <option value="Villa Araliya" selected>Villa Araliya</option>
-                <option value="Villa Olu">Villa Olu</option>
-                <option value="Both Villas">Both Villas</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Divider -->
-          <div class="search-strip-divider" aria-hidden="true"></div>
-
-          <!-- Segment 2: DATES & PACKAGE -->
-          <div class="search-strip-segment search-strip-package">
-            <div class="search-strip-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                <line x1="16" y1="2" x2="16" y2="6"/>
-                <line x1="8" y1="2" x2="8" y2="6"/>
-                <line x1="3" y1="10" x2="21" y2="10"/>
-              </svg>
-            </div>
-            <div class="search-strip-content">
-              <label for="strip-date-input" class="search-strip-label">STAY DATES / PACKAGE</label>
-              <div class="search-strip-inputs-row">
-                <input type="date" id="strip-date-input" class="search-strip-date" name="checkin" aria-label="Arrival date"/>
-                <select id="strip-package-select" class="search-strip-select" name="package">
-                  <option value="day-package">Day Package</option>
-                  <option value="night-package">Night Package</option>
-                  <option value="day-night-package" selected>Day &amp; Night Package</option>
-                  <option value="custom-dates">Custom Dates</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <!-- Divider -->
-          <div class="search-strip-divider" aria-hidden="true"></div>
-
-          <!-- Segment 3: GUESTS -->
-          <div class="search-strip-segment search-strip-guests">
-            <div class="search-strip-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                <circle cx="12" cy="7" r="4"/>
-              </svg>
-            </div>
-            <div class="search-strip-content">
-              <label for="strip-guest-select" class="search-strip-label">GUESTS</label>
-              <select id="strip-guest-select" class="search-strip-select" name="guests">
-                <option value="2" selected>2 Guests</option>
-                <option value="1">1 Guest</option>
-                <option value="4">4 Guests (Both Villas)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Segment 4: CTA BUTTON -->
-          <div class="search-strip-action">
-            <button type="submit" class="search-strip-cta-btn" id="strip-submit-btn">
-              <span>Check Availability &amp; Book ↗</span>
-            </button>
-          </div>
-        </form>
-
-        <!-- Sub-navigation Jump Tabs -->
-        <nav class="meta-subnav-strip" aria-label="Quick page navigation">
-          <ul class="meta-subnav-list">
-            <li><a href="#amenities" class="meta-subnav-link">Overview</a></li>
-            <li class="meta-subnav-sep">·</li>
-            <li><a href="#villas" class="meta-subnav-link">The Villas</a></li>
-            <li class="meta-subnav-sep">·</li>
-            <li><a href="#calendar" class="meta-subnav-link"><span class="live-dot-pulse"></span> Availability Calendar</a></li>
-            <li class="meta-subnav-sep">·</li>
-            <li><a href="#packages" class="meta-subnav-link">Packages &amp; Rates</a></li>
-            <li class="meta-subnav-sep">·</li>
-            <li><a href="#offers" class="meta-subnav-link">Special Offers</a></li>
-            <li class="meta-subnav-sep">·</li>
-            <li><a href="#reviews" class="meta-subnav-link">Guest Reviews (4.9★)</a></li>
-            <li class="meta-subnav-sep">·</li>
-            <li><a href="#location" class="meta-subnav-link">Location &amp; Map</a></li>
-          </ul>
-        </nav>
+      <div class="tv-card3d">
+        <button type="button" class="tv-pick a" data-villa-pick="Araliya" data-go><img src="assets/villa-0.webp" srcset="assets/villa-0-800.webp 800w, assets/villa-0.webp 1600w" sizes="58px" alt="" width="1600" height="1200" decoding="async"/><span><b>Araliya</b>From LKR 12,500</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="button" class="tv-pick o" data-villa-pick="Olu" data-go><img src="assets/villa-5.webp" alt="" width="781" height="1024" decoding="async"/><span><b>Olu</b>From LKR 13,500</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
-    </section>
+      <button type="button" class="tv-sound" aria-pressed="false" aria-label="Turn garden sound on">
+        <svg class="on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM16 9l5 6M21 9l-5 6"/></svg>
+        <svg class="off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      </button>
+    </div>
+  </section>
 
-    <!-- 4. Amenities Section ("Thoughtful, not excessive. Built for slow mornings.") -->
-        <!-- Curated Amenities Section (Booking.com Categorized Clean Luxury Layout) -->
-    <section class="meta-amenities-section booking-amenities-section" id="amenities">
-      <div class="meta-section-header-row">
-        <div>
-          <span class="meta-eyebrow">CURATED HOSPITALITY</span>
-          <h2 class="meta-section-title">
-            Thoughtful, not excessive.<br/>
-            <em>Built for slow mornings.</em>
-          </h2>
-        </div>
-        <p class="meta-section-sub">
-          Every villa is engineered for deep stillness, privacy, and tropical ease. Two private worlds with separate entrances, plunge pools, and curated luxury amenities.
-        </p>
-      </div>
+  <div class="tv-auto tv-photos" data-dir="left" role="region" aria-label="Photos of the villas" id="moments">
+    <div class="tv-track">
+        <ul class="tv-set">
+          <li><img src="assets/villa-2.webp" srcset="assets/villa-2-800.webp 800w, assets/villa-2.webp 1280w" sizes="(max-width: 760px) 80vw, 580px" alt="Turquoise pool behind frangipani branches" width="1280" height="960" loading="lazy" decoding="async"/></li>
+          <li><img src="assets/villa-1.webp" srcset="assets/villa-1-800.webp 800w, assets/villa-1.webp 1600w" sizes="(max-width: 760px) 80vw, 580px" alt="King bedroom with a timber ceiling" width="1600" height="1200" loading="lazy" decoding="async"/></li>
+          <li><img src="assets/villa-3-1200.webp" srcset="assets/villa-3-800.webp 800w, assets/villa-3-1200.webp 1200w" sizes="(max-width: 760px) 80vw, 580px" alt="Pool, daybed and frangipani tree" width="1600" height="2133" loading="lazy" decoding="async"/></li>
+          <li><img src="assets/villa-0.webp" srcset="assets/villa-0-800.webp 800w, assets/villa-0.webp 1600w" sizes="(max-width: 760px) 80vw, 580px" alt="Villa Araliya pool with the lit arch seat" width="1600" height="1200" loading="lazy" decoding="async"/></li>
+          <li><img src="assets/villa-4.webp" srcset="assets/villa-4-800.webp 800w, assets/villa-4.webp 1440w" sizes="(max-width: 760px) 80vw, 580px" alt="Floating breakfast in the pool" width="1440" height="1920" loading="lazy" decoding="async"/></li>
+          <li><img src="assets/villa-5.webp" alt="Villa Olu terrace and pool at night" width="781" height="1024" loading="lazy" decoding="async"/></li>
+        </ul>
+    </div>
+  </div>
 
-      <div class="booking-amenities-container">
-        <!-- Category 1: Villa & Sleeping Comfort -->
-        <div class="booking-amenity-cat">
-          <h3 class="booking-cat-title">
-            <span class="booking-cat-bullet">✦</span> Villa &amp; Sleeping Comfort
-          </h3>
-          <ul class="booking-amenity-list">
-            <li>
-              <span class="amenity-name">King-size luxury bed</span>
-              <span class="amenity-tag">400TC Egyptian cotton</span>
-            </li>
-            <li>
-              <span class="amenity-name">Whisper-quiet inverter AC</span>
-              <span class="amenity-tag">Climate control</span>
-            </li>
-            <li>
-              <span class="amenity-name">Ceiling fan &amp; ventilation</span>
-              <span class="amenity-tag">Tropical breeze</span>
-            </li>
-            <li>
-              <span class="amenity-name">Blackout curtains &amp; blinds</span>
-              <span class="amenity-tag">Restful sleep</span>
-            </li>
-            <li>
-              <span class="amenity-name">Private independent entrance</span>
-              <span class="amenity-tag">100% Private</span>
-            </li>
-            <li>
-              <span class="amenity-name">Wardrobe &amp; laptop safe</span>
-              <span class="amenity-tag">Secure storage</span>
-            </li>
-          </ul>
-        </div>
+  <section id="villas" aria-labelledby="tv-villas-title">
+    <div class="tv-intro">
+      <h2 id="tv-villas-title" data-words>Two flowers, two villas</h2>
+      <p class="tv-lead" data-fade="up">Araliya is the frangipani. Olu is the water lily. Each villa has its own pool, terrace and king bedroom.</p>
+    </div>
+    <div class="tv-duo">
+      <article class="tv-villa a" id="villa-araliya" data-fade="left">
+        <div class="tv-arch" data-depth><img src="assets/villa-0.webp" srcset="assets/villa-0-800.webp 800w, assets/villa-0.webp 1600w" sizes="(max-width: 760px) 46vw, 400px" alt="Villa Araliya: pool, linen sails and a lit arch seat" width="1600" height="1200" loading="lazy" decoding="async"/></div>
+        <h3>Araliya</h3>
+        <p>Frangipani courtyard, bright mornings</p>
+        <button type="button" class="tv-btn" data-villa-pick="Araliya" data-go aria-pressed="true" data-on="Selected" data-off="Choose Araliya">Selected</button>
+      </article>
+      <article class="tv-villa o" id="villa-olu" data-fade="right">
+        <div class="tv-arch" data-depth><img src="assets/villa-5.webp" alt="Villa Olu: glowing pool, rattan table and string lights at night" width="781" height="1024" loading="lazy" decoding="async"/></div>
+        <h3>Olu</h3>
+        <p>Newly built, glowing pool at night</p>
+        <button type="button" class="tv-btn" data-villa-pick="Olu" data-go aria-pressed="false" data-on="Selected" data-off="Choose Olu">Choose Olu</button>
+      </article>
+    </div>
+  </section>
 
-        <!-- Category 2: Private Plunge Pool & Garden -->
-        <div class="booking-amenity-cat">
-          <h3 class="booking-cat-title">
-            <span class="booking-cat-bullet">✦</span> Private Pool &amp; Outdoor
-          </h3>
-          <ul class="booking-amenity-list">
-            <li>
-              <span class="amenity-name">Private secluded plunge pool</span>
-              <span class="amenity-tag">Exclusive to villa</span>
-            </li>
-            <li>
-              <span class="amenity-name">Sun deck with loungers</span>
-              <span class="amenity-tag">Parasol &amp; towels</span>
-            </li>
-            <li>
-              <span class="amenity-name">Al fresco dining patio</span>
-              <span class="amenity-tag">Outdoor seating</span>
-            </li>
-            <li>
-              <span class="amenity-name">Tropical garden sanctuary</span>
-              <span class="amenity-tag">Cinnamon grove</span>
-            </li>
-            <li>
-              <span class="amenity-name">Evening ambient lighting</span>
-              <span class="amenity-tag">Warm mood glow</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Category 3: Dining & Refreshments -->
-        <div class="booking-amenity-cat">
-          <h3 class="booking-cat-title">
-            <span class="booking-cat-bullet">✦</span> Dining &amp; Refreshments
-          </h3>
-          <ul class="booking-amenity-list">
-            <li>
-              <span class="amenity-name">Refrigerator / minibar</span>
-              <span class="amenity-tag">Chilled refreshments</span>
-            </li>
-            <li>
-              <span class="amenity-name">Ceylon tea &amp; coffee station</span>
-              <span class="amenity-tag">Complimentary</span>
-            </li>
-            <li>
-              <span class="amenity-name">Electric kettle &amp; glassware</span>
-              <span class="amenity-tag">Cups, plates, cutlery</span>
-            </li>
-            <li>
-              <span class="amenity-name">Signature floating breakfast</span>
-              <span class="amenity-tag">On request</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Category 4: Bathroom & Wellness -->
-        <div class="booking-amenity-cat">
-          <h3 class="booking-cat-title">
-            <span class="booking-cat-bullet">✦</span> Bathroom &amp; Wellness
-          </h3>
-          <ul class="booking-amenity-list">
-            <li>
-              <span class="amenity-name">Private en-suite bathroom</span>
-              <span class="amenity-tag">Rainfall shower</span>
-            </li>
-            <li>
-              <span class="amenity-name">Organic botanical amenities</span>
-              <span class="amenity-tag">Eco-friendly</span>
-            </li>
-            <li>
-              <span class="amenity-name">Plush bath sheets &amp; pool towels</span>
-              <span class="amenity-tag">100% Cotton</span>
-            </li>
-            <li>
-              <span class="amenity-name">Hairdryer &amp; vanity mirror</span>
-              <span class="amenity-tag">Provided</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Category 5: Services & Connectivity -->
-        <div class="booking-amenity-cat">
-          <h3 class="booking-cat-title">
-            <span class="booking-cat-bullet">✦</span> Services &amp; Concierge
-          </h3>
-          <ul class="booking-amenity-list">
-            <li>
-              <span class="amenity-name">24/7 WhatsApp concierge</span>
-              <span class="amenity-tag">Direct team help</span>
-            </li>
-            <li>
-              <span class="amenity-name">Daily housekeeping</span>
-              <span class="amenity-tag">Included</span>
-            </li>
-            <li>
-              <span class="amenity-name">Free secure on-site parking</span>
-              <span class="amenity-tag">Private parking</span>
-            </li>
-            <li>
-              <span class="amenity-name">Galle Fort &amp; beach transfers</span>
-              <span class="amenity-tag">Concierge arranged</span>
-            </li>
-          </ul>
+  <section class="tv-book" id="book" data-villa="Araliya" aria-labelledby="tv-book-title">
+    <div class="tv-wash" aria-hidden="true"></div>
+    <div class="tv-wrap" id="booking-card">
+      <div class="tv-book-head" id="packages">
+        <h2 id="tv-book-title" aria-live="polite">Book Villa Araliya</h2>
+        <div class="tv-seg" role="group" aria-label="Villa">
+          <button type="button" data-villa-pick="Araliya" aria-pressed="true">Araliya</button>
+          <button type="button" data-villa-pick="Olu" aria-pressed="false">Olu</button>
         </div>
       </div>
-    </section>
-
-    <!-- 5. Villa Showcase Section ("Araliya & Olu. Sisters, not twins.") -->
-    <section class="meta-villas-section" id="villas">
-      <div class="meta-section-header-row">
-        <div>
-          <span class="meta-eyebrow">TWO DISTINCT WORLDS</span>
-          <h2 class="meta-section-title">
-            Araliya &amp; Olu.<br/>
-            <em>Sisters, not twins.</em>
-          </h2>
-        </div>
-        <p class="meta-section-sub">
-          Two separate private villas located on the same lush property. Each villa has its own king bedroom, private bathroom, and private plunge pool.
-        </p>
-      </div>
-
-      
-      <div class="meta-villas-grid">
-        <!-- VILLA ARALIYA (Original Heritage Villa · Daytime Plunge Pool) -->
-        <article class="meta-villa-card" id="villa-araliya">
-          <div class="meta-villa-media">
-            <div class="villa-gallery-track" aria-label="Villa Araliya Photo Gallery">
-              <div class="villa-gallery-slide">
-                <img 
-                  src="assets/villa-0.webp" 
-                  alt="Villa Araliya sun-drenched daytime plunge pool and colonial white facade" 
-                  class="meta-villa-img"
-                  loading="lazy"
-                  width="781"
-                  height="1024"
-                />
-              </div>
-              <div class="villa-gallery-slide">
-                <img 
-                  src="assets/villa-1.webp" 
-                  alt="Villa Araliya romantic king canopy suite" 
-                  class="meta-villa-img"
-                  loading="lazy"
-                  width="781"
-                  height="1024"
-                />
-              </div>
-              <div class="villa-gallery-slide">
-                <img 
-                  src="assets/villa-2.webp" 
-                  alt="Villa Araliya private sunlit veranda and tropical foliage" 
-                  class="meta-villa-img"
-                  loading="lazy"
-                  width="781"
-                  height="1024"
-                />
-              </div>
-              <div class="villa-gallery-slide">
-                <img 
-                  src="assets/villa-3.webp" 
-                  alt="Villa Araliya tranquil garden courtyard" 
-                  class="meta-villa-img"
-                  loading="lazy"
-                  width="781"
-                  height="1024"
-                />
-              </div>
-            </div>
-            <span class="meta-villa-badge">CLASSIC HERITAGE</span>
+      <div class="tv-book-grid" id="calendar">
+        <div class="tv-pkgs">
+          <div class="tv-pkgs" role="radiogroup" aria-label="Package">
+          <button type="button" class="tv-pkg" role="radio" aria-checked="false" data-pkg="day-package" data-fade="left" style="--d:0"><span><b>Day</b><small>10 AM to 3 PM</small><small>Lunch, welcome drink</small></span><strong>LKR 12,500</strong></button>
+          <button type="button" class="tv-pkg" role="radio" aria-checked="true" data-pkg="night-package" data-fade="left" style="--d:1"><span><b>Night</b><small>5 PM to 9 AM</small><small>Dinner, floating breakfast, welcome drink</small></span><strong>LKR 15,500</strong></button>
+          <button type="button" class="tv-pkg" role="radio" aria-checked="false" data-pkg="day-night-package" data-fade="left" style="--d:2"><span><b>Day &amp; Night</b><small>11 AM to 9 AM, or 5 PM to 3 PM</small><small>All meals, welcome drink</small></span><strong>LKR 26,000</strong></button>
           </div>
-          <div class="meta-villa-content">
-            <div class="meta-villa-header">
-              <h3>Villa Araliya</h3>
-              <div class="meta-villa-rates">
-                From <strong data-price-lkr="12500">LKR 12,500</strong> <small>/ stay</small>
-              </div>
-            </div>
-            <p class="meta-villa-desc">
-              The original sanctuary featuring an emerald daytime plunge pool, colonial-inspired architecture, peaceful garden veranda, and lush courtyard.
-            </p>
-
-            <div class="meta-villa-specs">
-              <div class="meta-villa-spec-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg>
-                <span>1 King Bedroom</span>
-              </div>
-              <div class="meta-villa-spec-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M2 12h20M2 16h20M2 20h20"/></svg>
-                <span>Private Plunge Pool</span>
-              </div>
-              <div class="meta-villa-spec-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/></svg>
-                <span>Private En-Suite</span>
-              </div>
-              <div class="meta-villa-spec-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-                <span>Up to 2 Guests</span>
-              </div>
-            </div>
-
-            <div class="meta-villa-actions">
-              <button type="button" class="meta-btn-villa-book" data-select-villa="Villa Araliya">
-                <span>Select Villa Araliya</span>
-                <span>↗</span>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <!-- VILLA OLU (Newly Built Contemporary Retreat · Illuminated Night Pool) -->
-        <article class="meta-villa-card" id="villa-olu">
-          <div class="meta-villa-media">
-            <div class="villa-gallery-track" aria-label="Villa Olu Photo Gallery">
-              <div class="villa-gallery-slide">
-                <img 
-                  src="images/villas/olu/olu-pool-night.jpg" 
-                  alt="Villa Olu illuminated nighttime plunge pool, patio umbrella and rattan chairs in Galle" 
-                  class="meta-villa-img"
-                  loading="lazy"
-                  width="781"
-                  height="1024"
-                />
-              </div>
-              <div class="villa-gallery-slide">
-                <img 
-                  src="assets/villa-2.webp" 
-                  alt="Villa Olu emerald private plunge pool and patio" 
-                  class="meta-villa-img"
-                  loading="lazy"
-                  width="781"
-                  height="1024"
-                />
-              </div>
-              <div class="villa-gallery-slide">
-                <img 
-                  src="assets/villa-1.webp" 
-                  alt="Villa Olu luxury king bedroom suite" 
-                  class="meta-villa-img"
-                  loading="lazy"
-                  width="781"
-                  height="1024"
-                />
-              </div>
-              <div class="villa-gallery-slide">
-                <img 
-                  src="assets/villa-3.webp" 
-                  alt="Villa Olu lush tropical terrace foliage" 
-                  class="meta-villa-img"
-                  loading="lazy"
-                  width="781"
-                  height="1024"
-                />
-              </div>
-            </div>
-            <span class="meta-villa-badge">NEWLY BUILT RETREAT</span>
-          </div>
-          <div class="meta-villa-content">
-            <div class="meta-villa-header">
-              <h3>Villa Olu</h3>
-              <div class="meta-villa-rates">
-                From <strong data-price-lkr="13500">LKR 13,500</strong> <small>/ stay</small>
-              </div>
-            </div>
-            <p class="meta-villa-desc">
-              The newly built contemporary retreat featuring a vibrant illuminated night pool, overhead patio umbrella, woven rattan dining set, and warm string lights.
-            </p>
-
-            <div class="meta-villa-specs">
-              <div class="meta-villa-spec-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg>
-                <span>1 King Bedroom</span>
-              </div>
-              <div class="meta-villa-spec-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M2 12h20M2 16h20M2 20h20"/></svg>
-                <span>Private Plunge Pool</span>
-              </div>
-              <div class="meta-villa-spec-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/></svg>
-                <span>Private En-Suite</span>
-              </div>
-              <div class="meta-villa-spec-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-                <span>Up to 2 Guests</span>
-              </div>
-            </div>
-
-            <div class="meta-villa-actions">
-              <button type="button" class="meta-btn-villa-book" data-select-villa="Villa Olu">
-                <span>Select Villa Olu</span>
-                <span>↗</span>
-              </button>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- Single Professional Notice regarding both villas (no duplicates) -->
-      <div class="meta-villas-unified-notice">
-        <p>
-          <strong>Travelling with friends or family?</strong> Reserve both Villa Araliya and Villa Olu simultaneously to enjoy the entire property for up to 4 guests with complete privacy.
-        </p>
-        <a class="meta-btn-outline" href="https://wa.me/94770682366?text=Hello%20Tranquil%20Terrace%2C%20I%20would%20like%20to%20enquire%20about%20booking%20BOTH%20villas%20together." data-whatsapp-book="" data-villa="Both Villas" data-guests="4" aria-label="Enquire for 4 Guests on WhatsApp" target="_blank" rel="noopener">
-          <svg class="official-wa-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="margin-right:6px;">
-            <path fill="#25D366" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.63C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2Z"/>
-            <path fill="#FFFFFF" fill-rule="evenodd" d="M17.51 14.38C17.21 14.23 15.74 13.51 15.47 13.41C15.19 13.31 15 13.26 14.8 13.56C14.6 13.86 14.04 14.52 13.86 14.72C13.69 14.92 13.52 14.94 13.22 14.79C12.92 14.64 11.96 14.33 10.82 13.31C9.94 12.52 9.34 11.55 9.17 11.25C9 10.95 9.15 10.79 9.3 10.64C9.43 10.51 9.6 10.29 9.75 10.12C9.9 9.94 9.95 9.82 10.05 9.62C10.15 9.42 10.1 9.24 10.02 9.09C9.95 8.94 9.35 7.47 9.1 6.86C8.86 6.27 8.61 6.35 8.43 6.34C8.26 6.33 8.06 6.33 7.86 6.33C7.66 6.33 7.34 6.41 7.06 6.71C6.79 7.01 6.02 7.73 6.02 9.19C6.02 10.65 7.08 12.06 7.23 12.26C7.38 12.46 9.32 15.46 12.3 16.74C13.01 17.05 13.57 17.23 14 17.37C14.71 17.6 15.36 17.57 15.87 17.49C16.44 17.4 17.63 16.77 17.88 16.06C18.13 15.36 18.13 14.75 18.05 14.63C17.98 14.5 17.81 14.43 17.51 14.28V14.38Z"/>
-          </svg>
-          <span>Enquire for 4 Guests ↗</span>
-        </a>
-      </div>
-    </section>
-
-
-    <!-- 5. Real-Time Availability Calendar Section -->
-    <section class="meta-calendar-section" id="calendar" aria-labelledby="calendar-main-title">
-      <div class="meta-calendar-container">
-        <!-- Header Row -->
-        <div class="meta-calendar-header">
-          <div class="meta-calendar-header-copy">
-            <span class="meta-eyebrow">
-              <span class="live-dot-pulse"></span> REAL-TIME AVAILABILITY · 2026 / 2027
-            </span>
-            <h2 class="meta-calendar-title" id="calendar-main-title">
-              Live Villa Availability.<br/>
-              <em>Select your escape.</em>
-            </h2>
-            <p class="meta-calendar-sub">
-              Direct reservations receive guaranteed best rates, private plunge pool access, and personalized concierge. Calendars 2-way sync live with Booking.com, Airbnb, and Agoda.
-            </p>
-          </div>
-
-          <!-- Live Sync Status Badge -->
-          <div class="meta-sync-card">
-            <div class="meta-sync-header">
-              <span class="live-sync-indicator">
-                <span class="sync-dot"></span>
-                <span class="sync-text">Current availability</span>
-              </span>
-              <span class="sync-time" id="calendar-sync-time">Checking dates...</span>
-            </div>
-            <div class="meta-sync-channels">
-              <span class="sync-channel-pill"><span class="pill-dot"></span> Booking.com</span>
-              <span class="sync-channel-pill"><span class="pill-dot"></span> Airbnb</span>
-              <span class="sync-channel-pill"><span class="pill-dot"></span> Agoda</span>
-            </div>
+          <div class="tv-more" data-fade="up">
+            <div class="tv-row" id="tv-times" hidden><span>Arrive</span><span class="tv-times"><button type="button" data-timing="A" aria-pressed="true">11 AM to 9 AM</button><button type="button" data-timing="B" aria-pressed="false">5 PM to 3 PM</button></span></div>
+            <div class="tv-row" id="tv-nights"><span>Nights</span><span class="tv-step"><button type="button" id="tv-less" aria-label="One night less">&minus;</button><output id="tv-n">1</output><button type="button" id="tv-moren" aria-label="One night more">+</button></span></div>
+            <div class="tv-row"><label><span id="tv-other">Add Villa Olu too, for up to four guests</span><input type="checkbox" role="switch" class="tv-switch" id="tv-both"/></label></div>
           </div>
         </div>
-
-        <!-- Villa Switcher Tabs -->
-        <div class="meta-calendar-controls-bar">
-          <div class="meta-villa-tabs" role="tablist" aria-label="Villa selection">
-            <button type="button" class="meta-villa-tab active" data-villa="Araliya" role="tab" aria-selected="true" id="tab-araliya">
-              <span class="villa-tab-name">Villa Araliya</span>
-              <span class="villa-tab-badge">Pool Villa</span>
-            </button>
-            <button type="button" class="meta-villa-tab" data-villa="Olu" role="tab" aria-selected="false" id="tab-olu">
-              <span class="villa-tab-name">Villa Olu</span>
-              <span class="villa-tab-badge">New Luxury Villa</span>
-            </button>
+        <div class="tv-cal" data-fade="right">
+          <div class="tv-cal-top">
+            <button type="button" id="tv-prev" aria-label="Previous month"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <strong id="tv-month" aria-live="polite"></strong>
+            <button type="button" id="tv-next" aria-label="Next month"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
           </div>
-
-          <div class="meta-calendar-month-nav">
-            <button type="button" class="cal-nav-btn" id="home-cal-prev" aria-label="Previous month" disabled>← Previous</button>
-            <button type="button" class="cal-nav-btn" id="home-cal-next" aria-label="Next month">Next →</button>
-          </div>
-        </div>
-
-        <!-- Calendar Months Grid (2 months side-by-side on desktop) -->
-        <div class="meta-calendar-grid" id="home-calendar-months" aria-live="polite">
-          <!-- Populated dynamically by meta-redesign.js -->
-        </div>
-
-        <!-- Calendar Status & Direct WhatsApp Action Bar -->
-        <div class="meta-calendar-action-bar">
-          <div class="meta-cal-selection-info">
-            <div class="meta-cal-info-item">
-              <span class="info-label">CHECK-IN</span>
-              <strong id="home-cal-in">Select Date</strong>
-            </div>
-            <div class="meta-cal-arrow-sep">→</div>
-            <div class="meta-cal-info-item">
-              <span class="info-label">CHECK-OUT</span>
-              <strong id="home-cal-out">Select Date</strong>
-            </div>
-            <div class="meta-cal-info-divider"></div>
-            <div class="meta-cal-info-item">
-              <span class="info-label">ESTIMATED RATE</span>
-              <strong id="home-cal-rate" data-price-lkr="12500">Day Packages from LKR 12,500 <small>(Direct Rate)</small></strong>
-            </div>
-          </div>
-
-          <div class="meta-cal-actions-right">
-            <button type="button" class="meta-cal-clear-btn" id="home-cal-clear">Clear Dates</button>
-            <button type="button" class="meta-cal-book-btn" id="home-cal-enquire-btn">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" class="wa-icon-svg">
-                <path fill="#25D366" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.63C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2Z"/>
-                <path fill="#FFFFFF" fill-rule="evenodd" d="M17.51 14.38C17.21 14.23 15.74 13.51 15.47 13.41C15.19 13.31 15 13.26 14.8 13.56C14.6 13.86 14.04 14.52 13.86 14.72C13.69 14.92 13.52 14.94 13.22 14.79C12.92 14.64 11.96 14.33 10.82 13.31C9.94 12.52 9.34 11.55 9.17 11.25C9 10.95 9.15 10.79 9.3 10.64C9.43 10.51 9.6 10.29 9.75 10.12C9.9 9.94 9.95 9.82 10.05 9.62C10.15 9.42 10.1 9.24 10.02 9.09C9.95 8.94 9.35 7.47 9.1 6.86C8.86 6.27 8.61 6.35 8.43 6.34C8.26 6.33 8.06 6.33 7.86 6.33C7.66 6.33 7.34 6.41 7.06 6.71C6.79 7.01 6.02 7.73 6.02 9.19C6.02 10.65 7.08 12.06 7.23 12.26C7.38 12.46 9.32 15.46 12.3 16.74C13.01 17.05 13.57 17.23 14 17.37C14.71 17.6 15.36 17.57 15.87 17.49C16.44 17.4 17.63 16.77 17.88 16.06C18.13 15.36 18.13 14.75 18.05 14.63C17.98 14.5 17.81 14.43 17.51 14.28V14.38Z"/>
-              </svg>
-              <span>Book via WhatsApp ↗</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Calendar Legend & OTA Links -->
-        <div class="meta-cal-footer">
-          <div class="meta-cal-legend">
-            <span class="legend-chip"><span class="chip-swatch chip-available"></span> Available</span>
-            <span class="legend-chip"><span class="chip-swatch chip-selected"></span> Selected</span>
-            <span class="legend-chip"><span class="chip-swatch chip-booked"></span> Reserved</span>
-          </div>
-
-          <div class="meta-cal-ota-note">
-            <span>Also check availability on partner channels:</span>
-            <a href="https://www.booking.com/hotel/lk/tranquil-terrace-galle-galle1.html?aid=356980" target="_blank" rel="noopener">Booking.com ↗</a>
-            <span>·</span>
-            <a href="https://www.airbnb.co.in/rooms/1493263628966005427" target="_blank" rel="noopener">Airbnb ↗</a>
-            <span>·</span>
-            <a href="https://www.agoda.com/tranquil-terrace-galle-h79594102/hotel/galle-lk.html" target="_blank" rel="noopener">Agoda ↗</a>
-          </div>
+          <div class="tv-dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          <div class="tv-days" role="group" aria-label="Arrival date"></div>
+          <p class="tv-cal-note">Checking booked dates</p>
         </div>
       </div>
-    </section>
-
-    <!-- 6. Official Stay Packages Section ("Small moments. Beautifully unhurried.") -->
-    <!-- 6. Official Stay Packages Section ("Small moments. Beautifully unhurried.") -->
-    <section class="meta-packages-section" id="packages">
-      <div class="packages-container">
-        <div class="packages-header-center">
-          <span class="meta-eyebrow">CURATED BESPOKE STAYS</span>
-          <h2 class="meta-section-title">
-            Small moments.<br/>
-            <em>Beautifully unhurried.</em>
-          </h2>
-          <p class="meta-section-sub">
-            Choose from the property owner’s three official packages designed for day getaways, romantic overnights, or complete luxury immersion with private pool exclusivity.
-          </p>
+      <div class="tv-sum" data-fade="up">
+        <div class="tv-sum-top">
+          <div><div class="tv-total">LKR 15,500</div><div id="tv-line"></div><div id="tv-usd"></div></div>
+          <button type="button" class="tv-btn gold" id="tv-continue" aria-expanded="false" aria-controls="tv-details">Choose a date</button>
         </div>
-
-        <div class="luxury-packages-grid">
-          <!-- Package 01 — Day Package -->
-          <article class="luxury-package-card" data-package-id="day-package">
-            <span class="pkg-card-badge">PACKAGE 01</span>
-            <h3 class="pkg-card-title">Day Package</h3>
-            
-            <dl class="pkg-villa-rates">
-              <div class="pkg-villa-rate">
-                <dt>Villa Araliya</dt>
-                <dd><strong data-price-lkr="12500">LKR 12,500</strong> <small data-converted-lkr="12500">≈ $41 USD</small></dd>
-              </div>
-              <div class="pkg-villa-rate">
-                <dt>Villa Olu</dt>
-                <dd><strong data-price-lkr="13500">LKR 13,500</strong> <small data-converted-lkr="13500">≈ $44 USD</small></dd>
-              </div>
-            </dl>
-            <span class="pkg-guests-pill">2 Guests</span>
-
-            <div class="pkg-timing-block">
-              <div class="pkg-timing-item">
-                <span class="timing-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                </span>
-                <div>
-                  <span class="timing-label">CHECK-IN / CHECK-OUT</span>
-                  <span class="timing-value">10:00 AM – 3:00 PM</span>
-                </div>
-              </div>
+        <div class="tv-form" id="tv-details"><div>
+          <form id="tv-form" novalidate>
+            <div class="tv-fields">
+              <label>Your name<input id="tv-name" name="name" autocomplete="name" maxlength="100" required/></label>
+              <label>WhatsApp number<input id="tv-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required/></label>
+              <label>Special request (optional)<input id="tv-note" name="note" maxlength="500"/></label>
             </div>
-
-            <div class="pkg-divider"></div>
-            <span class="pkg-inclusions-label">INCLUDED AMENITIES</span>
-            <ul class="pkg-amenities-list">
-              <li class="pkg-highlight">
-                <span class="pkg-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>
-                </span>
-                <span>Lunch Included</span>
-              </li>
-              <li>
-                <span class="pkg-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8m-4-4v4m-7-9l7-7 7 7v4a4 4 0 0 1-8 0v-4"/></svg>
-                </span>
-                <span>Welcome Drink</span>
-              </li>
-              <li class="pkg-highlight">
-                <span class="pkg-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M2 16h20M2 20h20"/></svg>
-                </span>
-                <span>Private Swimming Pool</span>
-              </li>
-              <li>
-                <span class="pkg-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                </span>
-                <span>Private Location</span>
-              </li>
-              <li>
-                <span class="pkg-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-                </span>
-                <span>Private Car Parking</span>
-              </li>
-            </ul>
-
-            <div class="pkg-card-cta">
-              <a class="pkg-btn-terracotta" href="https://wa.me/94770682366?text=Hi%20Tranquil%20Terrace%20Galle%2C%20I%20would%20like%20to%20enquire%20about%20Package%2001%20%E2%80%94%20Day%20Package%20for%202%20guests" target="_blank" rel="noopener">
-                <span>Enquire on WhatsApp</span>
-                <span class="pkg-arrow">↗</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Package 02 — Night Package -->
-          <article class="luxury-package-card featured" data-package-id="night-package">
-            <span class="pkg-card-badge featured-badge">PACKAGE 02 · POPULAR</span>
-            <h3 class="pkg-card-title">Night Package</h3>
-            
-            <dl class="pkg-villa-rates">
-              <div class="pkg-villa-rate">
-                <dt>Villa Araliya</dt>
-                <dd><strong data-price-lkr="15500">LKR 15,500</strong> <small data-converted-lkr="15500">≈ $50 USD</small></dd>
-              </div>
-              <div class="pkg-villa-rate">
-                <dt>Villa Olu</dt>
-                <dd><strong data-price-lkr="16500">LKR 16,500</strong> <small data-converted-lkr="16500">≈ $54 USD</small></dd>
-              </div>
-            </dl>
-            <span class="pkg-guests-pill">2 Guests</span>
-
-            <div class="pkg-timing-block">
-              <div class="pkg-timing-item">
-                <span class="timing-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                </span>
-                <div>
-                  <span class="timing-label">CHECK-IN / CHECK-OUT</span>
-                  <span class="timing-value">5:00 PM – 9:00 AM (Next Day)</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="pkg-divider"></div>
-            <span class="pkg-inclusions-label">INCLUDED AMENITIES</span>
-            <ul class="pkg-amenities-list">
-              <li class="pkg-highlight">
-                <span class="pkg-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
-                </span>
-                <span>Floating Breakfast in Pool</span>
-              </li>
-              <li class="pkg-highlight">
-                <span class="pkg-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
-                </span>
-                <span>Dinner Included</span>
-              </li>
-              <li>
-                <span class="pkg-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8m-4-4v4m-7-9l7-7 7 7v4a4 4 0 0 1-8 0v-4"/></svg>
-                </span>
-                <span>Welcome Drink</span>
-              </li>
-              <li class="pkg-highlight">
-                <span class="pkg-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M2 16h20M2 20h20"/></svg>
-                </span>
-                <span>Private Swimming Pool</span>
-              </li>
-              <li>
-                <span class="pkg-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                </span>
-                <span>Private Location</span>
-              </li>
-              <li>
-                <span class="pkg-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-                </span>
-                <span>Private Car Parking</span>
-              </li>
-            </ul>
-
-            <div class="pkg-card-cta">
-              <a class="pkg-btn-terracotta" href="https://wa.me/94770682366?text=Hi%20Tranquil%20Terrace%20Galle%2C%20I%20would%20like%20to%20enquire%20about%20Package%2002%20%E2%80%94%20Night%20Package%20for%202%20guests" target="_blank" rel="noopener">
-                <span>Enquire on WhatsApp</span>
-                <span class="pkg-arrow">↗</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Package 03 — Day & Night Package -->
-          <article class="luxury-package-card" data-package-id="day-night-package">
-            <span class="pkg-card-badge">PACKAGE 03</span>
-            <h3 class="pkg-card-title">Day &amp; Night Package</h3>
-            
-            <dl class="pkg-villa-rates">
-              <div class="pkg-villa-rate">
-                <dt>Villa Araliya</dt>
-                <dd><strong data-price-lkr="26000">LKR 26,000</strong> <small data-converted-lkr="26000">≈ $84 USD</small></dd>
-              </div>
-              <div class="pkg-villa-rate">
-                <dt>Villa Olu</dt>
-                <dd><strong data-price-lkr="28000">LKR 28,000</strong> <small data-converted-lkr="28000">≈ $91 USD</small></dd>
-              </div>
-            </dl>
-            <span class="pkg-guests-pill">2 Guests</span>
-
-            <div class="pkg-timing-block multi-timing">
-              <span class="timing-badge">CHOOSE YOUR SCHEDULE</span>
-              <div class="timing-options-stack">
-                <div class="timing-opt">
-                  <span class="opt-tag">SCHEDULE A:</span>
-                  <span class="opt-val">Check-in 11:00 AM → Check-out 9:00 AM (Next Day)</span>
-                </div>
-                <div class="timing-or">· OR ·</div>
-                <div class="timing-opt">
-                  <span class="opt-tag">SCHEDULE B:</span>
-                  <span class="opt-val">Check-in 5:00 PM → Check-out 3:00 PM (Next Day)</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="pkg-divider"></div>
-            <span class="pkg-inclusions-label">INCLUDED AMENITIES</span>
-            <ul class="pkg-amenities-list">
-              <li class="pkg-highlight">
-                <span class="pkg-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12s1.5 2 4 2 4-2 4-2"/></svg>
-                </span>
-                <span>Floating Breakfast</span>
-              </li>
-              <li class="pkg-highlight">
-                <span class="pkg-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
-                </span>
-                <span>Dinner Included</span>
-              </li>
-              <li class="pkg-highlight">
-                <span class="pkg-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                </span>
-                <span>Lunch Included</span>
-              </li>
-              <li>
-                <span class="pkg-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8m-4-4v4m-7-9l7-7 7 7v4a4 4 0 0 1-8 0v-4"/></svg>
-                </span>
-                <span>Welcome Drink</span>
-              </li>
-              <li class="pkg-highlight">
-                <span class="pkg-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M2 16h20M2 20h20"/></svg>
-                </span>
-                <span>Private Swimming Pool</span>
-              </li>
-              <li>
-                <span class="pkg-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                </span>
-                <span>Private Location</span>
-              </li>
-              <li>
-                <span class="pkg-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-                </span>
-                <span>Private Car Parking</span>
-              </li>
-            </ul>
-
-            <div class="pkg-card-cta">
-              <a class="pkg-btn-terracotta" href="https://wa.me/94770682366?text=Hi%20Tranquil%20Terrace%20Galle%2C%20I%20would%20like%20to%20enquire%20about%20Package%2003%20%E2%80%94%20Day%20%26%20Night%20Package%20for%202%20guests" target="_blank" rel="noopener">
-                <span>Enquire on WhatsApp</span>
-                <span class="pkg-arrow">↗</span>
-              </a>
-            </div>
-          </article>
-        </div>
+            <input class="tv-hp" id="tv-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+            <div class="tv-send"><button type="submit" class="tv-btn gold" id="tv-send">Send on WhatsApp</button><span>We confirm every booking on WhatsApp.</span></div>
+          </form>
+        </div></div>
+        <p class="tv-err" role="alert"></p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 6B. Special Offers Section (Honeymoon & Celebrations) -->
-    <section class="meta-special-offers-section" id="offers">
-      <div class="special-offers-container">
-        <div class="packages-header-center" style="margin-bottom: 2rem;">
-          <span class="meta-eyebrow">EXCLUSIVE PERKS</span>
-          <h2 class="meta-section-title">
-            Celebrations &amp;<br/>
-            <em>Special Moments</em>
-          </h2>
-          <p class="meta-section-sub">
-            Mark life’s milestone chapters in complete tropical privacy with bespoke romantic arrangements.
-          </p>
-        </div>
+  <section class="tv-both" id="amenities" aria-labelledby="tv-both-title">
+    <div class="tv-both-pic" data-fade="left"><div data-depth><img src="assets/villa-4.webp" srcset="assets/villa-4-800.webp 800w, assets/villa-4.webp 1440w" sizes="(max-width: 900px) 94vw, 640px" alt="Floating breakfast tray in the pool" width="1440" height="1920" loading="lazy" decoding="async"/></div></div>
+    <div class="tv-both-text">
+      <h2 id="tv-both-title" data-words>In both villas</h2>
+      <ul class="tv-list">
+        <li data-fade="right" style="--d:0">A private plunge pool, never shared</li>
+        <li data-fade="right" style="--d:1">One king bedroom with air conditioning</li>
+        <li data-fade="right" style="--d:2">Your own bathroom, terrace and entrance</li>
+        <li data-fade="right" style="--d:3">Floating breakfast with overnight packages</li>
+        <li data-fade="right" style="--d:4">Free private parking</li>
+      </ul>
+    </div>
+  </section>
 
-        <div class="special-offers-grid">
-          <!-- Card 1: Honeymoon Special -->
-          <article class="special-offer-card">
-            <div class="offer-card-media">
-              <img src="assets/villa-4.webp" alt="Romantic Plunge Pool Villa Setting at Tranquil Terrace Galle" loading="lazy" width="600" height="338"/>
-              <span class="offer-tag">HONEYMOON SPECIAL</span>
-            </div>
-            <div class="offer-card-body">
-              <h3>Honeymoon Romantic Escape</h3>
-              <p class="offer-highlight-text">Complimentary Decorations for Honeymoon Couples</p>
-              <p class="offer-desc">
-                Celebrate your beginning together surrounded by tropical birdsong and complete serenity. Includes complimentary romantic floral bed decorations, fresh tropical welcome drinks, and complete private pool seclusion.
-              </p>
-              <a class="offer-cta-link" href="https://wa.me/94770682366?text=Hi%20Tranquil%20Terrace%20Galle%2C%20I%20would%20like%20to%20plan%20a%20Honeymoon%20Romantic%20Escape%20with%20complimentary%20decorations" target="_blank" rel="noopener">
-                <span>Plan Honeymoon on WhatsApp</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Card 2: Birthdays & Anniversaries -->
-          <article class="special-offer-card">
-            <div class="offer-card-media">
-              <img src="assets/villa-5.webp" alt="Celebration arrangements at Tranquil Terrace Galle" loading="lazy" width="600" height="338"/>
-              <span class="offer-tag">CELEBRATIONS</span>
-            </div>
-            <div class="offer-card-body">
-              <h3>Birthdays &amp; Anniversaries</h3>
-              <p class="offer-highlight-text">Birthday &amp; Anniversary Decorations Can Be Arranged</p>
-              <p class="offer-desc">
-                Surprise your special person. Customized celebration balloons, bespoke cakes, and poolside candlelight dinner set-ups can be arranged upon request with our dedicated on-site concierge team.
-              </p>
-              <a class="offer-cta-link" href="https://wa.me/94770682366?text=Hi%20Tranquil%20Terrace%20Galle%2C%20I%20would%20like%20to%20enquire%20about%20Birthday%20%26%20Anniversary%20decorations%20and%20arrangements" target="_blank" rel="noopener">
-                <span>Enquire Arrangements on WhatsApp</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-        </div>
+  <section class="tv-sec" id="offers" aria-labelledby="tv-cele-title">
+    <div class="tv-wrap">
+      <h2 id="tv-cele-title" data-words>Celebrating something?</h2>
+      <div class="tv-cele">
+        <article data-fade="left"><h3>Honeymoons</h3><p>Flower decorations on the bed are free for honeymoon couples. Tell us when you book.</p><a class="tv-btn" href="https://wa.me/94770682366?text=Hello%20Tranquil%20Terrace%2C%20I%20would%20like%20to%20plan%20a%20honeymoon%20stay%20with%20the%20free%20decorations." target="_blank" rel="noopener">Plan a honeymoon</a></article>
+        <article data-fade="right"><h3>Birthdays and anniversaries</h3><p>We can arrange balloons, a cake and a candlelit dinner by the pool. Ask us for the options.</p><a class="tv-btn" href="https://wa.me/94770682366?text=Hello%20Tranquil%20Terrace%2C%20I%20would%20like%20to%20ask%20about%20birthday%20or%20anniversary%20decorations." target="_blank" rel="noopener">Ask about decorations</a></article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 7. Guest Reviews Section ("Guests remember the quiet.") -->
-    <section class="meta-reviews-section" id="reviews">
-      <div class="meta-reviews-header-row">
-        <div>
-          <span class="meta-eyebrow" style="color: #C8A45D;">VERIFIED GUEST EXPERIENCES</span>
-          <h2 class="meta-reviews-title">
-            Guests remember<br/>
-            <em>the quiet.</em>
-          </h2>
-        </div>
-
-        <!-- Google Score Badge (Single verified rating across site: 4.9 / 5 based on 49 reviews) -->
-        <a class="meta-google-badge" href="https://maps.app.goo.gl/RJAmGePoCYyHsJYX8" target="_blank" rel="noopener">
-          <div class="meta-google-score">4.9</div>
-          <div class="meta-google-meta">
-            <div class="meta-google-stars">★★★★★</div>
-            <p>Based on 49 verified Google Maps reviews ↗</p>
-          </div>
-        </a>
+  <section class="tv-rev" id="reviews" aria-labelledby="tv-rev-title">
+    <div class="tv-wrap tv-rev-head">
+      <h2 id="tv-rev-title" data-words>Guests remember the quiet</h2>
+      <a class="tv-score" data-fade="down" href="https://maps.app.goo.gl/RJAmGePoCYyHsJYX8" target="_blank" rel="noopener"><b>4.9</b><span>49 Google reviews</span></a>
+    </div>
+    <div class="tv-auto" data-dir="right" role="region" aria-label="Guest reviews" tabindex="0">
+      <div class="tv-track">
+        <ul class="tv-set">
+          <li><blockquote>We had such a wonderful experience at Tranquil Terrace. The plunge pool and peaceful surroundings made our stay unforgettable. Everything was impeccably clean.</blockquote><strong>Upeksha Waragoda</strong></li>
+          <li><blockquote>Calm, clean, and very comfortable villa. The secluded courtyard and private plunge pool gave us complete privacy and peace in Galle.</blockquote><strong>Duminda Kumara</strong></li>
+          <li><blockquote>The service was outstanding. Beautiful modern rooms with warm Sri Lankan hospitality, close to Galle Fort yet so serene.</blockquote><strong>Sudesh Madushanka</strong></li>
+          <li><blockquote>An absolute hidden gem in Galle. The floating breakfast experience in the private plunge pool was truly exceptional. Highly recommended!</blockquote><strong>Sandun Dissanayake</strong></li>
+          <li><blockquote>The ultimate romantic getaway for couples. Tranquil, beautifully maintained, and genuine Sri Lankan warmth. We will definitely return!</blockquote><strong>Michelle &amp; Chris</strong></li>
+          <li><blockquote>The private pool was pure bliss after exploring Galle Fort. Incredible hospitality from the host, spotless bedroom, and super peaceful vibe.</blockquote><strong>Kavinda Perera</strong></li>
+          <li><blockquote>A slice of paradise! Total privacy, comfortable king bed, and the courtyard pool was magical under the evening stars. 10/10 recommendation.</blockquote><strong>Elena Rostova</strong></li>
+          <li><blockquote>Exceptional boutique villa in Galle. Private, luxurious, and surrounded by lush greenery. The attention to detail exceeded all our expectations.</blockquote><strong>Naveen Rathnayake</strong></li>
+        </ul>
       </div>
+    </div>
+  </section>
 
-            <!-- Horizontal Auto-Scrolling Reviews Reel (Left to Right) -->
-      <div class="review-marquee-wrap auto-scroll-wrap" aria-label="Verified guest reviews auto-scrolling left to right">
-        <div class="review-marquee-track auto-scroll-ltr">
-<!-- Group 1 (8 Verified Reviews) -->
-          <article class="review-marquee-card">
-            <div aria-label="5 out of 5 stars" class="review-stars">★★★★★</div>
-            <blockquote>“We had such a wonderful experience at Tranquil Terrace. The plunge pool and peaceful surroundings made our stay unforgettable. Everything was impeccably clean.”</blockquote>
-            <div class="review-author-row">
-              <div class="author-left">
-                <span class="avatar">UW</span>
-                <div class="author-meta">
-                  <strong>Upeksha Waragoda</strong>
-                  <small>Google Verified Review · 5/5</small>
-                </div>
-              </div>
-              <a class="google-link" href="https://maps.app.goo.gl/RJAmGePoCYyHsJYX8" rel="noopener" target="_blank">Google ↗</a>
-            </div>
-          </article>
-
-          <article class="review-marquee-card">
-            <div aria-label="5 out of 5 stars" class="review-stars">★★★★★</div>
-            <blockquote>“Calm, clean, and very comfortable villa. The secluded courtyard and private plunge pool gave us complete privacy and peace in Galle.”</blockquote>
-            <div class="review-author-row">
-              <div class="author-left">
-                <span class="avatar">DK</span>
-                <div class="author-meta">
-                  <strong>Duminda Kumara</strong>
-                  <small>Google Verified Review · 5/5</small>
-                </div>
-              </div>
-              <a class="google-link" href="https://maps.app.goo.gl/RJAmGePoCYyHsJYX8" rel="noopener" target="_blank">Google ↗</a>
-            </div>
-          </article>
-
-          <article class="review-marquee-card">
-            <div aria-label="5 out of 5 stars" class="review-stars">★★★★★</div>
-            <blockquote>“The service was outstanding. Beautiful modern rooms with warm Sri Lankan hospitality, close to Galle Fort yet so serene.”</blockquote>
-            <div class="review-author-row">
-              <div class="author-left">
-                <span class="avatar">SM</span>
-                <div class="author-meta">
-                  <strong>Sudesh Madushanka</strong>
-                  <small>Google Verified Review · 5/5</small>
-                </div>
-              </div>
-              <a class="google-link" href="https://maps.app.goo.gl/RJAmGePoCYyHsJYX8" rel="noopener" target="_blank">Google ↗</a>
-            </div>
-          </article>
-
-          <article class="review-marquee-card">
-            <div aria-label="5 out of 5 stars" class="review-stars">★★★★★</div>
-            <blockquote>“An absolute hidden gem in Galle. The floating breakfast experience in the private plunge pool was truly exceptional. Highly recommended!”</blockquote>
-            <div class="review-author-row">
-              <div class="author-left">
-                <span class="avatar">SD</span>
-                <div class="author-meta">
-                  <strong>Sandun Dissanayake</strong>
-                  <small>Google Verified Review · 5/5</small>
-                </div>
-              </div>
-              <a class="google-link" href="https://maps.app.goo.gl/RJAmGePoCYyHsJYX8" rel="noopener" target="_blank">Google ↗</a>
-            </div>
-          </article>
-
-          <article class="review-marquee-card">
-            <div aria-label="5 out of 5 stars" class="review-stars">★★★★★</div>
-            <blockquote>“The ultimate romantic getaway for couples. Tranquil, beautifully maintained, and genuine Sri Lankan warmth. We will definitely return!”</blockquote>
-            <div class="review-author-row">
-              <div class="author-left">
-                <span class="avatar">MC</span>
-                <div class="author-meta">
-                  <strong>Michelle &amp; Chris</strong>
-                  <small>Google Verified Review · 5/5</small>
-                </div>
-              </div>
-              <a class="google-link" href="https://maps.app.goo.gl/RJAmGePoCYyHsJYX8" rel="noopener" target="_blank">Google ↗</a>
-            </div>
-          </article>
-
-          <article class="review-marquee-card">
-            <div aria-label="5 out of 5 stars" class="review-stars">★★★★★</div>
-            <blockquote>“The private pool was pure bliss after exploring Galle Fort. Incredible hospitality from the host, spotless bedroom, and super peaceful vibe.”</blockquote>
-            <div class="review-author-row">
-              <div class="author-left">
-                <span class="avatar">KP</span>
-                <div class="author-meta">
-                  <strong>Kavinda Perera</strong>
-                  <small>Google Verified Review · 5/5</small>
-                </div>
-              </div>
-              <a class="google-link" href="https://maps.app.goo.gl/RJAmGePoCYyHsJYX8" rel="noopener" target="_blank">Google ↗</a>
-            </div>
-          </article>
-
-          <article class="review-marquee-card">
-            <div aria-label="5 out of 5 stars" class="review-stars">★★★★★</div>
-            <blockquote>“A slice of paradise! Total privacy, comfortable king bed, and the courtyard pool was magical under the evening stars. 10/10 recommendation.”</blockquote>
-            <div class="review-author-row">
-              <div class="author-left">
-                <span class="avatar">ER</span>
-                <div class="author-meta">
-                  <strong>Elena Rostova</strong>
-                  <small>Google Verified Review · 5/5</small>
-                </div>
-              </div>
-              <a class="google-link" href="https://maps.app.goo.gl/RJAmGePoCYyHsJYX8" rel="noopener" target="_blank">Google ↗</a>
-            </div>
-          </article>
-
-          <article class="review-marquee-card">
-            <div aria-label="5 out of 5 stars" class="review-stars">★★★★★</div>
-            <blockquote>“Exceptional boutique villa in Galle. Private, luxurious, and surrounded by lush greenery. The attention to detail exceeded all our expectations.”</blockquote>
-            <div class="review-author-row">
-              <div class="author-left">
-                <span class="avatar">NR</span>
-                <div class="author-meta">
-                  <strong>Naveen Rathnayake</strong>
-                  <small>Google Verified Review · 5/5</small>
-                </div>
-              </div>
-              <a class="google-link" href="https://maps.app.goo.gl/RJAmGePoCYyHsJYX8" rel="noopener" target="_blank">Google ↗</a>
-            </div>
-          </article>
-
-<!-- Group 2 (Duplicate 8 for Seamless Continuous Infinite Loop) -->
-          <article class="review-marquee-card">
-            <div aria-label="5 out of 5 stars" class="review-stars">★★★★★</div>
-            <blockquote>“We had such a wonderful experience at Tranquil Terrace. The plunge pool and peaceful surroundings made our stay unforgettable. Everything was impeccably clean.”</blockquote>
-            <div class="review-author-row">
-              <div class="author-left">
-                <span class="avatar">UW</span>
-                <div class="author-meta">
-                  <strong>Upeksha Waragoda</strong>
-                  <small>Google Verified Review · 5/5</small>
-                </div>
-              </div>
-              <a class="google-link" href="https://maps.app.goo.gl/RJAmGePoCYyHsJYX8" rel="noopener" target="_blank">Google ↗</a>
-            </div>
-          </article>
-
-          <article class="review-marquee-card">
-            <div aria-label="5 out of 5 stars" class="review-stars">★★★★★</div>
-            <blockquote>“Calm, clean, and very comfortable villa. The secluded courtyard and private plunge pool gave us complete privacy and peace in Galle.”</blockquote>
-            <div class="review-author-row">
-              <div class="author-left">
-                <span class="avatar">DK</span>
-                <div class="author-meta">
-                  <strong>Duminda Kumara</strong>
-                  <small>Google Verified Review · 5/5</small>
-                </div>
-              </div>
-              <a class="google-link" href="https://maps.app.goo.gl/RJAmGePoCYyHsJYX8" rel="noopener" target="_blank">Google ↗</a>
-            </div>
-          </article>
-
-          <article class="review-marquee-card">
-            <div aria-label="5 out of 5 stars" class="review-stars">★★★★★</div>
-            <blockquote>“The service was outstanding. Beautiful modern rooms with warm Sri Lankan hospitality, close to Galle Fort yet so serene.”</blockquote>
-            <div class="review-author-row">
-              <div class="author-left">
-                <span class="avatar">SM</span>
-                <div class="author-meta">
-                  <strong>Sudesh Madushanka</strong>
-                  <small>Google Verified Review · 5/5</small>
-                </div>
-              </div>
-              <a class="google-link" href="https://maps.app.goo.gl/RJAmGePoCYyHsJYX8" rel="noopener" target="_blank">Google ↗</a>
-            </div>
-          </article>
-
-          <article class="review-marquee-card">
-            <div aria-label="5 out of 5 stars" class="review-stars">★★★★★</div>
-            <blockquote>“An absolute hidden gem in Galle. The floating breakfast experience in the private plunge pool was truly exceptional. Highly recommended!”</blockquote>
-            <div class="review-author-row">
-              <div class="author-left">
-                <span class="avatar">SD</span>
-                <div class="author-meta">
-                  <strong>Sandun Dissanayake</strong>
-                  <small>Google Verified Review · 5/5</small>
-                </div>
-              </div>
-              <a class="google-link" href="https://maps.app.goo.gl/RJAmGePoCYyHsJYX8" rel="noopener" target="_blank">Google ↗</a>
-            </div>
-          </article>
-
-          <article class="review-marquee-card">
-            <div aria-label="5 out of 5 stars" class="review-stars">★★★★★</div>
-            <blockquote>“The ultimate romantic getaway for couples. Tranquil, beautifully maintained, and genuine Sri Lankan warmth. We will definitely return!”</blockquote>
-            <div class="review-author-row">
-              <div class="author-left">
-                <span class="avatar">MC</span>
-                <div class="author-meta">
-                  <strong>Michelle &amp; Chris</strong>
-                  <small>Google Verified Review · 5/5</small>
-                </div>
-              </div>
-              <a class="google-link" href="https://maps.app.goo.gl/RJAmGePoCYyHsJYX8" rel="noopener" target="_blank">Google ↗</a>
-            </div>
-          </article>
-
-          <article class="review-marquee-card">
-            <div aria-label="5 out of 5 stars" class="review-stars">★★★★★</div>
-            <blockquote>“The private pool was pure bliss after exploring Galle Fort. Incredible hospitality from the host, spotless bedroom, and super peaceful vibe.”</blockquote>
-            <div class="review-author-row">
-              <div class="author-left">
-                <span class="avatar">KP</span>
-                <div class="author-meta">
-                  <strong>Kavinda Perera</strong>
-                  <small>Google Verified Review · 5/5</small>
-                </div>
-              </div>
-              <a class="google-link" href="https://maps.app.goo.gl/RJAmGePoCYyHsJYX8" rel="noopener" target="_blank">Google ↗</a>
-            </div>
-          </article>
-
-          <article class="review-marquee-card">
-            <div aria-label="5 out of 5 stars" class="review-stars">★★★★★</div>
-            <blockquote>“A slice of paradise! Total privacy, comfortable king bed, and the courtyard pool was magical under the evening stars. 10/10 recommendation.”</blockquote>
-            <div class="review-author-row">
-              <div class="author-left">
-                <span class="avatar">ER</span>
-                <div class="author-meta">
-                  <strong>Elena Rostova</strong>
-                  <small>Google Verified Review · 5/5</small>
-                </div>
-              </div>
-              <a class="google-link" href="https://maps.app.goo.gl/RJAmGePoCYyHsJYX8" rel="noopener" target="_blank">Google ↗</a>
-            </div>
-          </article>
-
-          <article class="review-marquee-card">
-            <div aria-label="5 out of 5 stars" class="review-stars">★★★★★</div>
-            <blockquote>“Exceptional boutique villa in Galle. Private, luxurious, and surrounded by lush greenery. The attention to detail exceeded all our expectations.”</blockquote>
-            <div class="review-author-row">
-              <div class="author-left">
-                <span class="avatar">NR</span>
-                <div class="author-meta">
-                  <strong>Naveen Rathnayake</strong>
-                  <small>Google Verified Review · 5/5</small>
-                </div>
-              </div>
-              <a class="google-link" href="https://maps.app.goo.gl/RJAmGePoCYyHsJYX8" rel="noopener" target="_blank">Google ↗</a>
-            </div>
-          </article>
-        </div>
+  <section class="tv-sec" id="location" aria-labelledby="tv-loc-title">
+    <div class="tv-wrap tv-loc">
+      <div>
+        <h2 id="tv-loc-title" data-words>Close to the fort, far from the noise</h2>
+        <dl>
+          <div data-fade="left" style="--d:0"><dt>5 min</dt><dd>Galle railway and bus station</dd></div>
+          <div data-fade="left" style="--d:1"><dt>10 min</dt><dd>Galle Fort</dd></div>
+          <div data-fade="left" style="--d:2"><dt>15 min</dt><dd>Unawatuna and Jungle Beach</dd></div>
+        </dl>
+        <a class="tv-btn" data-fade="up" href="https://maps.app.goo.gl/RJAmGePoCYyHsJYX8" target="_blank" rel="noopener">Open in Google Maps</a>
       </div>
+      <div class="tv-map" data-fade="right"><iframe title="Map to Tranquil Terrace, Bogahawella Road, Karapitiya" src="https://maps.google.com/maps?q=6.0750215,80.2264243&amp;hl=en&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+  </section>
 
-      <div class="review-meta">
-        <span>Selected verified guest review excerpts from Google Maps. 4.9 / 5 based on 49 reviews.</span>
-        <a href="https://www.google.com/maps/place/Tranquil+Terrace+Galle/@6.0750215,80.2264243,17z/data=!4m11!3m10!1s0x3ae17190008d4b95:0x7d9bae152f119179!5m2!4m1!1i2!8m2!3d6.0750215!4d80.2264243!9m1!1b1!16s%2Fg%2F11xsjw9mts!18m1!1e1" rel="noopener" target="_blank">Read all 49 Google reviews ↗</a>
-      </div>
-    </section>
+  <section class="tv-sec tv-faq" id="faq" aria-labelledby="tv-faq-title">
+    <div class="tv-wrap">
+      <h2 id="tv-faq-title" data-words>Good to know</h2>
+        <div class="tv-q" data-fade="up"><h3><button type="button" aria-expanded="false" aria-controls="tv-a0">What time is check-in and check-out?<i aria-hidden="true"></i></button></h3><div class="tv-a" id="tv-a0"><p>Check-in and check-out timings follow our official package schedules:<br/>&bull; <strong>Day Package:</strong> Check-in 10:00 AM &ndash; Check-out 3:00 PM<br/>&bull; <strong>Night Package:</strong> Check-in 5:00 PM &ndash; Check-out 9:00 AM (Next Day)<br/>&bull; <strong>Day &amp; Night Package:</strong> 11:00 AM &ndash; 9:00 AM (Next Day), or 5:00 PM &ndash; 3:00 PM (Next Day)<br/>Early check-in or late check-out can be requested via WhatsApp team (+94 77 068 2366) subject to villa availability.</p></div></div>
+        <div class="tv-q" data-fade="up"><h3><button type="button" aria-expanded="false" aria-controls="tv-a1">What is the cancellation policy?<i aria-hidden="true"></i></button></h3><div class="tv-a" id="tv-a1"><p>Direct bookings enjoy flexible cancellation up to 7 days before arrival. For special holiday dates or partner channel bookings (Booking.com/Airbnb/Agoda), channel terms apply. Contact our team via WhatsApp for assistance.</p></div></div>
+        <div class="tv-q" data-fade="up"><h3><button type="button" aria-expanded="false" aria-controls="tv-a2">Is breakfast included?<i aria-hidden="true"></i></button></h3><div class="tv-a" id="tv-a2"><p>We offer floating breakfasts served directly in your private plunge pool, as well as traditional Sri Lankan and continental morning spreads, available with our curated stay packages or as an extra.</p></div></div>
+        <div class="tv-q" data-fade="up"><h3><button type="button" aria-expanded="false" aria-controls="tv-a3">How far is Galle Fort from Tranquil Terrace?<i aria-hidden="true"></i></button></h3><div class="tv-a" id="tv-a3"><p>Tranquil Terrace is situated in a tranquil cinnamon grove setting in Galle, approximately 4.5 km (a 12-minute tuk-tuk or car ride) from the historic UNESCO World Heritage Galle Fort and pristine southern beaches.</p></div></div>
+        <div class="tv-q" data-fade="up"><h3><button type="button" aria-expanded="false" aria-controls="tv-a4">Do both villas have private plunge pools?<i aria-hidden="true"></i></button></h3><div class="tv-a" id="tv-a4"><p>Yes, both Villa Araliya and Villa Olu each have their own completely private plunge pool exclusively for your use.</p></div></div>
+        <div class="tv-q" data-fade="up"><h3><button type="button" aria-expanded="false" aria-controls="tv-a5">How many guests can stay in each villa?<i aria-hidden="true"></i></button></h3><div class="tv-a" id="tv-a5"><p>Each villa is designed for intimate accommodating up to 2 adult guests in 1 king bedroom. For groups of up to 4 adults, you can book both Villa Araliya and Villa Olu together and have the whole property.</p></div></div>
+        <div class="tv-q" data-fade="up"><h3><button type="button" aria-expanded="false" aria-controls="tv-a6">How can I make a reservation?<i aria-hidden="true"></i></button></h3><div class="tv-a" id="tv-a6"><p>You can book directly through our WhatsApp team (+94 77 068 2366), use the online booking form on our website, or book via our official partner channels on Booking.com, Airbnb, and Agoda.</p></div></div>
+        <div class="tv-q" data-fade="up"><h3><button type="button" aria-expanded="false" aria-controls="tv-a7">Is parking available?<i aria-hidden="true"></i></button></h3><div class="tv-a" id="tv-a7"><p>Yes, complimentary, secure on-site private parking is available for cars, vans, and scooters.</p></div></div>
+        <div class="tv-q" data-fade="up"><h3><button type="button" aria-expanded="false" aria-controls="tv-a8">Can I contact the property through WhatsApp?<i aria-hidden="true"></i></button></h3><div class="tv-a" id="tv-a8"><p>Absolutely. Our direct WhatsApp team is available 24/7 at +94 77 068 2366 to assist with directions, airport transfers, floating breakfast orders, and local recommendations.</p></div></div>
+    </div>
+  </section>
+</main>
 
-    <!-- 8. Location & Distance Matrix ("Close enough to walk. Far enough to hear only palms.") -->
-    <section class="meta-location-section" id="location">
-      <div class="meta-location-grid">
-        <div class="meta-location-info">
-          <span class="meta-eyebrow">THE LOCATION</span>
-          <h2 class="meta-section-title">
-            Close enough to explore.<br/>
-            <em>Far enough to hear only palms.</em>
-          </h2>
-          <p class="meta-section-sub">
-            Located on serene Bogahawella Road in Karapitiya, Galle, Sri Lanka. An easy drive to the historic ramparts of Galle Fort, coastal surf breaks, and sandy southern beaches.
-          </p>
-
-          <div class="meta-location-distances">
-            <div class="meta-distance-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <div class="meta-distance-text">
-                <strong>10 Minutes to Historic UNESCO Galle Fort</strong>
-                <small>Boutique cafes, colonial ramparts &amp; sunset ocean views</small>
-              </div>
-            </div>
-            <div class="meta-distance-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <div class="meta-distance-text">
-                <strong>15 Minutes to Unawatuna &amp; Jungle Beach</strong>
-                <small>Golden swimming bays and beachside dining</small>
-              </div>
-            </div>
-            <div class="meta-distance-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <div class="meta-distance-text">
-                <strong>5 Minutes to Galle Railway &amp; Bus Station</strong>
-                <small>Direct access for trains arriving from Colombo</small>
-              </div>
-            </div>
-          </div>
-
-          <a class="meta-btn-primary" href="https://maps.app.goo.gl/RJAmGePoCYyHsJYX8" target="_blank" rel="noopener">
-            <span>Open in Google Maps</span>
-            <span>↗</span>
-          </a>
-        </div>
-
-        <!-- Google Maps Embed -->
-        <div class="meta-map-frame">
-          <iframe 
-            title="Tranquil Terrace Galle Map Location"
-            src="https://maps.google.com/maps?q=6.0750215,80.2264243&hl=en&z=15&output=embed" 
-            loading="lazy" 
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. FAQ Accordion Section -->
-    <!-- Professional FAQ Section (9 Verified Questions & Answers) -->
-    <section class="meta-faq-section" id="faq">
-      <div class="meta-faq-container">
-        <div style="text-align: center;">
-          <span class="meta-eyebrow">ESSENTIAL INFORMATION</span>
-          <h2 class="meta-section-title">
-            Frequently Asked Questions
-          </h2>
-          <p class="meta-section-sub" style="margin: 0.75rem auto 0; text-align: center;">
-            Everything you need to know about your private sanctuary in Galle
-          </p>
-        </div>
-
-        <div class="meta-faq-accordion" id="luxury-faq-accordion">
-          <!-- Q1 -->
-          <div class="meta-faq-item open">
-            <button type="button" class="meta-faq-question" aria-expanded="true">
-              <span>What time is check-in and check-out?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="meta-faq-answer">
-              <p>Check-in and check-out timings follow our official package schedules:<br/>&bull; <strong>Day Package:</strong> Check-in 10:00 AM &ndash; Check-out 3:00 PM<br/>&bull; <strong>Night Package:</strong> Check-in 5:00 PM &ndash; Check-out 9:00 AM (Next Day)<br/>&bull; <strong>Day &amp; Night Package:</strong> 11:00 AM &ndash; 9:00 AM (Next Day), or 5:00 PM &ndash; 3:00 PM (Next Day)<br/>Early check-in or late check-out can be requested via WhatsApp concierge (+94 77 068 2366) subject to villa availability.</p>
-            </div>
-          </div>
-
-          <!-- Q2 -->
-          <div class="meta-faq-item">
-            <button type="button" class="meta-faq-question" aria-expanded="false">
-              <span>What is the cancellation policy?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="meta-faq-answer">
-              <p>Direct bookings enjoy flexible cancellation up to 7 days before arrival. For special holiday dates or partner channel bookings (Booking.com/Airbnb/Agoda), channel terms apply. Contact our concierge via WhatsApp for assistance.</p>
-            </div>
-          </div>
-
-          <!-- Q3 -->
-          <div class="meta-faq-item">
-            <button type="button" class="meta-faq-question" aria-expanded="false">
-              <span>Is breakfast included?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="meta-faq-answer">
-              <p>We offer signature floating breakfasts served directly in your private plunge pool, as well as traditional Sri Lankan and continental morning spreads, available with our curated stay packages or as an à la carte upgrade.</p>
-            </div>
-          </div>
-
-          <!-- Q4 -->
-          <div class="meta-faq-item">
-            <button type="button" class="meta-faq-question" aria-expanded="false">
-              <span>How far is Galle Fort from Tranquil Terrace?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="meta-faq-answer">
-              <p>Tranquil Terrace is situated in a tranquil cinnamon grove setting in Galle, approximately 4.5 km (a picturesque 12-minute tuk-tuk or car ride) from the historic UNESCO World Heritage Galle Fort and pristine southern beaches.</p>
-            </div>
-          </div>
-
-          <!-- Q5 -->
-          <div class="meta-faq-item">
-            <button type="button" class="meta-faq-question" aria-expanded="false">
-              <span>Do both villas have private plunge pools?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="meta-faq-answer">
-              <p>Yes, both Villa Araliya and Villa Olu each have their own completely private plunge pool exclusively for your use.</p>
-            </div>
-          </div>
-
-          <!-- Q6 -->
-          <div class="meta-faq-item">
-            <button type="button" class="meta-faq-question" aria-expanded="false">
-              <span>How many guests can stay in each villa?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="meta-faq-answer">
-              <p>Each villa is designed for intimate luxury accommodating up to 2 adult guests in 1 king bedroom. For groups of up to 4 adults, you can book both Villa Araliya and Villa Olu together for an exclusive private property buyout.</p>
-            </div>
-          </div>
-
-          <!-- Q7 -->
-          <div class="meta-faq-item">
-            <button type="button" class="meta-faq-question" aria-expanded="false">
-              <span>How can I make a reservation?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="meta-faq-answer">
-              <p>You can book directly through our WhatsApp concierge (+94 77 068 2366) for guaranteed best rates, use the online booking form on our website, or book via our official partner channels on Booking.com, Airbnb, and Agoda.</p>
-            </div>
-          </div>
-
-          <!-- Q8 -->
-          <div class="meta-faq-item">
-            <button type="button" class="meta-faq-question" aria-expanded="false">
-              <span>Is parking available?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="meta-faq-answer">
-              <p>Yes, complimentary, secure on-site private parking is available for cars, vans, and scooters.</p>
-            </div>
-          </div>
-
-          <!-- Q9 -->
-          <div class="meta-faq-item">
-            <button type="button" class="meta-faq-question" aria-expanded="false">
-              <span>Can I contact the property through WhatsApp?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="meta-faq-answer">
-              <p>Absolutely. Our direct WhatsApp concierge is available 24/7 at +94 77 068 2366 to assist with directions, airport transfers, floating breakfast orders, and local recommendations.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- Instagram Social Proof Section -->
-    <section class="meta-instagram-section" id="moments">
-      <div class="meta-instagram-container">
-        <div class="meta-instagram-header">
-          <div class="meta-instagram-header-left">
-            <span class="meta-eyebrow">MOMENTS AT TRANQUIL TERRACE</span>
-            <h2 class="meta-section-title">Moments at Tranquil Terrace</h2>
-            <p class="meta-section-sub">Follow our journey on Instagram <a href="https://www.instagram.com/tranquil_terrace_galle/" target="_blank" rel="noopener" class="ig-handle-link">@tranquil_terrace_galle</a></p>
-          </div>
-          <div class="meta-instagram-header-right">
-            <a href="https://www.instagram.com/tranquil_terrace_galle/" target="_blank" rel="noopener" class="meta-btn-gold-instagram" aria-label="Follow Tranquil Terrace Galle on Instagram">
-              <svg class="ig-btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-              <span>Follow on Instagram ↗</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="meta-instagram-grid" id="instagram-cards-track">
-          <!-- Card 1 -->
-          <a href="https://www.instagram.com/tranquil_terrace_galle/" target="_blank" rel="noopener" class="meta-insta-card" aria-label="View on Instagram: Emerald Plunge Pool">
-            <div class="insta-img-wrapper">
-              <img src="assets/villa-0.webp" alt="Tranquil Terrace Galle - Emerald Plunge Pool" loading="lazy" width="600" height="600" />
-              <div class="insta-overlay">
-                <div class="insta-overlay-badge">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                </div>
-                <span class="insta-overlay-handle">@tranquil_terrace_galle</span>
-              </div>
-            </div>
-          </a>
-
-          <!-- Card 2 -->
-          <a href="https://www.instagram.com/tranquil_terrace_galle/" target="_blank" rel="noopener" class="meta-insta-card" aria-label="View on Instagram: King Bedroom Suite">
-            <div class="insta-img-wrapper">
-              <img src="assets/villa-1.webp" alt="Tranquil Terrace Galle - King Bedroom Suite" loading="lazy" width="600" height="600" />
-              <div class="insta-overlay">
-                <div class="insta-overlay-badge">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                </div>
-                <span class="insta-overlay-handle">@tranquil_terrace_galle</span>
-              </div>
-            </div>
-          </a>
-
-          <!-- Card 3 -->
-          <a href="https://www.instagram.com/tranquil_terrace_galle/" target="_blank" rel="noopener" class="meta-insta-card" aria-label="View on Instagram: Private Veranda & Lounge">
-            <div class="insta-img-wrapper">
-              <img src="assets/villa-2.webp" alt="Tranquil Terrace Galle - Private Garden Veranda" loading="lazy" width="600" height="600" />
-              <div class="insta-overlay">
-                <div class="insta-overlay-badge">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                </div>
-                <span class="insta-overlay-handle">@tranquil_terrace_galle</span>
-              </div>
-            </div>
-          </a>
-
-          <!-- Card 4 -->
-          <a href="https://www.instagram.com/tranquil_terrace_galle/" target="_blank" rel="noopener" class="meta-insta-card" aria-label="View on Instagram: Cinnamon Grove Courtyard">
-            <div class="insta-img-wrapper">
-              <img src="assets/villa-3.webp" alt="Tranquil Terrace Galle - Cinnamon Grove Courtyard" loading="lazy" width="600" height="600" />
-              <div class="insta-overlay">
-                <div class="insta-overlay-badge">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                </div>
-                <span class="insta-overlay-handle">@tranquil_terrace_galle</span>
-              </div>
-            </div>
-          </a>
-
-          <!-- Card 5 -->
-          <a href="https://www.instagram.com/tranquil_terrace_galle/" target="_blank" rel="noopener" class="meta-insta-card" aria-label="View on Instagram: Tropical Villa Architecture">
-            <div class="insta-img-wrapper">
-              <img src="assets/villa-4.webp" alt="Tranquil Terrace Galle - Modern Tropical Architecture" loading="lazy" width="600" height="600" />
-              <div class="insta-overlay">
-                <div class="insta-overlay-badge">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                </div>
-                <span class="insta-overlay-handle">@tranquil_terrace_galle</span>
-              </div>
-            </div>
-          </a>
-
-          <!-- Card 6 -->
-          <a href="https://www.instagram.com/tranquil_terrace_galle/" target="_blank" rel="noopener" class="meta-insta-card" aria-label="View on Instagram: Villa Olu Illuminated Night Pool">
-            <div class="insta-img-wrapper">
-              <img src="assets/villa-5.webp" alt="Tranquil Terrace Galle - Villa Olu Illuminated Night Pool" loading="lazy" width="600" height="600" />
-              <div class="insta-overlay">
-                <div class="insta-overlay-badge">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                </div>
-                <span class="insta-overlay-handle">@tranquil_terrace_galle</span>
-              </div>
-            </div>
-          </a>
-        </div>
-
-        <div class="meta-instagram-mobile-action">
-          <a href="https://www.instagram.com/tranquil_terrace_galle/" target="_blank" rel="noopener" class="meta-btn-gold-instagram full-width" aria-label="Follow Tranquil Terrace Galle on Instagram">
-            <svg class="ig-btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-            <span>Follow on Instagram ↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- 10. Preserved Luxury Footer matching approved design -->
   <footer class="tt-footer" id="site-footer" aria-label="Tranquil Terrace site footer">
   <div class="tt-landscape" aria-hidden="true">
     <div class="tt-sky-glow"></div>
@@ -2322,51 +903,8 @@
   <div class="tt-leaf tt-leaf-right" aria-hidden="true">&#10087;</div>
 </footer>
 
-  <!-- Ambient Audio & Luxury Floating Toggle Button (Bottom Left) -->
-  <audio id="ambient-audio" preload="none">
-    <source src="assets/ambient.mp3" type="audio/mp3">
-  </audio>
-  <button type="button" class="luxury-audio-toggle" id="luxury-audio-toggle" aria-label="Play ambient sound" title="Play ambient sound">
-    <svg class="audio-icon-muted" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-      <line x1="23" y1="9" x2="17" y2="15"></line>
-      <line x1="17" y1="9" x2="23" y2="15"></line>
-    </svg>
-    <svg class="audio-icon-playing" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-    </svg>
-  </button>
-  <div class="luxury-audio-tooltip" id="luxury-audio-tooltip" aria-hidden="true"><span>Play Ambient Sound</span></div>
-
-  <!-- Mobile Sticky Bottom Bar -->
-  <aside class="meta-mobile-sticky-bar" aria-label="Mobile booking action">
-    <div class="meta-sticky-bar-inner">
-      <div class="meta-sticky-price-col">
-        <span>TWO PRIVATE VILLAS</span>
-        <div>Day Packages from <strong data-price-lkr="12500">LKR 12,500</strong></div>
-      </div>
-      <a class="meta-btn-sticky-book" id="meta-sticky-book-btn" href="#booking-card" data-whatsapp-book="" aria-label="Book your stay on WhatsApp">
-        <span>Book Now &nearr;</span>
-      </a>
-    </div>
-  </aside>
-
-  <!-- Official Floating WhatsApp Concierge Button (#25D366) -->
-  <button type="button" class="meta-floating-whatsapp" id="floating-whatsapp" data-whatsapp-book="" aria-label="Chat or Book on WhatsApp">
-    <svg viewBox="0 0 36 36" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect width="36" height="36" rx="18" fill="#25D366"/>
-      <path d="M18 8.5C12.8 8.5 8.5 12.8 8.5 18C8.5 19.7 9 21.4 9.9 22.8L8.5 27.5L13.4 26.2C14.8 27 16.4 27.5 18 27.5C23.2 27.5 27.5 23.2 27.5 18C27.5 12.8 23.2 8.5 18 8.5ZM22.8 21.9C22.6 22.4 21.8 22.9 21.2 23C20.8 23.1 20.2 23.1 18.2 22.3C15.7 21.3 14 18.7 13.9 18.5C13.8 18.3 12.9 17.1 12.9 15.9C12.9 14.7 13.5 14.1 13.7 13.8C13.9 13.6 14.2 13.5 14.5 13.5C14.6 13.5 14.7 13.5 14.8 13.5C15.1 13.5 15.2 13.5 15.4 13.9C15.6 14.4 16.1 15.7 16.2 15.8C16.3 16 16.3 16.1 16.2 16.3C16.1 16.5 16 16.6 15.9 16.7C15.8 16.9 15.6 17 15.5 17.2C15.3 17.3 15.2 17.5 15.4 17.8C15.6 18.1 16.2 19.1 17.1 19.9C18.2 20.9 19.1 21.2 19.4 21.4C19.7 21.5 19.9 21.5 20.1 21.3C20.3 21 20.8 20.4 21 20.1C21.2 19.8 21.4 19.9 21.7 20C22 20.1 23.6 20.9 23.9 21.1C24.2 21.2 24.4 21.3 24.5 21.5C24.6 21.8 24.6 22.3 22.8 21.9Z" fill="#FFFFFF"/>
-    </svg>
-  </button>
-  <div class="tt-wa-tooltip" id="tt-wa-tooltip" aria-hidden="true"><span class="tt-wa-pulse-dot"></span><span>Chat or Book on WhatsApp</span></div>
-
-  <!-- Core Scripts -->
-  <script src="app.js"></script>
-  <script src="cinematic-3d.js"></script>
-  <script src="meta-redesign.js"></script>
-  <script defer src="whatsapp-booking.js"></script>
-  <script defer src="mobile-carousels.js"></script>
+  <div class="tv-dock"><span>Villa Araliya, Night<b>LKR 15,500</b></span><a class="tv-btn gold" href="#book">Book</a></div>
+  <script defer src="shell.js"></script>
+  <script defer src="home.js"></script>
 </body>
 </html>

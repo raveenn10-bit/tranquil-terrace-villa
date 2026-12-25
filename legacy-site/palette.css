@@ -1,0 +1,98 @@
+/* Inner pages: rounded shapes and calmer type to match the homepage. The footer keeps its own colours. */
+.tt-footer {
+  --cream: #f3f0e7;
+  --paper: #dfdacb;
+  --green: #304b3c;
+  --ink: #304b3c;
+  --gold: #a3916c;
+  --line: #c7c7b7;
+  --body: #717568;
+  --serif: 'Cormorant Garamond',Georgia,serif;
+  --sans: 'Manrope',Arial,sans-serif;
+  --cinematic-ivory: #f6f2e8;
+  --cinematic-forest: #173b30;
+  --cinematic-bronze: #b79258;
+  --cinematic-shadow: 0 34px 90px rgba(18,46,36,.18);
+  --color-warm-ivory: #F8F5F0;
+  --color-soft-cream: #F1ECE5;
+  --color-limestone: #E5DED5;
+  --color-white: #FFFFFF;
+  --color-charcoal: #34352F;
+  --color-dark-surface: #1C1E1D;
+  --color-muted-olive: #68705C;
+  --color-gold: #C17C60;
+  --color-gold-dark: #A6823C;
+  --color-border-light: rgba(20, 22, 21, 0.08);
+  --color-border-dark: rgba(255, 255, 255, 0.12);
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-ui: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 16px 40px -10px rgba(20, 22, 21, 0.08);
+  --shadow-float: 0 25px 60px -15px rgba(0, 0, 0, 0.22);
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+  --tt-wa-gold: #C8A45D;
+  --tt-wa-gold-dark: #A88440;
+  --tt-wa-gold-glow: rgba(200, 164, 93, 0.25);
+  --tt-wa-ivory: #FAF7F2;
+  --tt-wa-ivory-light: #FDFCFA;
+  --tt-wa-ivory-card: #F4EFE8;
+  --tt-wa-charcoal: #191C1A;
+  --tt-wa-charcoal-muted: #5B615A;
+  --tt-wa-green: #25D366;
+  --tt-wa-green-hover: #20BD5A;
+  --tt-wa-border: rgba(200, 164, 93, 0.3);
+  --tt-wa-font-serif: 'Cormorant Garamond', Georgia, serif;
+  --tt-wa-font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --tt-wa-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --color-sand-bg: #FAF6F1;
+  --color-sand-ivory: #FFFDFB;
+  --color-sand-card: #FFFFFF;
+  --color-terracotta: #C17C60;
+  --color-terracotta-dark: #A66349;
+  --color-terracotta-soft: #F6EEE9;
+  --color-charcoal-muted: #55574F;
+  --color-charcoal-light: #767870;
+  --color-warm-beige: #D6CEB8;
+  --color-warm-beige-light: #EFEADF;
+  --color-sand-border: rgba(52, 53, 47, 0.12);
+}
+html body main#main em,
+html body main em { font-style: normal !important; }
+html body main :is(h1, h2, h3, .meta-section-title) { letter-spacing: 0 !important; line-height: 1.12 !important; }
+html body main :is(blockquote, .review-text) { font: 400 17px/1.6 "Mulish", sans-serif !important; }
+
+/* Flat section colours, taken from the homepage */
+html body main#main > section.section,
+html body main#main > .meta-amenities-section { background: #fff !important; }
+html body main#main > section.inner-hero { background: #ffe9a8 !important; }
+html body main#main > section.stay-calendar,
+html body main#main > section.day-plan { background: #fff6dc !important; }
+html body main#main > section.stay-details,
+html body main#main > section.location { background: #d3eee9 !important; }
+html body main#main > section::before,
+html body main#main > section::after,
+html body main#main > .availability::after,
+html body main#main .calendar-orb { display: none !important; }
+
+/* Rounded buttons and fields */
+html body main :is(.button, button.button, .calendar-copy > a, .calendar-copy button[type="button"].button, .gallery-filter button, .filters button) { border-radius: 999px !important; }
+html body main#main .button { background: #7a2a1f !important; color: #fff !important; border-color: #7a2a1f !important; }
+html body main#main .button:hover { background: #2c1d5c !important; border-color: #2c1d5c !important; }
+html body main :is(select, input, textarea) { border-radius: 14px; }
+
+html body main#main .calendar-intro :is(h2, h2 em) { color: #7a2a1f !important; }
+html body main#main .calendar-intro h2 { color: #2a1b2e !important; }
+html body main#main .filters button.active { background: #7a2a1f !important; color: #fff !important; }
+html body main#main .inner-back { display: none !important; }
+@media (max-width: 640px) {
+  html body main#main .contact-layout h2 { font-size: 30px !important; overflow-wrap: normal !important; }
+}
+
+html body .tt-wa-modal .tt-wa-modal-close { position: absolute !important; top: 16px !important; right: 16px !important; left: auto !important; }
+
+/* Page not found */
+html body main.not-found-page { background: #2c1d5c !important; }
+html body main.not-found-page :is(h1, h2, h3, h1 em, h1 span) { color: #fff !important; }
+html body main.not-found-page h1 em { color: #ffe9a8 !important; }

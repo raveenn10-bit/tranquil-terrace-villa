@@ -43,6 +43,8 @@ export type ChannelSyncStatus = {
 export type AvailabilityResponse = {
   villa: VillaKey;
   blockedDates: string[];
+  /** Dates with a daytime visit; the evening is still free. */
+  dayVisits: string[];
   bookedRanges: BlockedRange[];
   channels: Record<ChannelKey, ChannelSyncStatus>;
   lastUpdated: string;
@@ -287,12 +289,18 @@ export async function fetchChannelIcs(
  * do not take the night. Unanswered inquiries count only while the owner setting is on.
  */
 async function getBlockingStays(villa: VillaKey): Promise<BookingRecord[]> {
+  return (await getHeldBookings(villa)).filter((b) => !isDayVisit(b));
+}
+
+const isDayVisit = (b: BookingRecord) => b.checkin.slice(0, 10) >= b.checkout.slice(0, 10);
+
+/** Every booking that holds the villa, day visits included. */
+async function getHeldBookings(villa: VillaKey): Promise<BookingRecord[]> {
   const [all, info] = await Promise.all([serverGetAllBookings(), serverGetPropertyInfo()]);
   return all.filter(
     (b) =>
       b.villaName === villa &&
-      (FIRM_STATUSES.includes(b.status) || (info.inquiriesBlockDates && b.status === "inquiry")) &&
-      b.checkin.slice(0, 10) < b.checkout.slice(0, 10)
+      (FIRM_STATUSES.includes(b.status) || (info.inquiriesBlockDates && b.status === "inquiry"))
   );
 }
 
@@ -367,7 +375,8 @@ export async function getVillaAvailability(
   const feeds = feedsState[villa] || { bookingUrl: "", airbnbUrl: "", agodaUrl: "" };
   
   // 1. Fetch internal DB confirmed/pending reservations
-  const internalRanges: BlockedRange[] = (await getBlockingStays(villa)).map((b) => ({
+  const held = await getHeldBookings(villa);
+  const internalRanges: BlockedRange[] = held.filter((b) => !isDayVisit(b)).map((b) => ({
     start: b.checkin.slice(0, 10),
     end: b.checkout.slice(0, 10),
     source: b.source || "Website",
@@ -469,6 +478,7 @@ export async function getVillaAvailability(
   return {
     villa,
     blockedDates,
+    dayVisits: Array.from(new Set(held.filter(isDayVisit).map((b) => b.checkin.slice(0, 10)))).sort(),
     bookedRanges: allRanges,
     channels,
     lastUpdated: nowStamp,

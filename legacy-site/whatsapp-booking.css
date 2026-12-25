@@ -5,19 +5,19 @@
    ========================================================================== */
 
 :root {
-  --tt-wa-gold: #C8A45D;
+  --tt-wa-gold: #8a5a00;
   --tt-wa-gold-dark: #A88440;
-  --tt-wa-gold-glow: rgba(200, 164, 93, 0.25);
-  --tt-wa-ivory: #FAF7F2;
+  --tt-wa-gold-glow: rgba(138, 90, 0, 0.25);
+  --tt-wa-ivory: #fffaec;
   --tt-wa-ivory-light: #FDFCFA;
   --tt-wa-ivory-card: #F4EFE8;
   --tt-wa-charcoal: #191C1A;
   --tt-wa-charcoal-muted: #5B615A;
   --tt-wa-green: #25D366;
   --tt-wa-green-hover: #20BD5A;
-  --tt-wa-border: rgba(200, 164, 93, 0.3);
-  --tt-wa-font-serif: 'Cormorant Garamond', Georgia, serif;
-  --tt-wa-font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --tt-wa-border: rgba(138, 90, 0, 0.3);
+  --tt-wa-font-serif: "Yeseva One", Georgia, serif;
+  --tt-wa-font-sans: "Mulish", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --tt-wa-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -186,7 +186,7 @@ a:hover .official-wa-icon {
   background: var(--tt-wa-ivory);
   border: 1px solid var(--tt-wa-gold);
   border-radius: 20px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(200, 164, 93, 0.35);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(138, 90, 0, 0.35);
   display: flex;
   flex-direction: column;
   max-height: 92vh;
@@ -393,7 +393,7 @@ a:hover .official-wa-icon {
 .tt-wa-villa-card.selected {
   background: #FAF3E6;
   border-color: var(--tt-wa-gold);
-  box-shadow: 0 4px 16px rgba(200, 164, 93, 0.25);
+  box-shadow: 0 4px 16px rgba(138, 90, 0, 0.25);
 }
 
 .tt-wa-villa-card-header {
@@ -466,7 +466,7 @@ a:hover .official-wa-icon {
 .tt-wa-pkg-tile.selected {
   background: #FAF3E6;
   border-color: var(--tt-wa-gold);
-  box-shadow: 0 4px 16px rgba(200, 164, 93, 0.25);
+  box-shadow: 0 4px 16px rgba(138, 90, 0, 0.25);
 }
 
 .tt-wa-pkg-radio {
@@ -598,14 +598,14 @@ a:hover .official-wa-icon {
   border-radius: 14px;
   padding: 14px 18px;
   margin: 1.4rem 0 1.25rem;
-  box-shadow: 0 4px 16px rgba(200, 164, 93, 0.18);
+  box-shadow: 0 4px 16px rgba(138, 90, 0, 0.18);
 }
 
 .tt-wa-rate-top {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(200, 164, 93, 0.35);
+  border-bottom: 1px solid rgba(138, 90, 0, 0.35);
   padding-bottom: 10px;
   margin-bottom: 10px;
 }

@@ -13,21 +13,21 @@
    ========================================================================== */
 
 :root {
-  --color-sand-bg: #FAF6F1;
+  --color-sand-bg: #ffffff;
   --color-sand-ivory: #FFFDFB;
   --color-sand-card: #FFFFFF;
-  --color-terracotta: #C17C60;
-  --color-terracotta-dark: #A66349;
-  --color-terracotta-soft: #F6EEE9;
-  --color-charcoal: #34352F;
-  --color-charcoal-muted: #55574F;
-  --color-charcoal-light: #767870;
-  --color-warm-beige: #D6CEB8;
-  --color-warm-beige-light: #EFEADF;
-  --color-sand-border: rgba(52, 53, 47, 0.12);
-  --color-gold: #C17C60; /* Replaces metallic brass with rich warm terracotta */
-  --font-editorial: "Cormorant Garamond", Georgia, serif;
-  --font-ui: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-terracotta: #7a2a1f;
+  --color-terracotta-dark: #5c1d14;
+  --color-terracotta-soft: #fff1c9;
+  --color-charcoal: #2a1b2e;
+  --color-charcoal-muted: #5b4a60;
+  --color-charcoal-light: #6b5b70;
+  --color-warm-beige: #ddd3e2;
+  --color-warm-beige-light: #ece6fa;
+  --color-sand-border: rgba(42, 27, 46, 0.12);
+  --color-gold: #7a2a1f; /* Replaces metallic brass with rich warm terracotta */
+  --font-editorial: "Yeseva One", Georgia, serif;
+  --font-ui: "Mulish", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 /* Global body & background */
@@ -39,19 +39,19 @@ body {
 
 /* Notice Bar in warm dark charcoal / terracotta */
 .meta-notice-bar {
-  background: #34352F !important;
-  color: #FAF6F1 !important;
-  border-bottom: 1px solid rgba(193, 124, 96, 0.3) !important;
+  background: #2a1b2e !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(122, 42, 31, 0.3) !important;
 }
 .meta-notice-bar span.sparkle {
-  color: #C17C60 !important;
+  color: #7a2a1f !important;
 }
 
 /* Header & Nav */
 header.taru-header,
 header.luxury-hotel-header,
 header {
-  background: rgba(250, 246, 241, 0.96) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
   border-bottom: 1px solid var(--color-sand-border) !important;
   color: var(--color-charcoal) !important;
   backdrop-filter: blur(12px) !important;
@@ -102,10 +102,10 @@ h2 em, h3 em {
 
 /* Hero Section */
 .meta-hero-copy .meta-eyebrow {
-  color: #EFEADF !important;
+  color: #ece6fa !important;
 }
 .meta-hero-copy .sparkle {
-  color: #C17C60 !important;
+  color: #7a2a1f !important;
 }
 .meta-btn-primary {
   background: var(--color-terracotta) !important;
@@ -115,15 +115,15 @@ h2 em, h3 em {
 .meta-btn-primary:hover {
   background: var(--color-terracotta-dark) !important;
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(193, 124, 96, 0.3) !important;
+  box-shadow: 0 10px 24px rgba(122, 42, 31, 0.3) !important;
 }
 .meta-btn-outline {
-  border-color: rgba(250, 246, 241, 0.4) !important;
-  color: #FAF6F1 !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  color: #ffffff !important;
 }
 .meta-btn-outline:hover {
-  background: rgba(250, 246, 241, 0.12) !important;
-  border-color: #FAF6F1 !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: #ffffff !important;
 }
 
 /* Horizontal Search Strip */
@@ -133,7 +133,7 @@ h2 em, h3 em {
 .meta-search-strip-bar {
   background: #FFFFFF !important;
   border: 1px solid var(--color-warm-beige) !important;
-  box-shadow: 0 16px 40px -10px rgba(52, 53, 47, 0.08) !important;
+  box-shadow: 0 16px 40px -10px rgba(42, 27, 46, 0.08) !important;
 }
 .search-strip-label {
   color: var(--color-terracotta) !important;
@@ -148,7 +148,7 @@ h2 em, h3 em {
 }
 .search-strip-cta-btn:hover {
   background: var(--color-terracotta-dark) !important;
-  box-shadow: 0 8px 20px rgba(193, 124, 96, 0.35) !important;
+  box-shadow: 0 8px 20px rgba(122, 42, 31, 0.35) !important;
 }
 .meta-subnav-strip {
   border-bottom: 1px solid var(--color-sand-border) !important;
@@ -162,7 +162,7 @@ h2 em, h3 em {
 
 /* Curated Amenities */
 .meta-amenities-section {
-  background: #FAF6F1 !important;
+  background: #ffffff !important;
   border-bottom: 1px solid var(--color-sand-border) !important;
 }
 .meta-amenity-card {
@@ -172,7 +172,7 @@ h2 em, h3 em {
 .meta-amenity-card:hover {
   border-color: var(--color-terracotta) !important;
   transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(193, 124, 96, 0.12) !important;
+  box-shadow: 0 12px 30px rgba(122, 42, 31, 0.12) !important;
 }
 .meta-amenity-icon-wrap {
   background: var(--color-terracotta-soft) !important;
@@ -187,7 +187,7 @@ h2 em, h3 em {
 
 /* Villas Showcase */
 .meta-villas-section {
-  background: #F5EFE6 !important;
+  background: #fff6dc !important;
   border-bottom: 1px solid var(--color-sand-border) !important;
 }
 .meta-villa-card {
@@ -196,7 +196,7 @@ h2 em, h3 em {
 }
 .meta-villa-badge {
   background: var(--color-charcoal) !important;
-  color: #FAF6F1 !important;
+  color: #ffffff !important;
 }
 .meta-villa-rates {
   color: var(--color-terracotta) !important;
@@ -219,13 +219,13 @@ h2 em, h3 em {
 
 /* Calendar Section */
 .meta-calendar-section {
-  background: #FAF6F1 !important;
+  background: #ffffff !important;
   border-bottom: 1px solid var(--color-sand-border) !important;
 }
 .meta-cal-card {
   background: #FFFFFF !important;
   border: 1px solid var(--color-warm-beige) !important;
-  box-shadow: 0 16px 40px -10px rgba(52, 53, 47, 0.08) !important;
+  box-shadow: 0 16px 40px -10px rgba(42, 27, 46, 0.08) !important;
 }
 .meta-cal-villa-tab.active {
   background: var(--color-terracotta) !important;
@@ -253,7 +253,7 @@ h2 em, h3 em {
 
 /* 3-Column Luxury Packages Section */
 .meta-packages-section {
-  background: #F5EFE6 !important;
+  background: #fff6dc !important;
   padding: 6rem 1.5rem !important;
   border-bottom: 1px solid var(--color-sand-border) !important;
 }
@@ -290,17 +290,17 @@ h2 em, h3 em {
   flex-direction: column;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
-  box-shadow: 0 4px 20px rgba(52, 53, 47, 0.04);
+  box-shadow: 0 4px 20px rgba(42, 27, 46, 0.04);
 }
 .luxury-package-card:hover {
   transform: translateY(-6px);
   border-color: var(--color-terracotta);
-  box-shadow: 0 20px 40px -10px rgba(193, 124, 96, 0.18);
+  box-shadow: 0 20px 40px -10px rgba(122, 42, 31, 0.18);
 }
 .luxury-package-card.featured {
   border-color: var(--color-terracotta);
   background: #FFFDFB;
-  box-shadow: 0 12px 36px rgba(193, 124, 96, 0.12);
+  box-shadow: 0 12px 36px rgba(122, 42, 31, 0.12);
 }
 .pkg-card-badge {
   font-family: var(--font-ui);
@@ -550,7 +550,7 @@ h2 em, h3 em {
 .pkg-btn-terracotta:hover {
   background: var(--color-terracotta-dark);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(193, 124, 96, 0.35);
+  box-shadow: 0 8px 20px rgba(122, 42, 31, 0.35);
 }
 .pkg-arrow {
   transition: transform 0.2s ease;
@@ -561,7 +561,7 @@ h2 em, h3 em {
 
 /* Special Offers Section */
 .meta-special-offers-section {
-  background: #FAF6F1 !important;
+  background: #ffffff !important;
   padding: 5.5rem 1.5rem !important;
   border-bottom: 1px solid var(--color-sand-border) !important;
 }
@@ -586,7 +586,7 @@ h2 em, h3 em {
   border: 1px solid var(--color-warm-beige);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(52, 53, 47, 0.05);
+  box-shadow: 0 4px 20px rgba(42, 27, 46, 0.05);
   display: flex;
   flex-direction: column;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -594,7 +594,7 @@ h2 em, h3 em {
 .special-offer-card:hover {
   transform: translateY(-4px);
   border-color: var(--color-terracotta);
-  box-shadow: 0 16px 36px rgba(193, 124, 96, 0.15);
+  box-shadow: 0 16px 36px rgba(122, 42, 31, 0.15);
 }
 .offer-card-media {
   position: relative;
@@ -675,7 +675,7 @@ h2 em, h3 em {
 
 /* Reviews Section in Warm Sand */
 .meta-reviews-section {
-  background: #F5EFE6 !important;
+  background: #fff6dc !important;
   border-bottom: 1px solid var(--color-sand-border) !important;
 }
 .meta-google-badge {
@@ -705,7 +705,7 @@ h2 em, h3 em {
 
 /* Location Section */
 .meta-location-section {
-  background: #FAF6F1 !important;
+  background: #ffffff !important;
   border-bottom: 1px solid var(--color-sand-border) !important;
 }
 .meta-location-matrix-card {
@@ -729,7 +729,7 @@ h2 em, h3 em {
 
 /* FAQ Accordion Section */
 .meta-faq-section {
-  background: #F5EFE6 !important;
+  background: #fff6dc !important;
   border-bottom: 1px solid var(--color-sand-border) !important;
 }
 .meta-faq-item {
@@ -751,7 +751,7 @@ h2 em, h3 em {
 
 /* Instagram Moments */
 .meta-instagram-section {
-  background: #FAF6F1 !important;
+  background: #ffffff !important;
   border-bottom: 1px solid var(--color-sand-border) !important;
 }
 .meta-btn-follow-ig {
@@ -764,7 +764,7 @@ h2 em, h3 em {
 
 /* Mobile Sticky Bottom Bar */
 .meta-mobile-sticky-bar {
-  background: rgba(250, 246, 241, 0.96) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
   border-top: 1px solid var(--color-warm-beige) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
@@ -791,8 +791,8 @@ h2 em, h3 em {
   gap: 0.25rem;
   margin: 1.25rem 0 1.75rem 0;
   padding: 0.85rem 1.6rem;
-  background: rgba(250, 246, 241, 0.14);
-  border: 1px solid rgba(250, 246, 241, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 9999px;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -803,12 +803,12 @@ h2 em, h3 em {
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #FAF6F1;
+  color: #ffffff;
 }
 .meta-hero-rate-sub {
   font-family: var(--font-ui);
   font-size: 0.76rem;
-  color: #D6CEB8;
+  color: #ddd3e2;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -822,14 +822,14 @@ h2 em, h3 em {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(250, 246, 241, 0.94);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--color-warm-beige);
   color: var(--color-charcoal);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(52, 53, 47, 0.12);
+  box-shadow: 0 4px 16px rgba(42, 27, 46, 0.12);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -839,7 +839,7 @@ h2 em, h3 em {
   transform: scale(1.08);
   border-color: var(--color-terracotta);
   color: var(--color-terracotta);
-  box-shadow: 0 6px 20px rgba(193, 124, 96, 0.28);
+  box-shadow: 0 6px 20px rgba(122, 42, 31, 0.28);
 }
 .luxury-audio-toggle.is-playing {
   background: #FFFFFF;
@@ -871,7 +871,7 @@ h2 em, h3 em {
   bottom: 28px;
   z-index: 998;
   background: var(--color-charcoal);
-  color: #FAF6F1;
+  color: #ffffff;
   font-family: var(--font-ui);
   font-size: 0.72rem;
   font-weight: 600;
@@ -1525,20 +1525,20 @@ h2 em, h3 em {
 /* 1. "Enquire for 4 Guests ↗" Button High Contrast Visibility Fix (can not see fix) */
 .meta-villas-unified-notice {
   background: #FFFDFB !important;
-  border: 1px solid rgba(52, 53, 47, 0.12) !important;
-  box-shadow: 0 8px 24px rgba(52, 53, 47, 0.05) !important;
+  border: 1px solid rgba(42, 27, 46, 0.12) !important;
+  box-shadow: 0 8px 24px rgba(42, 27, 46, 0.05) !important;
   border-radius: 14px !important;
 }
 .meta-villas-unified-notice p {
-  color: #34352F !important;
+  color: #2a1b2e !important;
 }
 .meta-villas-unified-notice p strong {
-  color: #141615 !important;
+  color: #2a1b2e !important;
 }
 .meta-villas-unified-notice .meta-btn-outline {
-  background: #34352F !important;
+  background: #2a1b2e !important;
   color: #FFFFFF !important;
-  border: 1px solid #34352F !important;
+  border: 1px solid #2a1b2e !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -1549,7 +1549,7 @@ h2 em, h3 em {
   font-size: 0.88rem !important;
   letter-spacing: 0.02em !important;
   text-decoration: none !important;
-  box-shadow: 0 4px 14px rgba(52, 53, 47, 0.2) !important;
+  box-shadow: 0 4px 14px rgba(42, 27, 46, 0.2) !important;
   transition: all 0.25s ease !important;
   white-space: nowrap !important;
 }
@@ -1560,11 +1560,11 @@ h2 em, h3 em {
   visibility: visible !important;
 }
 .meta-villas-unified-notice .meta-btn-outline:hover {
-  background: #C17C60 !important;
-  border-color: #C17C60 !important;
+  background: #7a2a1f !important;
+  border-color: #7a2a1f !important;
   color: #FFFFFF !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 8px 20px rgba(193, 124, 96, 0.35) !important;
+  box-shadow: 0 8px 20px rgba(122, 42, 31, 0.35) !important;
 }
 .meta-villas-unified-notice .meta-btn-outline:hover span {
   color: #FFFFFF !important;
@@ -1593,17 +1593,17 @@ h2 em, h3 em {
   max-width: 640px !important;
   line-height: 1.65 !important;
   font-size: 0.95rem !important;
-  color: #55574F !important;
+  color: #5b4a60 !important;
 }
 
 /* 3. Phase 1: Critical Mobile Navigation Menu Links Fix */
 .luxury-mobile-drawer {
-  background: #FAF6F1 !important;
-  color: #34352F !important;
+  background: #ffffff !important;
+  color: #2a1b2e !important;
   z-index: 99999 !important;
 }
 .luxury-mobile-drawer .drawer-scroller {
-  background: #FAF6F1 !important;
+  background: #ffffff !important;
   display: flex !important;
   flex-direction: column !important;
   min-height: 100% !important;
@@ -1611,16 +1611,16 @@ h2 em, h3 em {
   box-sizing: border-box !important;
 }
 .luxury-mobile-drawer .drawer-top-bar {
-  border-bottom: 1px solid rgba(52, 53, 47, 0.08) !important;
+  border-bottom: 1px solid rgba(42, 27, 46, 0.08) !important;
 }
 .luxury-mobile-drawer .drawer-eyebrow {
-  color: #34352F !important;
+  color: #2a1b2e !important;
   font-family: var(--font-ui) !important;
   font-weight: 700 !important;
   letter-spacing: 0.18em !important;
 }
 .luxury-mobile-drawer .drawer-close-btn {
-  color: #34352F !important;
+  color: #2a1b2e !important;
 }
 .luxury-mobile-drawer .drawer-crest-center {
   padding: 1.5rem 0 1rem !important;
@@ -1655,13 +1655,13 @@ nav.drawer-nav-menu,
   opacity: 1 !important;
   visibility: visible !important;
   transform: none !important;
-  border-bottom: 1px solid rgba(52, 53, 47, 0.08) !important;
+  border-bottom: 1px solid rgba(42, 27, 46, 0.08) !important;
 }
 .luxury-mobile-drawer .drawer-nav-link {
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
-  color: #34352F !important;
+  color: #2a1b2e !important;
   font-family: var(--font-editorial) !important;
   font-size: 1.55rem !important;
   font-weight: 600 !important;
@@ -1673,16 +1673,16 @@ nav.drawer-nav-menu,
 }
 .luxury-mobile-drawer .drawer-nav-link:hover,
 .luxury-mobile-drawer .drawer-nav-link.active {
-  color: #C17C60 !important;
+  color: #7a2a1f !important;
 }
 .luxury-mobile-drawer .drawer-sub-item .drawer-nav-link {
   font-size: 1.15rem !important;
-  color: #6C726B !important;
+  color: #5b4a60 !important;
   padding: 0.4rem 0 !important;
   letter-spacing: 0.08em !important;
 }
 .luxury-mobile-drawer .drawer-sub-item .drawer-nav-link:hover {
-  color: #C17C60 !important;
+  color: #7a2a1f !important;
 }
 .luxury-mobile-drawer .drawer-footer-actions,
 .luxury-mobile-drawer.is-open .drawer-footer-actions {
@@ -1704,13 +1704,13 @@ nav.drawer-nav-menu,
   letter-spacing: 0.1em !important;
   text-transform: uppercase !important;
   text-decoration: none !important;
-  box-shadow: 0 8px 24px rgba(193, 124, 96, 0.25) !important;
+  box-shadow: 0 8px 24px rgba(122, 42, 31, 0.25) !important;
 }
 .luxury-mobile-drawer .drawer-book-cta:hover {
   background: var(--color-terracotta-dark) !important;
 }
 .luxury-mobile-drawer .drawer-contact-line a {
-  color: #34352F !important;
+  color: #2a1b2e !important;
 }
 .luxury-mobile-drawer .drawer-wa-line a {
   color: #25D366 !important;
@@ -1731,7 +1731,7 @@ nav.drawer-nav-menu,
     flex-direction: column !important;
     justify-content: flex-end !important;
     overflow: hidden !important;
-    background: #141615 !important;
+    background: #2a1b2e !important;
     padding: 0 !important;
     margin: 0 !important;
     left: 0 !important;
@@ -1781,10 +1781,10 @@ nav.drawer-nav-menu,
     z-index: 2 !important;
     background: linear-gradient(
       180deg,
-      rgba(20, 22, 21, 0.35) 0%,
-      rgba(20, 22, 21, 0.15) 30%,
-      rgba(20, 22, 21, 0.65) 65%,
-      rgba(20, 22, 21, 0.94) 100%
+      rgba(42, 27, 46, 0.35) 0%,
+      rgba(42, 27, 46, 0.15) 30%,
+      rgba(42, 27, 46, 0.65) 65%,
+      rgba(42, 27, 46, 0.94) 100%
     ) !important;
     pointer-events: none !important;
   }
@@ -1817,7 +1817,7 @@ nav.drawer-nav-menu,
     font-size: 0.68rem !important;
     letter-spacing: 0.16em !important;
     margin-bottom: 0.4rem !important;
-    color: #E2CA92 !important;
+    color: #ffe9a8 !important;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7) !important;
     font-weight: 600 !important;
   }
@@ -1870,7 +1870,7 @@ header,
   right: 0 !important;
   width: 100% !important;
   z-index: 9500 !important;
-  background: rgba(250, 246, 241, 0.97) !important;
+  background: rgba(255, 255, 255, 0.97) !important;
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
   border-bottom: 1px solid rgba(37, 40, 36, 0.08) !important;
@@ -1887,7 +1887,7 @@ header.luxury-hotel-header.compact,
 header.compact,
 #site-header.scrolled,
 #site-header.compact {
-  box-shadow: 0 4px 24px rgba(20, 22, 21, 0.07) !important;
+  box-shadow: 0 4px 24px rgba(42, 27, 46, 0.07) !important;
   border-bottom-color: rgba(37, 40, 36, 0.12) !important;
 }
 
@@ -1946,10 +1946,10 @@ header.compact,
 
 .booking-amenity-cat {
   background: #FFFFFF !important;
-  border: 1px solid rgba(193, 124, 96, 0.18) !important;
+  border: 1px solid rgba(122, 42, 31, 0.18) !important;
   border-radius: 14px !important;
   padding: 20px 18px !important;
-  box-shadow: 0 2px 10px rgba(52, 53, 47, 0.04) !important;
+  box-shadow: 0 2px 10px rgba(42, 27, 46, 0.04) !important;
   display: flex !important;
   flex-direction: column !important;
   box-sizing: border-box !important;
@@ -1957,18 +1957,18 @@ header.compact,
 }
 
 .booking-amenity-cat:hover {
-  border-color: rgba(193, 124, 96, 0.4) !important;
-  box-shadow: 0 4px 16px rgba(193, 124, 96, 0.08) !important;
+  border-color: rgba(122, 42, 31, 0.4) !important;
+  box-shadow: 0 4px 16px rgba(122, 42, 31, 0.08) !important;
 }
 
 .booking-cat-title {
-  font-family: var(--font-ui, "Manrope", sans-serif) !important;
+  font-family: var(--font-ui, "Mulish", sans-serif) !important;
   font-size: 0.98rem !important;
   font-weight: 700 !important;
-  color: var(--color-charcoal, #34352F) !important;
+  color: var(--color-charcoal, #2a1b2e) !important;
   margin: 0 0 14px 0 !important;
   padding-bottom: 10px !important;
-  border-bottom: 1px solid rgba(193, 124, 96, 0.14) !important;
+  border-bottom: 1px solid rgba(122, 42, 31, 0.14) !important;
   display: flex !important;
   align-items: center !important;
   gap: 8px !important;
@@ -1976,7 +1976,7 @@ header.compact,
 }
 
 .booking-cat-bullet {
-  color: var(--color-terracotta, #C17C60) !important;
+  color: var(--color-terracotta, #7a2a1f) !important;
   font-size: 0.82rem !important;
   line-height: 1 !important;
 }
@@ -1996,7 +1996,7 @@ header.compact,
   justify-content: space-between !important;
   gap: 10px !important;
   padding: 7px 0 !important;
-  border-bottom: 1px dashed rgba(52, 53, 47, 0.09) !important;
+  border-bottom: 1px dashed rgba(42, 27, 46, 0.09) !important;
   font-size: 0.85rem !important;
   line-height: 1.4 !important;
 }
@@ -2006,13 +2006,13 @@ header.compact,
 }
 
 .booking-amenity-list .amenity-name {
-  color: var(--color-charcoal, #34352F) !important;
+  color: var(--color-charcoal, #2a1b2e) !important;
   font-weight: 500 !important;
   flex: 1 1 auto !important;
 }
 
 .booking-amenity-list .amenity-tag {
-  color: var(--color-terracotta, #C17C60) !important;
+  color: var(--color-terracotta, #7a2a1f) !important;
   font-size: 0.74rem !important;
   font-weight: 600 !important;
   white-space: nowrap !important;
@@ -2103,7 +2103,7 @@ main,
     margin-top: 16px !important;
     font-size: 0.74rem !important;
     letter-spacing: 0.12em !important;
-    color: var(--color-charcoal-light, #767870) !important;
+    color: var(--color-charcoal-light, #6b5b70) !important;
     text-decoration: none !important;
   }
 
@@ -2163,8 +2163,8 @@ main,
     border-radius: 16px !important;
     margin: 20px 0 !important;
     background: #FFFFFF !important;
-    border: 1px solid rgba(193, 124, 96, 0.2) !important;
-    box-shadow: 0 4px 20px rgba(52, 53, 47, 0.06) !important;
+    border: 1px solid rgba(122, 42, 31, 0.2) !important;
+    box-shadow: 0 4px 20px rgba(42, 27, 46, 0.06) !important;
   }
 
   form.availability label,
@@ -2176,7 +2176,7 @@ main,
     margin: 0 !important;
     padding: 0 !important;
     border: none !important;
-    color: var(--color-charcoal, #34352F) !important;
+    color: var(--color-charcoal, #2a1b2e) !important;
     font-size: 0.72rem !important;
     font-weight: 700 !important;
     letter-spacing: 0.1em !important;
@@ -2192,12 +2192,12 @@ main,
     width: 100% !important;
     height: 48px !important;
     box-sizing: border-box !important;
-    background: #FAF8F5 !important;
-    border: 1px solid rgba(52, 53, 47, 0.16) !important;
+    background: #fffaec !important;
+    border: 1px solid rgba(42, 27, 46, 0.16) !important;
     border-radius: 10px !important;
     padding: 10px 14px !important;
     font-size: 0.92rem !important;
-    color: var(--color-charcoal, #34352F) !important;
+    color: var(--color-charcoal, #2a1b2e) !important;
   }
 
   form.availability .button,
@@ -2216,10 +2216,10 @@ main,
     padding: 12px 20px !important;
     font-size: 0.92rem !important;
     font-weight: 700 !important;
-    background: var(--color-terracotta, #C17C60) !important;
-    border: 1px solid var(--color-terracotta, #C17C60) !important;
+    background: var(--color-terracotta, #7a2a1f) !important;
+    border: 1px solid var(--color-terracotta, #7a2a1f) !important;
     color: #FFFFFF !important;
-    box-shadow: 0 4px 14px rgba(193, 124, 96, 0.35) !important;
+    box-shadow: 0 4px 14px rgba(122, 42, 31, 0.35) !important;
     position: static !important;
     align-self: stretch !important;
   }
@@ -2236,7 +2236,7 @@ main,
     margin: 0 !important;
     border-radius: 16px !important;
     background: #FFFFFF !important;
-    border: 1px solid rgba(193, 124, 96, 0.2) !important;
+    border: 1px solid rgba(122, 42, 31, 0.2) !important;
   }
   .comparison table {
     width: 100% !important;
@@ -2265,7 +2265,7 @@ main,
     width: 100% !important;
     box-sizing: border-box !important;
     background: #FFFFFF !important;
-    border: 1px solid rgba(52, 53, 47, 0.14) !important;
+    border: 1px solid rgba(42, 27, 46, 0.14) !important;
     border-radius: 12px !important;
     padding: 13px 16px !important;
     display: flex !important;
@@ -2278,7 +2278,7 @@ main,
   }
 
   .channel-link:hover {
-    border-color: var(--color-terracotta, #C17C60) !important;
+    border-color: var(--color-terracotta, #7a2a1f) !important;
     background: #FFFDFB !important;
   }
 
@@ -2292,7 +2292,7 @@ main,
 
   .channel-link > small {
     font-size: 0.72rem !important;
-    color: var(--color-charcoal-muted, #55574F) !important;
+    color: var(--color-charcoal-muted, #5b4a60) !important;
     font-weight: 500 !important;
   }
 
@@ -2307,10 +2307,10 @@ main,
     left: 0 !important;
     right: 0 !important;
     z-index: 9998 !important;
-    background: rgba(250, 246, 241, 0.98) !important;
+    background: rgba(255, 255, 255, 0.98) !important;
     border-top: 1px solid var(--color-warm-beige) !important;
     padding: 0.65rem 1rem calc(env(safe-area-inset-bottom, 0px) + 0.65rem) !important;
-    box-shadow: 0 -4px 20px rgba(52, 53, 47, 0.08) !important;
+    box-shadow: 0 -4px 20px rgba(42, 27, 46, 0.08) !important;
   }
 
   .meta-sticky-bar-inner {
@@ -2332,16 +2332,16 @@ main,
     font-size: 0.64rem !important;
     font-weight: 700 !important;
     letter-spacing: 0.12em !important;
-    color: var(--color-terracotta, #C17C60) !important;
+    color: var(--color-terracotta, #7a2a1f) !important;
     text-transform: uppercase !important;
     white-space: nowrap !important;
     line-height: 1.2 !important;
   }
 
   .meta-sticky-price-col div {
-    font-family: var(--font-ui, "Manrope", sans-serif) !important;
+    font-family: var(--font-ui, "Mulish", sans-serif) !important;
     font-size: 0.8rem !important;
-    color: var(--color-charcoal, #34352F) !important;
+    color: var(--color-charcoal, #2a1b2e) !important;
     white-space: nowrap !important;
     line-height: 1.3 !important;
     margin-top: 1px !important;
@@ -2350,7 +2350,7 @@ main,
   .meta-sticky-price-col strong {
     font-weight: 800 !important;
     font-size: 0.96rem !important;
-    color: var(--color-terracotta, #C17C60) !important;
+    color: var(--color-terracotta, #7a2a1f) !important;
     white-space: nowrap !important;
   }
 
@@ -2360,7 +2360,7 @@ main,
     font-size: 0.84rem !important;
     font-weight: 700 !important;
     flex-shrink: 0 !important;
-    background: var(--color-terracotta, #C17C60) !important;
+    background: var(--color-terracotta, #7a2a1f) !important;
     border-radius: 9999px !important;
     color: #FFFFFF !important;
   }
@@ -2390,19 +2390,19 @@ main,
 .comparison .button,
 .page-inner .comparison .button,
 .stay-details .button {
-  background: var(--color-terracotta, #C17C60) !important;
-  border: 1px solid var(--color-terracotta, #C17C60) !important;
+  background: var(--color-terracotta, #7a2a1f) !important;
+  border: 1px solid var(--color-terracotta, #7a2a1f) !important;
   color: #FFFFFF !important;
   border-radius: 9999px !important;
   padding: 12px 24px !important;
-  font-family: var(--font-ui, "Manrope", sans-serif) !important;
+  font-family: var(--font-ui, "Mulish", sans-serif) !important;
   font-weight: 700 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 8px !important;
   margin-top: 18px !important;
-  box-shadow: 0 4px 14px rgba(193, 124, 96, 0.3) !important;
+  box-shadow: 0 4px 14px rgba(122, 42, 31, 0.3) !important;
   cursor: pointer !important;
   text-decoration: none !important;
 }
@@ -2410,8 +2410,8 @@ main,
 .comparison .button:hover,
 .page-inner .comparison .button:hover,
 .stay-details .button:hover {
-  background: var(--color-terracotta-dark, #A66349) !important;
-  border-color: var(--color-terracotta-dark, #A66349) !important;
+  background: var(--color-terracotta-dark, #5c1d14) !important;
+  border-color: var(--color-terracotta-dark, #5c1d14) !important;
   transform: translateY(-2px) !important;
 }
 
@@ -2421,10 +2421,10 @@ main,
    ========================================================================== */
 .page-inner .availability {
   background: #FFFFFF !important;
-  color: var(--color-charcoal, #34352F) !important;
-  border: 1px solid var(--color-warm-beige, #D6CEB8) !important;
+  color: var(--color-charcoal, #2a1b2e) !important;
+  border: 1px solid var(--color-warm-beige, #ddd3e2) !important;
   border-radius: 16px !important;
-  box-shadow: 0 16px 40px -10px rgba(52, 53, 47, 0.08) !important;
+  box-shadow: 0 16px 40px -10px rgba(42, 27, 46, 0.08) !important;
   margin: 35px auto 40px !important;
   width: calc(100% - 16% + 40px) !important;
   max-width: 1240px !important;
@@ -2435,8 +2435,8 @@ main,
 }
 
 .page-inner .availability-intro span.eyebrow {
-  color: var(--color-terracotta, #C17C60) !important;
-  font-family: var(--font-ui, "Manrope", sans-serif) !important;
+  color: var(--color-terracotta, #7a2a1f) !important;
+  font-family: var(--font-ui, "Mulish", sans-serif) !important;
   font-size: 0.68rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.18em !important;
@@ -2444,33 +2444,33 @@ main,
 }
 
 .page-inner .availability-intro span:last-child {
-  font-family: var(--font-editorial, "Cormorant Garamond", serif) !important;
+  font-family: var(--font-editorial, "Yeseva One", serif) !important;
   font-size: 1.35rem !important;
   font-weight: 600 !important;
-  color: var(--color-charcoal, #34352F) !important;
+  color: var(--color-charcoal, #2a1b2e) !important;
   display: block !important;
   margin-top: 2px !important;
 }
 
 .page-inner .availability label {
-  font-family: var(--font-ui, "Manrope", sans-serif) !important;
+  font-family: var(--font-ui, "Mulish", sans-serif) !important;
   font-size: 0.68rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.12em !important;
-  color: var(--color-terracotta, #C17C60) !important;
+  color: var(--color-terracotta, #7a2a1f) !important;
   display: flex !important;
   flex-direction: column !important;
   gap: 6px !important;
-  border-left: 1px solid rgba(52, 53, 47, 0.12) !important;
+  border-left: 1px solid rgba(42, 27, 46, 0.12) !important;
   padding-left: 16px !important;
 }
 
 .page-inner .availability input,
 .page-inner .availability select {
-  font-family: var(--font-ui, "Manrope", sans-serif) !important;
+  font-family: var(--font-ui, "Mulish", sans-serif) !important;
   font-size: 0.92rem !important;
   font-weight: 600 !important;
-  color: var(--color-charcoal, #34352F) !important;
+  color: var(--color-charcoal, #2a1b2e) !important;
   background: transparent !important;
   border: none !important;
   outline: none !important;
@@ -2479,17 +2479,17 @@ main,
 }
 
 .page-inner .availability .button {
-  background: var(--color-terracotta, #C17C60) !important;
+  background: var(--color-terracotta, #7a2a1f) !important;
   color: #FFFFFF !important;
-  border: 1px solid var(--color-terracotta, #C17C60) !important;
-  font-family: var(--font-ui, "Manrope", sans-serif) !important;
+  border: 1px solid var(--color-terracotta, #7a2a1f) !important;
+  font-family: var(--font-ui, "Mulish", sans-serif) !important;
   font-size: 0.84rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
   border-radius: 9999px !important;
   padding: 14px 24px !important;
-  box-shadow: 0 4px 15px rgba(193, 124, 96, 0.35) !important;
+  box-shadow: 0 4px 15px rgba(122, 42, 31, 0.35) !important;
   cursor: pointer !important;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
   display: inline-flex !important;
@@ -2499,11 +2499,11 @@ main,
 }
 
 .page-inner .availability .button:hover {
-  background: var(--color-terracotta-dark, #A66349) !important;
-  border-color: var(--color-terracotta-dark, #A66349) !important;
+  background: var(--color-terracotta-dark, #5c1d14) !important;
+  border-color: var(--color-terracotta-dark, #5c1d14) !important;
   color: #FFFFFF !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 8px 22px rgba(193, 124, 96, 0.45) !important;
+  box-shadow: 0 8px 22px rgba(122, 42, 31, 0.45) !important;
 }
 
 /* Ensure inner-back breadcrumbs always have comfortable breathing room */
@@ -2512,10 +2512,10 @@ main,
 }
 .page-inner .inner-back {
   bottom: 18px !important;
-  color: var(--color-charcoal-muted, #55574F) !important;
+  color: var(--color-charcoal-muted, #5b4a60) !important;
 }
 .page-inner .inner-back:hover {
-  color: var(--color-terracotta, #C17C60) !important;
+  color: var(--color-terracotta, #7a2a1f) !important;
 }
 
 /* Ensure calendar sync indicator wraps cleanly on small mobile viewports */
@@ -2544,16 +2544,16 @@ main,
 .meta-review-card,
 .review-marquee-card {
   background: #FFFFFF !important;
-  border: 1px solid rgba(200, 164, 93, 0.28) !important;
+  border: 1px solid rgba(138, 90, 0, 0.28) !important;
   border-radius: 20px !important;
-  color: #1C1E1D !important;
-  box-shadow: 0 12px 36px rgba(20, 22, 21, 0.06), 0 2px 6px rgba(20, 22, 21, 0.03) !important;
+  color: #2a1b2e !important;
+  box-shadow: 0 12px 36px rgba(42, 27, 46, 0.06), 0 2px 6px rgba(42, 27, 46, 0.03) !important;
 }
 .meta-review-card blockquote,
 .review-marquee-card blockquote,
 .meta-review-quote {
-  color: #1C1E1D !important; /* CRITICAL: High-contrast rich charcoal text */
-  font-family: var(--font-editorial, 'Cormorant Garamond', Georgia, serif) !important;
+  color: #2a1b2e !important; /* CRITICAL: High-contrast rich charcoal text */
+  font-family: var(--font-editorial, "Yeseva One", Georgia, serif) !important;
   font-size: 1.15rem !important;
   line-height: 1.6 !important;
   font-style: italic !important;
@@ -2561,26 +2561,26 @@ main,
 }
 .meta-review-stars,
 .review-stars {
-  color: #C8A45D !important;
+  color: #8a5a00 !important;
   font-size: 1.1rem !important;
   letter-spacing: 2px !important;
 }
 .meta-review-author-info strong,
 .review-author-row strong {
-  color: #141615 !important;
+  color: #2a1b2e !important;
   font-weight: 700 !important;
   font-size: 0.9rem !important;
 }
 .meta-review-author-info small,
 .review-author-row small {
-  color: #8C703B !important;
+  color: #7a4e00 !important;
   font-size: 0.76rem !important;
 }
 .meta-review-avatar,
 .review-author-row .avatar {
-  background: rgba(200, 164, 93, 0.15) !important;
-  color: #8C703B !important;
-  border: 1px solid rgba(200, 164, 93, 0.35) !important;
+  background: rgba(138, 90, 0, 0.15) !important;
+  color: #7a4e00 !important;
+  border: 1px solid rgba(138, 90, 0, 0.35) !important;
 }
 
 /* ==========================================================
@@ -2605,7 +2605,7 @@ button.tt-wa-modal-close {
   font-size: 26px !important;
   font-weight: 300 !important;
   line-height: 1 !important;
-  color: var(--ink, #183d32) !important;
+  color: var(--ink, #2c1d5c) !important;
   cursor: pointer !important;
   pointer-events: auto !important;
   touch-action: manipulation !important;
@@ -2649,7 +2649,7 @@ button.tt-wa-modal-close {
 h1.meta-hero-title,
 .hero .meta-hero-title {
   color: #FFFFFF !important;
-  font-family: var(--font-editorial, "Cormorant Garamond", Georgia, serif) !important;
+  font-family: var(--font-editorial, "Yeseva One", Georgia, serif) !important;
   font-weight: 500 !important;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 4px 28px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.9) !important;
   letter-spacing: -0.015em !important;
@@ -2659,7 +2659,7 @@ h1.meta-hero-title,
 .meta-hero-title em,
 h1.meta-hero-title em {
   color: #F8E2BE !important; /* Luminous warm champagne gold */
-  font-family: var(--font-editorial, "Cormorant Garamond", Georgia, serif) !important;
+  font-family: var(--font-editorial, "Yeseva One", Georgia, serif) !important;
   font-style: italic !important;
   font-weight: 400 !important;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 4px 28px rgba(0, 0, 0, 0.8) !important;
@@ -2667,7 +2667,7 @@ h1.meta-hero-title em {
 
 .meta-hero .meta-hero-copy .meta-eyebrow,
 .meta-hero-copy .meta-eyebrow {
-  color: #FFF2DB !important;
+  color: #fff1c9 !important;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9) !important;
   font-weight: 600 !important;
 }
@@ -2679,7 +2679,7 @@ h1.meta-hero-title em {
 
 .meta-hero .meta-hero-desc,
 .meta-hero-desc {
-  color: #F5EFE6 !important;
+  color: #fff6dc !important;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9) !important;
 }
 
@@ -2689,13 +2689,13 @@ h1.meta-hero-title em {
    ========================================================== */
 .stay-calendar,
 .page-inner .stay-calendar {
-  background: #F8F5F0 !important;
-  color: #183D32 !important;
+  background: #fffaec !important;
+  color: #2c1d5c !important;
 }
 
 .stay-calendar .calendar-intro,
 .calendar-intro {
-  color: #183D32 !important;
+  color: #2c1d5c !important;
 }
 
 .stay-calendar .calendar-intro .eyebrow,
@@ -2710,8 +2710,8 @@ h1.meta-hero-title em {
 
 .stay-calendar .calendar-intro h2,
 .calendar-intro h2 {
-  color: #183D32 !important;
-  font-family: var(--font-editorial, "Cormorant Garamond", Georgia, serif) !important;
+  color: #2c1d5c !important;
+  font-family: var(--font-editorial, "Yeseva One", Georgia, serif) !important;
   line-height: 1.1 !important;
 }
 
@@ -2760,11 +2760,11 @@ h1.meta-hero-title em {
 .calendar-selection strong,
 #cal-in,
 #cal-out {
-  color: #183D32 !important; /* High-contrast deep forest green */
+  color: #2c1d5c !important; /* High-contrast deep forest green */
   font-size: 1.05rem !important;
   font-weight: 700 !important;
   line-height: 1.35 !important;
-  font-family: var(--font-sans, "Manrope", sans-serif) !important;
+  font-family: var(--font-sans, "Mulish", sans-serif) !important;
   display: block !important;
 }
 
@@ -2795,7 +2795,7 @@ label.calendar-guests,
 .calendar-intro select,
 .calendar-villa select,
 .calendar-guests select {
-  color: #183D32 !important;
+  color: #2c1d5c !important;
   background-color: #FFFFFF !important;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23183D32' d='M6 8L0 0h12z'/%3E%3C/svg%3E") !important;
   background-repeat: no-repeat !important;
@@ -2806,7 +2806,7 @@ label.calendar-guests,
   padding: 10px 36px 10px 14px !important;
   font-size: 0.95rem !important;
   font-weight: 600 !important;
-  font-family: var(--font-sans, "Manrope", sans-serif) !important;
+  font-family: var(--font-sans, "Mulish", sans-serif) !important;
   width: 100% !important;
   max-width: 280px !important;
   box-sizing: border-box !important;
@@ -2823,7 +2823,7 @@ label.calendar-guests,
 .stay-calendar select:focus,
 .calendar-intro select:focus {
   outline: none !important;
-  border-color: #183D32 !important;
+  border-color: #2c1d5c !important;
   box-shadow: 0 0 0 3px rgba(24, 61, 50, 0.15) !important;
 }
 
@@ -2831,7 +2831,7 @@ label.calendar-guests,
 #calendar-guests option,
 .stay-calendar select option,
 .calendar-intro select option {
-  color: #183D32 !important;
+  color: #2c1d5c !important;
   background-color: #FFFFFF !important;
   font-size: 0.95rem !important;
   font-weight: 500 !important;
@@ -2843,12 +2843,12 @@ label.calendar-guests,
 .calendar-sync-indicator {
   background: rgba(24, 61, 50, 0.07) !important;
   border: 1px solid rgba(24, 61, 50, 0.18) !important;
-  color: #183D32 !important;
+  color: #2c1d5c !important;
 }
 
 .stay-calendar .calendar-sync-indicator strong,
 .calendar-sync-indicator strong {
-  color: #183D32 !important;
+  color: #2c1d5c !important;
   font-weight: 700 !important;
 }
 
