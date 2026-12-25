@@ -19,21 +19,21 @@
   const PACKAGES = {
     "day-package": {
       name: "Day Package",
-      priceLKR: 12500,
+      prices: { Araliya: 12500, Olu: 13500 },
       checkinTime: "10:00 AM",
       checkoutTime: "3:00 PM",
       endNextDay: false,
     },
     "night-package": {
       name: "Night Package",
-      priceLKR: 14500,
+      prices: { Araliya: 15500, Olu: 16500 },
       checkinTime: "5:00 PM",
       checkoutTime: "9:00 AM (Next Day)",
       endNextDay: true,
     },
     "day-night-package": {
       name: "Day & Night Package",
-      priceLKR: 26000,
+      prices: { Araliya: 26000, Olu: 28000 },
       timingOptions: {
         A: {
           label: "Option A: 11:00 AM – 9:00 AM (Next Day)",
@@ -50,6 +50,12 @@
       },
     },
   };
+
+  function getRate(pkg, villa) {
+    return String(villa || "").includes("Olu") ? pkg.prices.Olu : pkg.prices.Araliya;
+  }
+
+  window.ttPricing = { PACKAGES, USD_RATE, getRate };
 
   // Helper Formatters
   function formatMoney(lkrAmount, currency) {
@@ -92,8 +98,8 @@
 
     // Recalculate booking card price
     recalculateBooking();
-    if (typeof updateCalendarSelectionBar === "function") {
-      updateCalendarSelectionBar();
+    if (typeof window.ttUpdateCalendarBar === "function") {
+      window.ttUpdateCalendarBar();
     }
   }
 
@@ -114,10 +120,10 @@
     }
 
     if (priceMain) {
-      priceMain.textContent = formatMoney(pkg.priceLKR, currentCurrency);
+      priceMain.textContent = formatMoney(getRate(pkg, document.getElementById("meta-villa-select")?.value), currentCurrency);
     }
     if (priceConv) {
-      priceConv.textContent = formatConverted(pkg.priceLKR, currentCurrency);
+      priceConv.textContent = formatConverted(getRate(pkg, document.getElementById("meta-villa-select")?.value), currentCurrency);
     }
   }
 
@@ -239,7 +245,7 @@
       checkin: checkinFormatted,
       checkout: checkoutFormatted,
       guests: Number(guests) || 2,
-      priceLKR: pkg.priceLKR,
+      priceLKR: getRate(pkg, villa),
       guestName: "Guest Website Enquiry",
       phone: "+94 77 068 2366",
     };
@@ -593,7 +599,7 @@
   // REAL-TIME AVAILABILITY CALENDAR & WHATSAPP BOOKING CONTROLLERS
   // ==========================================================================
 
-  let currentCurrency = window.currentCurrency || "LKR";
+  const { PACKAGES, USD_RATE, getRate } = window.ttPricing;
   // State for Homepage Calendar
   let calActiveVilla = "Araliya";
   let calMonthOffset = 0;
@@ -625,7 +631,7 @@
   async function fetchCalendarAvailability(villaName) {
     calIsSyncing = true;
     const syncTimeEl = document.getElementById("calendar-sync-time");
-    if (syncTimeEl) syncTimeEl.textContent = "Syncing live OTA feeds...";
+    if (syncTimeEl) syncTimeEl.textContent = "Checking dates...";
 
     try {
       const res = await fetch(`/api/calendar/availability?villa=${encodeURIComponent(villaName)}`);
@@ -634,12 +640,12 @@
         calBlockedDates = new Set(data.blockedDates || []);
         calBookedRanges = data.bookedRanges || [];
         if (syncTimeEl) {
-          syncTimeEl.textContent = `Synced with OTAs ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+          syncTimeEl.textContent = `Updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
         }
       }
     } catch (err) {
       console.warn("Availability API error:", err);
-      if (syncTimeEl) syncTimeEl.textContent = "Live Synced (Cache)";
+      if (syncTimeEl) syncTimeEl.textContent = "Please confirm dates on WhatsApp";
     } finally {
       calIsSyncing = false;
       renderHomeCalendar();
@@ -669,9 +675,7 @@
       const isChosen = isStart || isEnd;
       const isInRange = calStart && calEnd && dateStr > calStart && dateStr < calEnd;
 
-      const rangeMatch = isBooked ? calBookedRanges.find(r => r.start <= dateStr && dateStr < r.end) : null;
-      const sourceName = rangeMatch ? rangeMatch.source : "OTA Channels";
-      const titleAttr = isBooked ? `Reserved via ${sourceName}` : formatDisplayDate(dateStr);
+      const titleAttr = isBooked ? "Reserved" : formatDisplayDate(dateStr);
 
       let classes = "meta-cal-day-cell";
       if (isPast) classes += " past";
@@ -737,8 +741,9 @@
 
     if (!calStart && !calEnd) {
       if (rateEl) {
-        rateEl.setAttribute("data-price-lkr", "12500");
-        rateEl.innerHTML = `Day Packages from ${formatMoney(12500, currentCurrency)} <small>(Direct Rate)</small>`;
+        const dayRate = getRate(PACKAGES["day-package"], calActiveVilla);
+        rateEl.setAttribute("data-price-lkr", dayRate);
+        rateEl.innerHTML = `Day Packages from ${formatMoney(dayRate, window.currentCurrency || "LKR")} <small>(Direct Rate)</small>`;
       }
       return;
     }
@@ -750,12 +755,12 @@
       nights = Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)));
     }
 
-    const pricePerNight = PACKAGES["day-night-package"].priceLKR; // LKR 26,000
+    const pricePerNight = getRate(PACKAGES["day-night-package"], calActiveVilla);
     const totalLKR = pricePerNight * nights;
 
     if (rateEl) {
       rateEl.setAttribute("data-price-lkr", totalLKR);
-      const formattedMain = formatMoney(totalLKR, currentCurrency);
+      const formattedMain = formatMoney(totalLKR, window.currentCurrency || "LKR");
       const usdApprox = Math.round(totalLKR / USD_RATE);
       rateEl.innerHTML = `${formattedMain} <small>(${nights} night${nights > 1 ? "s" : ""} · ≈ $${usdApprox} USD)</small>`;
     }
@@ -871,6 +876,8 @@
         });
       });
     }
+
+    window.ttUpdateCalendarBar = updateCalendarSelectionBar;
 
     // Initial Fetch
     fetchCalendarAvailability(calActiveVilla);
@@ -1042,10 +1049,10 @@
     }
 
     // For Day package, it's daytime hours. For overnight/day-night, multiply by nights if > 1
-    const totalLKR = pkgId === "day-package" ? pkg.priceLKR : (pkg.priceLKR * nights);
+    const totalLKR = getRate(pkg, document.getElementById("wa-select-villa")?.value) * (pkgId === "day-package" ? 1 : nights);
     const totalUSD = Math.round(totalLKR / USD_RATE);
 
-    if (totalLkrEl) totalLkrEl.textContent = formatMoney(totalLKR, currentCurrency);
+    if (totalLkrEl) totalLkrEl.textContent = formatMoney(totalLKR, window.currentCurrency || "LKR");
     if (totalUsdEl) totalUsdEl.textContent = `≈ $${totalUSD} USD`;
   }
 
@@ -1124,7 +1131,7 @@
           const d2 = new Date(checkout + "T12:00:00Z");
           if (d2 > d1) nights = Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)));
         }
-        const totalLKR = pkgId === "day-package" ? pkg.priceLKR : (pkg.priceLKR * nights);
+        const totalLKR = getRate(pkg, villa) * (pkgId === "day-package" ? 1 : nights);
         const totalUSD = Math.round(totalLKR / USD_RATE);
 
         if (submitBtn) {

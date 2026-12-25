@@ -54,10 +54,10 @@ export async function getAllBookings(): Promise<BookingRecord[]> {
 
   const res = await fetch("/api/bookings", { cache: "no-store" });
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
+    const data = (await res.json().catch(() => ({}))) as any;
     throw new Error(data.error || `Failed to fetch bookings (${res.status})`);
   }
-  const data = await res.json();
+  const data = (await res.json()) as any;
   return (data.bookings || []) as BookingRecord[];
 }
 
@@ -71,10 +71,10 @@ export async function getBookingById(id: string): Promise<BookingRecord | null> 
   const res = await fetch(`/api/bookings/${encodeURIComponent(id)}`);
   if (res.status === 404) return null;
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
+    const data = (await res.json().catch(() => ({}))) as any;
     throw new Error(data.error || `Failed to fetch booking (${res.status})`);
   }
-  const data = await res.json();
+  const data = (await res.json()) as any;
   return data.booking as BookingRecord;
 }
 
@@ -93,17 +93,17 @@ export async function saveBooking(booking: BookingRecord): Promise<BookingRecord
     });
 
     if (patchRes.ok) {
-      const data = await patchRes.json();
+      const data = (await patchRes.json()) as any;
       return data.booking;
     }
 
     if (patchRes.status === 409) {
-      const data = await patchRes.json();
+      const data = (await patchRes.json()) as any;
       throw new Error(data.error || "Villa is already reserved for the selected period.");
     }
 
     if (patchRes.status !== 404) {
-      const data = await patchRes.json().catch(() => ({}));
+      const data = (await patchRes.json().catch(() => ({}))) as any;
       throw new Error(data.error || `Failed to update booking (${patchRes.status})`);
     }
   }
@@ -116,11 +116,11 @@ export async function saveBooking(booking: BookingRecord): Promise<BookingRecord
   });
 
   if (!postRes.ok) {
-    const data = await postRes.json().catch(() => ({}));
+    const data = (await postRes.json().catch(() => ({}))) as any;
     throw new Error(data.error || `Failed to save booking (${postRes.status})`);
   }
 
-  const data = await postRes.json();
+  const data = (await postRes.json()) as any;
   return data.booking;
 }
 
@@ -136,7 +136,7 @@ export async function deleteBooking(id: string): Promise<boolean> {
   });
 
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
+    const data = (await res.json().catch(() => ({}))) as any;
     throw new Error(data.error || `Failed to delete booking (${res.status})`);
   }
 
@@ -155,10 +155,10 @@ export async function getAllGuests(): Promise<GuestRecord[]> {
 
   const res = await fetch("/api/admin/guests", { cache: "no-store" });
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
+    const data = (await res.json().catch(() => ({}))) as any;
     throw new Error(data.error || `Failed to fetch guests (${res.status})`);
   }
-  const data = await res.json();
+  const data = (await res.json()) as any;
   return (data.guests || []) as GuestRecord[];
 }
 
@@ -172,10 +172,10 @@ export async function getGuestById(id: string): Promise<GuestRecord | null> {
   const res = await fetch(`/api/admin/guests/${encodeURIComponent(id)}`);
   if (res.status === 404) return null;
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
+    const data = (await res.json().catch(() => ({}))) as any;
     throw new Error(data.error || `Failed to fetch guest (${res.status})`);
   }
-  const data = await res.json();
+  const data = (await res.json()) as any;
   return data.guest as GuestRecord;
 }
 
@@ -192,11 +192,11 @@ export async function saveGuest(guest: GuestRecord): Promise<GuestRecord> {
   });
 
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
+    const data = (await res.json().catch(() => ({}))) as any;
     throw new Error(data.error || `Failed to save guest (${res.status})`);
   }
 
-  const data = await res.json();
+  const data = (await res.json()) as any;
   return data.guest as GuestRecord;
 }
 
@@ -212,7 +212,7 @@ export async function deleteGuest(id: string): Promise<boolean> {
   });
 
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
+    const data = (await res.json().catch(() => ({}))) as any;
     throw new Error(data.error || `Failed to delete guest (${res.status})`);
   }
 
@@ -232,7 +232,7 @@ export async function getSetting<T>(key: string, defaultValue?: T): Promise<T | 
   try {
     const res = await fetch(`/api/admin/settings?key=${encodeURIComponent(key)}`);
     if (!res.ok) return defaultValue ?? null;
-    const data = await res.json();
+    const data = (await res.json()) as any;
     return (data.value as T) ?? defaultValue ?? null;
   } catch {
     return defaultValue ?? null;
@@ -252,7 +252,7 @@ export async function saveSetting<T>(key: string, value: T): Promise<void> {
   });
 
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
+    const data = (await res.json().catch(() => ({}))) as any;
     throw new Error(data.error || `Failed to save setting (${res.status})`);
   }
 }
@@ -273,7 +273,7 @@ export async function getStorageCounts(): Promise<{ bookings: number; guests: nu
       const [bookings, guests] = await Promise.all([getAllBookings(), getAllGuests()]);
       return { bookings: bookings.length, guests: guests.length };
     }
-    const data = await res.json();
+    const data = (await res.json()) as any;
     return { bookings: data.bookings || 0, guests: data.guests || 0 };
   } catch {
     return { bookings: 0, guests: 0 };
@@ -288,10 +288,12 @@ export async function clearAllData(): Promise<void> {
 
   const res = await fetch("/api/admin/clear", {
     method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ confirm: "DELETE" }),
   });
 
   if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
+    const data = (await res.json().catch(() => ({}))) as any;
     throw new Error(data.error || `Failed to clear records (${res.status})`);
   }
 }

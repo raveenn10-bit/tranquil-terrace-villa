@@ -13,10 +13,25 @@ export interface TimingOption {
   endNextDay: boolean;
 }
 
+export type PricedVilla = "Araliya" | "Olu";
+
+/** Official rates per villa (LKR, two guests). Single source of truth for the server and admin. */
+export const VILLA_PACKAGE_PRICES: Record<PricedVilla, Record<StayPackageId, number>> = {
+  Araliya: { "day-package": 12500, "night-package": 15500, "day-night-package": 26000 },
+  Olu: { "day-package": 13500, "night-package": 16500, "day-night-package": 28000 },
+};
+
+export function getPackagePriceLKR(packageId: string, villa: string = "Araliya", nights = 1): number {
+  const pkg = getPackageById(packageId);
+  if (!pkg) return 0;
+  const key: PricedVilla = String(villa).toLowerCase().includes("olu") ? "Olu" : "Araliya";
+  const units = pkg.id === "day-package" ? 1 : Math.max(1, Math.round(nights) || 1);
+  return VILLA_PACKAGE_PRICES[key][pkg.id] * units;
+}
+
 export interface StayPackage {
   id: StayPackageId;
   name: string;
-  priceLKR: number;
   guests: number;
   checkinTime?: string;
   checkoutTime?: string;
@@ -36,7 +51,6 @@ export const STAY_PACKAGES: readonly StayPackage[] = [
   {
     id: "day-package",
     name: "Day Package",
-    priceLKR: 12500,
     guests: 2,
     checkinTime: "10:00 AM",
     checkoutTime: "3:00 PM",
@@ -53,7 +67,6 @@ export const STAY_PACKAGES: readonly StayPackage[] = [
   {
     id: "night-package",
     name: "Night Package",
-    priceLKR: 14500,
     guests: 2,
     checkinTime: "5:00 PM",
     checkoutTime: "9:00 AM (Following Day)",
@@ -70,7 +83,6 @@ export const STAY_PACKAGES: readonly StayPackage[] = [
   {
     id: "day-night-package",
     name: "Day & Night Package",
-    priceLKR: 26000,
     guests: 2,
     duration: "Overnight & day stay (Option A: 11 AM – 9 AM or Option B: 5 PM – 3 PM next day)",
     timingOptions: [
@@ -129,16 +141,22 @@ export interface StayWindowCalculation {
   checkoutDateTime: string; // "YYYY-MM-DD 3:00 PM"
   checkinEpochMs: number;
   checkoutEpochMs: number;
+  nights: number;
   priceLKR: number;
 }
 
 /**
  * Calculates concrete stay timestamps and formatted times from an arrival date and package details.
+ * Package times are Sri Lanka local time; the epoch values are true UTC instants.
  */
+export const COLOMBO_OFFSET_MS = 5.5 * 60 * 60 * 1000;
+
 export function calculateStayWindow(
   dateStr: string,
   packageId: StayPackageId | string,
-  timingOptionId?: string | null
+  timingOptionId?: string | null,
+  nightsInput = 1,
+  villaName = "Araliya"
 ): StayWindowCalculation {
   const pkg = getPackageById(packageId) ?? STAY_PACKAGES[0];
   
@@ -172,8 +190,9 @@ export function calculateStayWindow(
   const day = parseInt(dayStr, 10);
 
   const startDate = new Date(Date.UTC(year, month, day, startHour, startMinute, 0));
+  const nights = isNextDay ? Math.max(1, Math.round(nightsInput) || 1) : 0;
   const endDate = new Date(
-    Date.UTC(year, month, isNextDay ? day + 1 : day, endHour, endMinute, 0)
+    Date.UTC(year, month, day + nights, endHour, endMinute, 0)
   );
 
   const formatIsoDate = (d: Date) => d.toISOString().slice(0, 10);
@@ -189,10 +208,11 @@ export function calculateStayWindow(
     checkinDate,
     checkoutDate,
     checkinDateTime: `${checkinDate} ${checkinTime}`,
-    checkoutDateTime: `${checkoutDate} ${checkoutTime}`,
-    checkinEpochMs: startDate.getTime(),
-    checkoutEpochMs: endDate.getTime(),
-    priceLKR: pkg.priceLKR,
+    checkoutDateTime: `${checkoutDate} ${checkoutTime.replace(/\s*\(.*\)$/, "")}`,
+    checkinEpochMs: startDate.getTime() - COLOMBO_OFFSET_MS,
+    checkoutEpochMs: endDate.getTime() - COLOMBO_OFFSET_MS,
+    nights,
+    priceLKR: getPackagePriceLKR(pkg.id, villaName, nights),
   };
 }
 

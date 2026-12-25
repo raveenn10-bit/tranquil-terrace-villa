@@ -5,6 +5,7 @@ import {
   type BookingRecord,
 } from "@/lib/booking-types";
 import {
+  FIRM_STATUSES,
   findBookingConflict,
   resolveCandidateStay,
   type CandidateStaySpan,
@@ -16,10 +17,6 @@ import {
   serverDeleteBooking,
   serverGetAllBookings,
 } from "@/lib/supabase-server";
-
-function textValue(value: unknown, max = 500): string {
-  return typeof value === "string" ? value.trim().slice(0, max) : "";
-}
 
 type RouteContext = {
   params: Promise<{ id: string }> | { id: string };
@@ -117,8 +114,8 @@ export async function PATCH(request: Request, context: RouteContext) {
     const candidate: CandidateStaySpan = candidateResolution;
 
     // Pre-check overlap if status is active
-    if (!["cancelled", "checked_out"].includes(status)) {
-      const allBookings = await serverGetAllBookings();
+    if (FIRM_STATUSES.includes(status)) {
+      const allBookings = (await serverGetAllBookings()).filter((b) => FIRM_STATUSES.includes(b.status));
       const conflict = findBookingConflict(candidate, allBookings, id);
 
       if (conflict.hasConflict) {

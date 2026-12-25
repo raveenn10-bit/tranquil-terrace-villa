@@ -276,11 +276,13 @@
       ]
     },
     {
-      "@type": "Offer",
+      "@type": "AggregateOffer",
       "@id": "https://www.tranquilterracegalle.com/#day-package-offer",
       "name": "Day Package for Two Guests",
       "url": "https://www.tranquilterracegalle.com/#packages",
-      "price": "12500",
+      "lowPrice": "12500",
+      "highPrice": "13500",
+      "offerCount": 2,
       "priceCurrency": "LKR",
       "description": "Couples day-out package from 10:00 AM to 3:00 PM with lunch, welcome drink, private pool access and private parking for two guests.",
       "itemOffered": {
@@ -289,11 +291,13 @@
       }
     },
     {
-      "@type": "Offer",
+      "@type": "AggregateOffer",
       "@id": "https://www.tranquilterracegalle.com/#night-package-offer",
       "name": "Night Package for Two Guests",
       "url": "https://www.tranquilterracegalle.com/#packages",
-      "price": "14500",
+      "lowPrice": "15500",
+      "highPrice": "16500",
+      "offerCount": 2,
       "priceCurrency": "LKR",
       "description": "Romantic overnight villa package from 5:00 PM to 9:00 AM with dinner, floating breakfast, welcome drink, private pool access and parking for two guests.",
       "itemOffered": {
@@ -302,11 +306,13 @@
       }
     },
     {
-      "@type": "Offer",
+      "@type": "AggregateOffer",
       "@id": "https://www.tranquilterracegalle.com/#day-night-package-offer",
       "name": "Day & Night Package for Two Guests",
       "url": "https://www.tranquilterracegalle.com/#packages",
-      "price": "26000",
+      "lowPrice": "26000",
+      "highPrice": "28000",
+      "offerCount": 2,
       "priceCurrency": "LKR",
       "description": "Day-and-night private villa package with lunch, dinner, floating breakfast, welcome drink and private pool access for two guests.",
       "itemOffered": {
@@ -341,7 +347,7 @@
           "name": "What time is check-in and check-out?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Check-in and check-out timings follow the official package schedules: Day Package is 10:00 AM to 3:00 PM; Night Package is 5:00 PM to 9:00 AM the next day; Day & Night Package offers the schedules shown on the website. Early check-in or late check-out is subject to villa availability."
+            "text": "Check-in and check-out timings follow the official package schedules: Day Package is 10:00 AM to 3:00 PM; Night Package is 5:00 PM to 9:00 AM the next day; Day & Night Package is 11:00 AM to 9:00 AM the next day, or 5:00 PM to 3:00 PM the next day. Early check-in or late check-out is subject to villa availability."
           }
         },
         {
@@ -994,7 +1000,7 @@
             <div class="meta-villa-header">
               <h3>Villa Olu</h3>
               <div class="meta-villa-rates">
-                From <strong data-price-lkr="12500">LKR 12,500</strong> <small>/ stay</small>
+                From <strong data-price-lkr="13500">LKR 13,500</strong> <small>/ stay</small>
               </div>
             </div>
             <p class="meta-villa-desc">
@@ -1046,7 +1052,7 @@
     </section>
 
 
-    <!-- 5. Real-Time Availability Calendar Section (2-Way Synced with OTAs) -->
+    <!-- 5. Real-Time Availability Calendar Section -->
     <section class="meta-calendar-section" id="calendar" aria-labelledby="calendar-main-title">
       <div class="meta-calendar-container">
         <!-- Header Row -->
@@ -1069,9 +1075,9 @@
             <div class="meta-sync-header">
               <span class="live-sync-indicator">
                 <span class="sync-dot"></span>
-                <span class="sync-text">2-Way Live Sync Active</span>
+                <span class="sync-text">Current availability</span>
               </span>
-              <span class="sync-time" id="calendar-sync-time">Live Synced Just Now</span>
+              <span class="sync-time" id="calendar-sync-time">Checking dates...</span>
             </div>
             <div class="meta-sync-channels">
               <span class="sync-channel-pill"><span class="pill-dot"></span> Booking.com</span>
@@ -1141,7 +1147,7 @@
           <div class="meta-cal-legend">
             <span class="legend-chip"><span class="chip-swatch chip-available"></span> Available</span>
             <span class="legend-chip"><span class="chip-swatch chip-selected"></span> Selected</span>
-            <span class="legend-chip"><span class="chip-swatch chip-booked"></span> Reserved (OTA / Direct)</span>
+            <span class="legend-chip"><span class="chip-swatch chip-booked"></span> Reserved</span>
           </div>
 
           <div class="meta-cal-ota-note">
@@ -1177,14 +1183,17 @@
             <span class="pkg-card-badge">PACKAGE 01</span>
             <h3 class="pkg-card-title">Day Package</h3>
             
-            <div class="pkg-card-price-row">
-              <div class="pkg-card-price">
-                <span class="pkg-currency">LKR</span>
-                <span class="pkg-amount" data-price-lkr="12500">12,500</span>
+            <dl class="pkg-villa-rates">
+              <div class="pkg-villa-rate">
+                <dt>Villa Araliya</dt>
+                <dd><strong data-price-lkr="12500">LKR 12,500</strong> <small data-converted-lkr="12500">≈ $41 USD</small></dd>
               </div>
-              <span class="pkg-guests-pill">2 Guests</span>
-            </div>
-            <div class="pkg-card-usd" data-converted-lkr="12500">≈ $41 USD</div>
+              <div class="pkg-villa-rate">
+                <dt>Villa Olu</dt>
+                <dd><strong data-price-lkr="13500">LKR 13,500</strong> <small data-converted-lkr="13500">≈ $44 USD</small></dd>
+              </div>
+            </dl>
+            <span class="pkg-guests-pill">2 Guests</span>
 
             <div class="pkg-timing-block">
               <div class="pkg-timing-item">
@@ -1234,7 +1243,7 @@
             </ul>
 
             <div class="pkg-card-cta">
-              <a class="pkg-btn-terracotta" href="https://wa.me/94770682366?text=Hi%20Tranquil%20Terrace%20Galle%2C%20I%20would%20like%20to%20enquire%20about%20Package%2001%20%E2%80%94%20Day%20Package%20(LKR%2012%2C500%20for%202%20guests)" target="_blank" rel="noopener">
+              <a class="pkg-btn-terracotta" href="https://wa.me/94770682366?text=Hi%20Tranquil%20Terrace%20Galle%2C%20I%20would%20like%20to%20enquire%20about%20Package%2001%20%E2%80%94%20Day%20Package%20for%202%20guests" target="_blank" rel="noopener">
                 <span>Enquire on WhatsApp</span>
                 <span class="pkg-arrow">↗</span>
               </a>
@@ -1246,14 +1255,17 @@
             <span class="pkg-card-badge featured-badge">PACKAGE 02 · POPULAR</span>
             <h3 class="pkg-card-title">Night Package</h3>
             
-            <div class="pkg-card-price-row">
-              <div class="pkg-card-price">
-                <span class="pkg-currency">LKR</span>
-                <span class="pkg-amount" data-price-lkr="14500">14,500</span>
+            <dl class="pkg-villa-rates">
+              <div class="pkg-villa-rate">
+                <dt>Villa Araliya</dt>
+                <dd><strong data-price-lkr="15500">LKR 15,500</strong> <small data-converted-lkr="15500">≈ $50 USD</small></dd>
               </div>
-              <span class="pkg-guests-pill">2 Guests</span>
-            </div>
-            <div class="pkg-card-usd" data-converted-lkr="14500">≈ $47 USD</div>
+              <div class="pkg-villa-rate">
+                <dt>Villa Olu</dt>
+                <dd><strong data-price-lkr="16500">LKR 16,500</strong> <small data-converted-lkr="16500">≈ $54 USD</small></dd>
+              </div>
+            </dl>
+            <span class="pkg-guests-pill">2 Guests</span>
 
             <div class="pkg-timing-block">
               <div class="pkg-timing-item">
@@ -1309,7 +1321,7 @@
             </ul>
 
             <div class="pkg-card-cta">
-              <a class="pkg-btn-terracotta" href="https://wa.me/94770682366?text=Hi%20Tranquil%20Terrace%20Galle%2C%20I%20would%20like%20to%20enquire%20about%20Package%2002%20%E2%80%94%20Night%20Package%20(LKR%2014%2C500%20for%202%20guests)" target="_blank" rel="noopener">
+              <a class="pkg-btn-terracotta" href="https://wa.me/94770682366?text=Hi%20Tranquil%20Terrace%20Galle%2C%20I%20would%20like%20to%20enquire%20about%20Package%2002%20%E2%80%94%20Night%20Package%20for%202%20guests" target="_blank" rel="noopener">
                 <span>Enquire on WhatsApp</span>
                 <span class="pkg-arrow">↗</span>
               </a>
@@ -1321,14 +1333,17 @@
             <span class="pkg-card-badge">PACKAGE 03</span>
             <h3 class="pkg-card-title">Day &amp; Night Package</h3>
             
-            <div class="pkg-card-price-row">
-              <div class="pkg-card-price">
-                <span class="pkg-currency">LKR</span>
-                <span class="pkg-amount" data-price-lkr="26000">26,000</span>
+            <dl class="pkg-villa-rates">
+              <div class="pkg-villa-rate">
+                <dt>Villa Araliya</dt>
+                <dd><strong data-price-lkr="26000">LKR 26,000</strong> <small data-converted-lkr="26000">≈ $84 USD</small></dd>
               </div>
-              <span class="pkg-guests-pill">2 Guests</span>
-            </div>
-            <div class="pkg-card-usd" data-converted-lkr="26000">≈ $84 USD</div>
+              <div class="pkg-villa-rate">
+                <dt>Villa Olu</dt>
+                <dd><strong data-price-lkr="28000">LKR 28,000</strong> <small data-converted-lkr="28000">≈ $91 USD</small></dd>
+              </div>
+            </dl>
+            <span class="pkg-guests-pill">2 Guests</span>
 
             <div class="pkg-timing-block multi-timing">
               <span class="timing-badge">CHOOSE YOUR SCHEDULE</span>
@@ -1393,7 +1408,7 @@
             </ul>
 
             <div class="pkg-card-cta">
-              <a class="pkg-btn-terracotta" href="https://wa.me/94770682366?text=Hi%20Tranquil%20Terrace%20Galle%2C%20I%20would%20like%20to%20enquire%20about%20Package%2003%20%E2%80%94%20Day%20%26%20Night%20Package%20(LKR%2026%2C000%20for%202%20guests)" target="_blank" rel="noopener">
+              <a class="pkg-btn-terracotta" href="https://wa.me/94770682366?text=Hi%20Tranquil%20Terrace%20Galle%2C%20I%20would%20like%20to%20enquire%20about%20Package%2003%20%E2%80%94%20Day%20%26%20Night%20Package%20for%202%20guests" target="_blank" rel="noopener">
                 <span>Enquire on WhatsApp</span>
                 <span class="pkg-arrow">↗</span>
               </a>
@@ -1810,7 +1825,7 @@
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="meta-faq-answer">
-              <p>Check-in and check-out timings follow our official package schedules:<br/>&bull; <strong>Day Package:</strong> Check-in 10:00 AM &ndash; Check-out 3:00 PM<br/>&bull; <strong>Night Package:</strong> Check-in 5:00 PM &ndash; Check-out 9:00 AM (Next Day)<br/>&bull; <strong>Day &amp; Night Package:</strong> Check-in 10:00 AM &ndash; Check-out 9:00 AM (Next Day)<br/>Early check-in or late check-out can be requested via WhatsApp concierge (+94 77 068 2366) subject to villa availability.</p>
+              <p>Check-in and check-out timings follow our official package schedules:<br/>&bull; <strong>Day Package:</strong> Check-in 10:00 AM &ndash; Check-out 3:00 PM<br/>&bull; <strong>Night Package:</strong> Check-in 5:00 PM &ndash; Check-out 9:00 AM (Next Day)<br/>&bull; <strong>Day &amp; Night Package:</strong> 11:00 AM &ndash; 9:00 AM (Next Day), or 5:00 PM &ndash; 3:00 PM (Next Day)<br/>Early check-in or late check-out can be requested via WhatsApp concierge (+94 77 068 2366) subject to villa availability.</p>
             </div>
           </div>
 

@@ -368,6 +368,52 @@ h2 em, h3 em {
   margin-top: 0.25rem;
 }
 
+.pkg-villa-rates {
+  align-self: stretch;
+  width: 100%;
+  margin: 0 0 0.85rem;
+}
+.pkg-villa-rate {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--color-warm-beige);
+}
+.pkg-villa-rate dt {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-charcoal);
+}
+.pkg-villa-rate dd {
+  margin: 0;
+  text-align: right;
+}
+.pkg-villa-rate strong {
+  display: block;
+  font-family: var(--font-editorial);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  color: var(--color-charcoal);
+}
+.pkg-villa-rate small {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--color-charcoal-muted);
+}
+.pkg-villa-rates + .pkg-guests-pill {
+  align-self: flex-start;
+}
+@media (max-width: 768px) {
+  .pkg-villa-rates + .pkg-guests-pill {
+    align-self: center;
+  }
+}
+
 .pkg-timing-block {
   margin: 1.35rem 0 1rem;
   padding: 0.85rem 1rem;

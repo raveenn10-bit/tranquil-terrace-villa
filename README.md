@@ -43,3 +43,8 @@ Google Maps verified on 27 October 2026: Bogahawella Road, Galle 80000; phone +9
 
 ## Final villa names and capacity — owner update, 27 October 2026
 Tranquil Terrace has two separate private villas: **Araliya** and **Olu**. Each has one king bedroom, one private bathroom, one private plunge pool and capacity for up to two guests. Website enquiries and admin bookings store the selected villa. Confirmed-date overlap protection is applied per villa, allowing Araliya and Olu to be reserved independently on the same dates.
+
+## Rates, stay times and calendar — 25 December 2026
+Rates per villa (LKR, two guests): Araliya Day 12,500, Night 15,500, Day & Night 26,000; Olu Day 13,500, Night 16,500, Day & Night 28,000. Server and admin read `lib/package-data.ts`; the public scripts hold the same values in `public/meta-redesign.js` and `public/whatsapp-booking.js`. After editing any page in `public/`, run `node scripts/sync-pages.mjs`.
+
+All package times are Sri Lanka local time. Rows saved before this date were stored 5h30m late (overnight stays also ended a day late); they are corrected when read and rewritten when next saved. Bank, Wi-Fi and calendar settings are edited in the dashboard under Backup & Data. Required environment variables: `SUPABASE_SECRET_KEY`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`.

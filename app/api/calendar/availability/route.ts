@@ -6,12 +6,17 @@ export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const rawVilla = searchParams.get("villa") || "Araliya";
-    const force = searchParams.get("force") === "true";
     const villa: VillaKey = rawVilla.toLowerCase().includes("olu") ? "Olu" : "Araliya";
 
-    const availability = await getVillaAvailability(villa, force);
+    const availability = await getVillaAvailability(villa);
 
-    return Response.json(availability, {
+    // Public response: dates only. No booking ids, statuses or private channel links.
+    return Response.json({
+      villa: availability.villa,
+      blockedDates: availability.blockedDates,
+      bookedRanges: availability.bookedRanges.map(({ start, end }) => ({ start, end, source: "Reserved" })),
+      lastUpdated: availability.lastUpdated,
+    }, {
       status: 200,
       headers: {
         "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120",

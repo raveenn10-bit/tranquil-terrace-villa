@@ -9,6 +9,10 @@ import { isAdminRequest } from "@/lib/admin-auth";
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
+  if (!isAdminRequest(request)) {
+    return Response.json({ error: "Owner access required." }, { status: 403 });
+  }
+
   try {
     const feeds = await getCalendarFeedsAsync();
     const host = request.headers.get("x-forwarded-host") || request.headers.get("host") || "tranquilterracevilla.com";

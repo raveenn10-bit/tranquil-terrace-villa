@@ -10,24 +10,23 @@ import {
   type BookingRecord,
 } from "@/lib/booking-types";
 import {
+  FIRM_STATUSES,
   findBookingConflict,
   resolveCandidateStay,
+  toColomboIsoString,
   type CandidateStaySpan,
 } from "@/lib/booking-conflict";
 import {
   generateWhatsAppBookingMessage,
   generateWhatsAppLink,
 } from "@/lib/package-data";
+import { findChannelConflict } from "@/lib/calendar-sync";
+import { serverGetPropertyInfo } from "@/lib/property-info";
 import { normalizeVillaName } from "@/lib/villa-data";
 import {
   serverGetAllBookings,
   serverSaveBooking,
-  isSupabaseConfigured,
 } from "@/lib/supabase-server";
-
-function textValue(value: unknown, max = 500): string {
-  return typeof value === "string" ? value.trim().slice(0, max) : "";
-}
 
 function generateReference(): string {
   const stamp = new Date().toISOString().slice(0, 10).replaceAll("-", "");
@@ -130,6 +129,21 @@ export async function POST(request: Request) {
 
     const candidate: CandidateStaySpan = candidateResolution;
 
+    // Public requests: from today, within the next 18 months, up to 30 nights
+    if (!admin) {
+      const today = toColomboIsoString(Date.now()).slice(0, 10);
+      const arrival = candidate.checkinFormatted.slice(0, 10);
+      if (arrival < today) {
+        return Response.json({ error: "Please choose today or a future date." }, { status: 400 });
+      }
+      if (candidate.startMs > Date.now() + 550 * 86_400_000) {
+        return Response.json({ error: "Please choose a date within the next 18 months." }, { status: 400 });
+      }
+      if (candidate.nights > 30) {
+        return Response.json({ error: "For stays longer than 30 nights, please contact us on WhatsApp." }, { status: 400 });
+      }
+    }
+
     // Pricing calculation (server authoritative)
     let totalAmount = candidate.totalPriceLKR;
     let paidAmount = 0;
@@ -147,21 +161,30 @@ export async function POST(request: Request) {
       }
     }
 
-    // 5. Overlap check against existing reservations
-    let existingBookings: BookingRecord[] = [];
-    try {
-      if (isSupabaseConfigured()) {
-        existingBookings = await serverGetAllBookings();
+    // 5. Overlap check. The owner can book over an unanswered inquiry; a visitor cannot
+    // while the owner's setting keeps inquiries on the calendar.
+    const holdsVilla = !admin || FIRM_STATUSES.includes(status);
+    let conflict: ReturnType<typeof findBookingConflict> = { hasConflict: false };
+    if (holdsVilla) {
+      const [existingBookings, info] = await Promise.all([serverGetAllBookings(), serverGetPropertyInfo()]);
+      conflict = findBookingConflict(
+        candidate,
+        existingBookings.filter(
+          (b) =>
+            FIRM_STATUSES.includes(b.status) ||
+            (!admin && info.inquiriesBlockDates && b.status === "inquiry")
+        )
+      );
+      if (!conflict.hasConflict && !admin && (await findChannelConflict(candidate))) {
+        conflict = { hasConflict: true };
       }
-    } catch (dbErr) {
-      console.warn("Could not fetch existing bookings for pre-check:", dbErr);
     }
-
-    const conflict = findBookingConflict(candidate, existingBookings);
     if (conflict.hasConflict) {
       return Response.json(
         {
-          error: `Villa ${villaName} is already reserved for the requested dates/times. Please select another time or villa.`,
+          error: admin && conflict.message
+            ? conflict.message
+            : `Villa ${villaName} is already reserved for the requested dates/times. Please select another time or villa.`,
         },
         { status: 409 }
       );

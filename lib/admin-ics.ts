@@ -226,7 +226,8 @@ export function generateIcsCalendar(
   const activeBookings = (bookings || []).filter((b) => {
     if (normalizeVillaName(b.villaName) !== villa) return false;
     if (b.status === "cancelled") return false;
-    return Boolean(toIsoDateString(b.checkin) && toIsoDateString(b.checkout));
+    // Day packages do not take the night
+    return Boolean(b.checkin) && toIsoDateString(b.checkin) < toIsoDateString(b.checkout);
   });
 
   const nowIsoCompact = formatIcsDate(new Date().toISOString(), true);
@@ -249,7 +250,7 @@ export function generateIcsCalendar(
     if (!startClean || !endClean) continue;
 
     const uid = `${b.reference || b.id}@tranquilterracegalle.com`;
-    const summary = `Reserved - Villa ${villa} (${b.guestName || "Direct Guest"})`;
+    const summary = `Reserved - Villa ${villa}`;
     const description = `Ref: ${b.reference || b.id} | Villa: ${villa} | Source: ${b.source || "Website"} | Guests: ${b.guests || 2}`;
 
     lines.push("BEGIN:VEVENT");

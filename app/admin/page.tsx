@@ -1,4 +1,4 @@
-import { isServerAdminAuthenticated } from "@/lib/admin-auth";
+import { isDefaultPasswordInUse, isServerAdminAuthenticated } from "@/lib/admin-auth";
 import AdminDashboard from "./admin-dashboard";
 import AdminLoginForm from "./admin-login-form";
 
@@ -13,6 +13,7 @@ export default async function AdminPage() {
   return (
     <AdminDashboard
       live={true}
+      defaultPassword={isDefaultPasswordInUse()}
       displayName="Admin"
       authHref="/api/admin/logout"
     />

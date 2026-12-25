@@ -1,7 +1,8 @@
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 import type { BookingRecord, BookingStatus, PaymentStatus, VillaName } from "./booking-types";
 import { normalizeVillaName } from "./villa-data";
-import { calculateStayWindow, isValidPackageId } from "./package-data";
+import { getPackageById } from "./package-data";
+import { parseDateTimeToEpochMs, resolveCandidateStay, toColomboIsoString } from "./booking-conflict";
 
 export interface GuestRecord {
   id: string;
@@ -77,43 +78,45 @@ export function toColomboIso(dateInput: unknown): string {
 }
 
 /**
- * Normalizes input date/time to exact timestamptz for PostgreSQL in Asia/Colombo (+05:30)
+ * Normalizes a date/time to a Sri Lanka timestamptz. Values without a zone are local time.
  */
 export function toColomboTimestamptz(
   input: string | undefined,
-  packageId?: string,
-  timingOption?: string,
   boundary: "checkin" | "checkout" = "checkin"
 ): string {
-  if (!input) return new Date().toISOString();
-  const clean = input.trim();
+  const ms = input
+    ? parseDateTimeToEpochMs(input, boundary === "checkin" ? 14 : 11, 0)
+    : Date.now();
+  if (ms === null) throw new Error(`Invalid booking date: ${input}`);
+  return toColomboIsoString(ms);
+}
 
-  // If already full ISO with timezone offset
-  if (clean.includes("T") && (clean.includes("+") || clean.includes("Z"))) {
-    return clean;
-  }
+const HOUR_MS = 3600 * 1000;
 
-  // If package booking
-  if (packageId && isValidPackageId(packageId)) {
-    const calc = calculateStayWindow(clean.slice(0, 10), packageId, timingOption);
-    const epochMs = boundary === "checkin" ? calc.checkinEpochMs : calc.checkoutEpochMs;
-    return toColomboIso(epochMs);
-  }
-
-  // If date-only string "YYYY-MM-DD"
-  const dateOnlyMatch = clean.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if (dateOnlyMatch) {
-    const time = boundary === "checkin" ? "14:00:00" : "11:00:00";
-    return `${clean}T${time}+05:30`;
-  }
-
-  // Fallback to parsed Date
-  const parsed = new Date(clean);
-  if (!Number.isNaN(parsed.getTime())) {
-    return toColomboIso(parsed.getTime());
-  }
-
-  return clean;
+/**
+ * Older package bookings were stored 5h30m late, and overnight ones also ended a day late.
+ * Detects that exact pattern and returns the correct times; every other row is left alone.
+ */
+export function correctLegacyStay(
+  checkin: string,
+  checkout: string,
+  packageId?: string,
+  timingOption?: string
+): { checkin: string; checkout: string; corrected: boolean } {
+  const unchanged = { checkin, checkout, corrected: false };
+  const pkg = getPackageById(packageId);
+  if (!pkg || !checkin || !checkout) return unchanged;
+  const slot = pkg.timingOptions
+    ? pkg.timingOptions.find((o) => o.id === (timingOption || "A").toUpperCase()) ?? pkg.timingOptions[0]
+    : pkg;
+  const shifted = (slot.startHour ?? 0) * 60 + (slot.startMinute ?? 0) + 330;
+  const actual = Number(checkin.slice(11, 13)) * 60 + Number(checkin.slice(14, 16));
+  if (actual !== shifted) return unchanged;
+  const endShift = 5.5 * HOUR_MS + (slot.endNextDay ? 24 * HOUR_MS : 0);
+  const start = Date.parse(checkin) - 5.5 * HOUR_MS;
+  const end = Date.parse(checkout) - endShift;
+  if (!(end > start)) return unchanged;
+  return { checkin: toColomboIsoString(start), checkout: toColomboIsoString(end), corrected: true };
 }
 
 // =============================================================================
@@ -121,6 +124,12 @@ export function toColomboTimestamptz(
 // =============================================================================
 
 export function mapBookingDbToApp(row: Record<string, any>): BookingRecord {
+  const stay = correctLegacyStay(
+    toColomboIso(row.checkin),
+    toColomboIso(row.checkout),
+    row.package_id || "",
+    row.timing_option || ""
+  );
   return {
     id: String(row.id),
     reference: String(row.reference || ""),
@@ -128,8 +137,8 @@ export function mapBookingDbToApp(row: Record<string, any>): BookingRecord {
     email: String(row.email || ""),
     phone: String(row.phone || ""),
     villaName: normalizeVillaName(row.villa_name),
-    checkin: toColomboIso(row.checkin),
-    checkout: toColomboIso(row.checkout),
+    checkin: stay.checkin,
+    checkout: stay.checkout,
     guests: Number(row.guests) || 2,
     source: String(row.source || "website"),
     status: (row.status || "inquiry") as BookingStatus,
@@ -153,8 +162,12 @@ export function mapBookingAppToDb(b: Partial<BookingRecord>): Record<string, any
   if (b.email !== undefined) row.email = b.email;
   if (b.phone !== undefined) row.phone = b.phone;
   if (b.villaName !== undefined) row.villa_name = b.villaName;
-  if (b.checkin !== undefined) row.checkin = toColomboTimestamptz(b.checkin, b.packageId, b.timingOption, "checkin");
-  if (b.checkout !== undefined) row.checkout = toColomboTimestamptz(b.checkout, b.packageId, b.timingOption, "checkout");
+  if (b.checkin !== undefined && b.checkout !== undefined) {
+    const stay = resolveCandidateStay(b);
+    if ("error" in stay) throw new Error(stay.error);
+    row.checkin = toColomboIsoString(stay.startMs);
+    row.checkout = toColomboIsoString(stay.endMs);
+  }
   if (b.guests !== undefined) row.guests = Math.min(2, Math.max(1, Number(b.guests) || 2));
   if (b.source !== undefined) row.source = b.source;
   if (b.status !== undefined) row.status = b.status;
@@ -194,13 +207,18 @@ export function mapGuestAppToDb(g: Partial<GuestRecord>): Record<string, any> {
   if (g.totalBookings !== undefined) row.total_bookings = Number(g.totalBookings) || 0;
   if (g.totalSpentLKR !== undefined) row.total_spent_lkr = Number(g.totalSpentLKR) || 0;
   if (g.notes !== undefined) row.notes = g.notes;
-  if (g.lastStay !== undefined) row.last_stay = g.lastStay ? toColomboTimestamptz(g.lastStay, undefined, undefined, "checkin") : null;
+  if (g.lastStay !== undefined) row.last_stay = g.lastStay ? toColomboTimestamptz(g.lastStay) : null;
   return row;
 }
 
 // =============================================================================
 // Guest Synchronization (Idempotent, No Duplicate Profiles, Actual Payments)
 // =============================================================================
+/** Quotes a value for a PostgREST or() filter so guest input cannot alter the query. */
+function filterValue(value: string): string {
+  return `"${(value || "___").replace(/[\\"]/g, "\\$&")}"`;
+}
+
 export async function syncGuestForBooking(
   client: SupabaseClient,
   booking: BookingRecord
@@ -219,7 +237,7 @@ export async function syncGuestForBooking(
       const { data } = await client
         .from("guests")
         .select("*")
-        .ilike("email", email)
+        .ilike("email", email.replace(/[\\%_]/g, "\\$&"))
         .limit(1)
         .maybeSingle();
       if (data) existingGuest = data;
@@ -240,9 +258,9 @@ export async function syncGuestForBooking(
     // 2. Fetch all non-cancelled bookings associated with this guest to compute exact aggregates
     let query = client.from("bookings").select("paid_amount, checkin, status, guest_id, email, phone");
     if (existingGuest) {
-      query = query.or(`guest_id.eq.${guestId},email.ilike.${email || "___"},phone.eq.${phone || "___"}`);
+      query = query.or(`guest_id.eq.${guestId},email.eq.${filterValue(email)},phone.eq.${filterValue(phone)}`);
     } else {
-      query = query.or(`email.ilike.${email || "___"},phone.eq.${phone || "___"}`);
+      query = query.or(`email.eq.${filterValue(email)},phone.eq.${filterValue(phone)}`);
     }
 
     const { data: guestBookings } = await query;
@@ -320,7 +338,47 @@ export async function serverGetBookingById(id: string): Promise<BookingRecord | 
   return data ? mapBookingDbToApp(data) : null;
 }
 
+/** Rewrites old, wrongly shifted rows with their correct times. Returns how many were fixed. */
+export async function serverRepairLegacyDates(villa?: VillaName): Promise<number> {
+  const client = getSupabaseAdminClient();
+  let query = client.from("bookings").select("id, checkin, checkout, package_id, timing_option");
+  if (villa) query = query.eq("villa_name", villa);
+  const { data, error } = await query;
+  if (error) throw new Error(`Failed to check booking dates: ${error.message}`);
+  let fixed = 0;
+  // Earliest first, so each stay moves into space that is already free
+  const rows = (data || []).sort((a, b) => Date.parse(a.checkin) - Date.parse(b.checkin));
+  for (const row of rows) {
+    const stay = correctLegacyStay(
+      toColomboIso(row.checkin),
+      toColomboIso(row.checkout),
+      row.package_id || "",
+      row.timing_option || ""
+    );
+    if (!stay.corrected) continue;
+    const { error: updateError } = await client
+      .from("bookings")
+      .update({ checkin: stay.checkin, checkout: stay.checkout })
+      .eq("id", row.id);
+    if (updateError) console.error("Could not correct booking dates:", updateError.message);
+    else fixed++;
+  }
+  return fixed;
+}
+
 export async function serverSaveBooking(booking: BookingRecord): Promise<BookingRecord> {
+  try {
+    return await saveBookingRow(booking);
+  } catch (err) {
+    // An old row with shifted times can look like an overlap to the database. Correct those, then retry once.
+    if ((err as { status?: number }).status !== 409) throw err;
+    const fixed = await serverRepairLegacyDates(booking.villaName);
+    if (fixed === 0) throw err;
+    return saveBookingRow(booking);
+  }
+}
+
+async function saveBookingRow(booking: BookingRecord): Promise<BookingRecord> {
   const client = getSupabaseAdminClient();
   const dbRow = mapBookingAppToDb(booking);
 

@@ -3,8 +3,8 @@ import {
   serverGetAllBookings,
   serverGetBookingById,
   serverSaveBooking,
-  type BookingRecord,
 } from "@/lib/supabase-server";
+import type { BookingRecord } from "@/lib/booking-types";
 
 export type BookingItem = typeof schema.bookings.$inferSelect;
 

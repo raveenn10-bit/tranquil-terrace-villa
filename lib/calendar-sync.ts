@@ -1,3 +1,6 @@
+import { FIRM_STATUSES, type CandidateStaySpan } from "@/lib/booking-conflict";
+import { serverGetPropertyInfo } from "@/lib/property-info";
+import type { BookingRecord } from "@/lib/booking-types";
 import {
   serverGetAllBookings,
   serverGetSetting,
@@ -126,6 +129,8 @@ export function toIsoDate(val: string): string | null {
   if (/^\d{8}$/.test(clean)) {
     return `${clean.slice(0, 4)}-${clean.slice(4, 6)}-${clean.slice(6, 8)}`;
   }
+  // Sri Lanka ISO time: keep the local calendar date
+  if (/^\d{4}-\d{2}-\d{2}T.*\+05:30$/.test(clean)) return clean.slice(0, 10);
   // YYYYMMDDTHHMMSS
   const match = clean.match(/^(\d{4})(\d{2})(\d{2})/);
   if (match) {
@@ -278,24 +283,43 @@ export async function fetchChannelIcs(
 }
 
 /**
+ * Overnight stays that hold a villa. Day packages end before the evening, so they
+ * do not take the night. Unanswered inquiries count only while the owner setting is on.
+ */
+async function getBlockingStays(villa: VillaKey): Promise<BookingRecord[]> {
+  const [all, info] = await Promise.all([serverGetAllBookings(), serverGetPropertyInfo()]);
+  return all.filter(
+    (b) =>
+      b.villaName === villa &&
+      (FIRM_STATUSES.includes(b.status) || (info.inquiriesBlockDates && b.status === "inquiry")) &&
+      b.checkin.slice(0, 10) < b.checkout.slice(0, 10)
+  );
+}
+
+/** True when a stay needs a night that Booking.com, Airbnb or Agoda has already sold. */
+export async function findChannelConflict(stay: CandidateStaySpan): Promise<string | null> {
+  const feeds = (await getCalendarFeedsAsync())[stay.villaName];
+  if (!feeds) return null;
+  const start = stay.checkinFormatted.slice(0, 10);
+  const end = stay.checkoutFormatted.slice(0, 10);
+  const nights = start === end ? [start] : getDatesBetween(start, end);
+  const results = await Promise.all([
+    fetchChannelIcs(feeds.bookingUrl, "Booking.com"),
+    fetchChannelIcs(feeds.airbnbUrl, "Airbnb"),
+    fetchChannelIcs(feeds.agodaUrl, "Agoda"),
+  ]);
+  for (const range of results.flatMap((r) => r.ranges)) {
+    if (nights.some((n) => n >= range.start && n < range.end)) return range.source;
+  }
+  return null;
+}
+
+/**
  * Generates an RFC 5545 iCalendar string for exporting to Airbnb, Booking.com, and Agoda
  */
 export async function generateVillaIcs(villa: VillaKey, origin = "https://tranquilterracevilla.com"): Promise<string> {
-  let allBookings: any[] = [];
-  try {
-    allBookings = await serverGetAllBookings();
-  } catch (err) {
-    console.warn("Could not fetch bookings from Supabase for ICS generation:", err);
-  }
-  
-  // Active bookings for this villa (excluding cancelled or checked_out if old)
-  const activeBookings = (allBookings as any[]).filter(
-    (b) =>
-      b.villaName?.toLowerCase() === villa.toLowerCase() &&
-      b.status !== "cancelled" &&
-      b.checkin &&
-      b.checkout
-  );
+  // Let a database error surface: an empty feed would tell the channels every date is free
+  const activeBookings = await getBlockingStays(villa);
 
   const nowIso = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const lines: string[] = [
@@ -310,8 +334,8 @@ export async function generateVillaIcs(villa: VillaKey, origin = "https://tranqu
   ];
 
   for (const b of activeBookings) {
-    const startClean = b.checkin.replaceAll("-", "");
-    const endClean = b.checkout.replaceAll("-", "");
+    const startClean = b.checkin.slice(0, 10).replaceAll("-", "");
+    const endClean = b.checkout.slice(0, 10).replaceAll("-", "");
     const uid = `${b.reference || b.id || crypto.randomUUID()}@tranquilterrace.com`;
     const summary = `Reserved - Villa ${villa} (${b.source || "Direct"})`;
     const description = `Reservation Reference: ${b.reference || b.id} | Guests: ${b.guests || 2}`;
@@ -343,28 +367,13 @@ export async function getVillaAvailability(
   const feeds = feedsState[villa] || { bookingUrl: "", airbnbUrl: "", agodaUrl: "" };
   
   // 1. Fetch internal DB confirmed/pending reservations
-  let allDbBookings: any[] = [];
-  try {
-    allDbBookings = await serverGetAllBookings();
-  } catch (err) {
-    console.warn("Could not fetch bookings from Supabase for availability:", err);
-  }
-  const internalRanges: BlockedRange[] = (allDbBookings as any[])
-    .filter(
-      (b) =>
-        b.villaName?.toLowerCase() === villa.toLowerCase() &&
-        b.status !== "cancelled" &&
-        b.checkin &&
-        b.checkout
-    )
-    .map((b) => ({
-      id: b.id || b.reference,
-      start: b.checkin,
-      end: b.checkout,
-      source: b.source || "Website",
-      summary: `Villa ${villa} Direct Reservation`,
-      status: b.status,
-    }));
+  const internalRanges: BlockedRange[] = (await getBlockingStays(villa)).map((b) => ({
+    start: b.checkin.slice(0, 10),
+    end: b.checkout.slice(0, 10),
+    source: b.source || "Website",
+    summary: `Villa ${villa} Direct Reservation`,
+    status: b.status,
+  }));
 
   // 2. Fetch external OTA feeds in parallel
   const channelDefs: { key: ChannelKey; name: string; url: string }[] = [

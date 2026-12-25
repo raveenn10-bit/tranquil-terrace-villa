@@ -1,9 +1,10 @@
-import { calculateStayWindow, getPackageById, isValidPackageId, type StayPackageId } from "./package-data";
+import { calculateStayWindow, COLOMBO_OFFSET_MS, isValidPackageId } from "./package-data";
 import { normalizeVillaName } from "./villa-data";
 import type { BookingRecord, VillaName } from "./booking-types";
 
 /**
- * Parses diverse date/time representations into an epoch timestamp in milliseconds (UTC).
+ * Parses diverse date/time representations into a true epoch timestamp in milliseconds.
+ * Values without a timezone are Sri Lanka local time.
  * Supports:
  * - "YYYY-MM-DD"
  * - "YYYY-MM-DD HH:MM" (24-hour)
@@ -21,7 +22,7 @@ export function parseDateTimeToEpochMs(
 
   // 1. Check for standard 12-hour AM/PM: "YYYY-MM-DD h:mm AM/PM"
   const ampmMatch = trimmed.match(
-    /^(\d{4})-(\d{2})-(\d{2})[\sT]+(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)?$/i
+    /^(\d{4})-(\d{2})-(\d{2})[\sT]+(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)?(?:\s*\(.*\))?$/i
   );
   if (ampmMatch) {
     const year = parseInt(ampmMatch[1], 10);
@@ -34,7 +35,7 @@ export function parseDateTimeToEpochMs(
     if (meridiem === "PM" && hour < 12) hour += 12;
     if (meridiem === "AM" && hour === 12) hour = 0;
 
-    return Date.UTC(year, month, day, hour, minute, 0);
+    return Date.UTC(year, month, day, hour, minute, 0) - COLOMBO_OFFSET_MS;
   }
 
   // 2. Check for date-only: "YYYY-MM-DD"
@@ -43,13 +44,32 @@ export function parseDateTimeToEpochMs(
     const year = parseInt(dateOnlyMatch[1], 10);
     const month = parseInt(dateOnlyMatch[2], 10) - 1;
     const day = parseInt(dateOnlyMatch[3], 10);
-    return Date.UTC(year, month, day, fallbackHour, fallbackMinute, 0);
+    return Date.UTC(year, month, day, fallbackHour, fallbackMinute, 0) - COLOMBO_OFFSET_MS;
   }
 
   // 3. Fallback to standard Date.parse
   const parsed = Date.parse(trimmed);
   return Number.isNaN(parsed) ? null : parsed;
 }
+
+/** Formats an instant as Sri Lanka local ISO time, e.g. 2026-12-28T17:00:00+05:30. */
+export function toColomboIsoString(epochMs: number): string {
+  return `${new Date(epochMs + COLOMBO_OFFSET_MS).toISOString().slice(0, 19)}+05:30`;
+}
+
+/** Exact start and end of a stored booking. */
+export function getBookingWindow(b: {
+  checkin: string;
+  checkout: string;
+  packageId?: string;
+  timingOption?: string;
+}): { startMs: number; endMs: number } | null {
+  const resolved = resolveCandidateStay(b);
+  return "error" in resolved ? null : { startMs: resolved.startMs, endMs: resolved.endMs };
+}
+
+/** Statuses that always hold the villa. Inquiries are requests, not reservations. */
+export const FIRM_STATUSES: readonly string[] = ["pending", "confirmed", "checked_in"];
 
 export interface CandidateStaySpan {
   villaName: VillaName;
@@ -59,6 +79,7 @@ export interface CandidateStaySpan {
   checkoutFormatted: string;
   packageId?: string;
   timingOption?: string;
+  nights: number;
   totalPriceLKR: number;
   packageName: string;
 }
@@ -91,8 +112,19 @@ export function resolveCandidateStay(payload: {
     return { error: "Please choose a valid check-in date in YYYY-MM-DD format." };
   }
 
+  const arrivalNoon = Date.parse(`${arrivalDateStr}T12:00:00Z`);
+  if (Number.isNaN(arrivalNoon) || new Date(arrivalNoon).toISOString().slice(0, 10) !== arrivalDateStr) {
+    return { error: "Please choose a valid check-in date." };
+  }
+
+  // Nights are counted between calendar dates; package times decide the hours.
+  const departureNoon = Date.parse(`${String(payload.checkout ?? "").trim().slice(0, 10)}T12:00:00Z`);
+  const nights = Number.isNaN(departureNoon)
+    ? 1
+    : Math.max(1, Math.round((departureNoon - arrivalNoon) / 86_400_000));
+
   if (isValidPackageId(rawPackageId)) {
-    const calc = calculateStayWindow(arrivalDateStr, rawPackageId, timingOptionId);
+    const calc = calculateStayWindow(arrivalDateStr, rawPackageId, timingOptionId, nights, villaName);
     return {
       villaName,
       startMs: calc.checkinEpochMs,
@@ -101,6 +133,7 @@ export function resolveCandidateStay(payload: {
       checkoutFormatted: calc.checkoutDateTime,
       packageId: calc.packageId,
       timingOption: calc.timingOption?.id,
+      nights: calc.nights,
       totalPriceLKR: calc.priceLKR,
       packageName: calc.packageName,
     };
@@ -131,8 +164,9 @@ export function resolveCandidateStay(payload: {
     villaName,
     startMs: checkinMs,
     endMs: checkoutMs,
-    checkinFormatted: rawCheckin,
-    checkoutFormatted: rawCheckout || new Date(checkoutMs).toISOString().slice(0, 10),
+    checkinFormatted: toColomboIsoString(checkinMs),
+    checkoutFormatted: toColomboIsoString(checkoutMs),
+    nights,
     totalPriceLKR: 0,
     packageName: "Custom Stay",
   };
@@ -165,20 +199,9 @@ export function findBookingConflict(
     // Skip cancelled or checked out bookings
     if (b.status === "cancelled" || b.status === "checked_out") continue;
 
-    // Determine existing booking time window
-    let bStartMs: number | null = null;
-    let bEndMs: number | null = null;
-
-    if (b.packageId && isValidPackageId(b.packageId)) {
-      const calc = calculateStayWindow(b.checkin, b.packageId, b.timingOption);
-      bStartMs = calc.checkinEpochMs;
-      bEndMs = calc.checkoutEpochMs;
-    } else {
-      bStartMs = parseDateTimeToEpochMs(b.checkin, 14, 0);
-      bEndMs = parseDateTimeToEpochMs(b.checkout, 11, 0);
-    }
-
-    if (bStartMs === null || bEndMs === null) continue;
+    const window = getBookingWindow(b);
+    if (!window) continue;
+    const { startMs: bStartMs, endMs: bEndMs } = window;
 
     // Overlap condition:
     // candidate.startMs < bEndMs && candidate.endMs > bStartMs

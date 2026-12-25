@@ -1,3 +1,4 @@
+import { FIRM_STATUSES, getBookingWindow } from "./booking-conflict";
 import type { BookingRecord, VillaName } from "./booking-types";
 import { normalizeVillaName } from "./villa-data";
 
@@ -48,6 +49,13 @@ export function parseSafeDate(input: unknown): Date | null {
   if (typeof input !== "string") return null;
   const trimmed = input.trim();
   if (!trimmed) return null;
+
+  // 0. Sri Lanka ISO time: keep the local wall clock so the date never shifts
+  const colomboMatch = trimmed.match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})(?::\d{2}(?:\.\d+)?)?\+05:30$/);
+  if (colomboMatch) {
+    const d = new Date(`${colomboMatch[1]}T${colomboMatch[2]}:00Z`);
+    return Number.isNaN(d.getTime()) ? null : d;
+  }
 
   // 1. Check for 12-hour AM/PM: "YYYY-MM-DD hh:mm[:ss] AM/PM"
   const ampmMatch = trimmed.match(
@@ -287,31 +295,22 @@ export function isRangeOverlapping(
  */
 export function detectConflicts(
   bookings: BookingRecord[],
-  villaName: string,
-  checkin: string,
-  checkout: string,
-  excludeId?: string
+  candidate: { villaName: string; checkin: string; checkout: string; packageId?: string; timingOption?: string },
+  excludeId?: string,
+  firmOnly = false
 ): BookingRecord[] {
-  if (!bookings || !Array.isArray(bookings)) return [];
-
-  const targetVilla = normalizeVillaName(villaName);
-  const candIn = toIsoDateString(checkin);
-  const candOut = toIsoDateString(checkout);
-
-  if (!candIn || !candOut) return [];
+  if (!bookings || !Array.isArray(bookings) || !candidate.checkin) return [];
+  const target = getBookingWindow(candidate);
+  if (!target) return [];
+  const targetVilla = normalizeVillaName(candidate.villaName);
 
   return bookings.filter((b) => {
-    // Skip self when updating an existing booking
     if (excludeId && b.id === excludeId) return false;
-
-    // Skip cancelled bookings
-    if (b.status === "cancelled") return false;
-
-    // Must be for the same villa
+    if (b.status === "cancelled" || b.status === "checked_out") return false;
+    if (firmOnly && !FIRM_STATUSES.includes(b.status)) return false;
     if (normalizeVillaName(b.villaName) !== targetVilla) return false;
-
-    // Check interval overlap
-    return isRangeOverlapping(b.checkin, b.checkout, candIn, candOut);
+    const w = getBookingWindow(b);
+    return Boolean(w && target.startMs < w.endMs && target.endMs > w.startMs);
   });
 }
 

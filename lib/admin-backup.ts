@@ -363,10 +363,11 @@ export function validateBackupJson(rawJson: unknown): BackupValidationResult {
     const checkin = toIsoDateString(b.checkin);
     const checkout = toIsoDateString(b.checkout);
 
-    if (checkout <= checkin) {
+    // A day package starts and ends on the same date
+    if (checkout < checkin) {
       return {
         valid: false,
-        error: `Booking ${b.id} check-out (${checkout}) must be after check-in (${checkin}).`,
+        error: `Booking ${b.id} check-out (${checkout}) is before check-in (${checkin}).`,
       };
     }
 

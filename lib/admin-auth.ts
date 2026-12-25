@@ -13,7 +13,17 @@ export function getAdminPassword(): string {
 }
 
 export function getAdminSessionSecret(): string {
-  return process.env.ADMIN_SESSION_SECRET || "tranquil-terrace-galle-admin-secret-key-2026";
+  const configured = process.env.ADMIN_SESSION_SECRET?.trim();
+  if (configured) return configured;
+  // Derive from the private database key, so a session can never be signed with a value from the source code
+  const serverKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!serverKey) throw new Error("ADMIN_SESSION_SECRET is not configured.");
+  return createHmac("sha256", serverKey).update("ttg-admin-session").digest("hex");
+}
+
+/** True while the login still uses the built-in password instead of ADMIN_PASSWORD. */
+export function isDefaultPasswordInUse(): boolean {
+  return !process.env.ADMIN_PASSWORD?.trim();
 }
 
 // Legacy constants kept for compatibility with existing imports
@@ -214,13 +224,10 @@ export function verifyAdminOrigin(request: Request): boolean {
     const targetHost = parsed.host.toLowerCase();
     const currentHost = host.toLowerCase();
 
+    const trusted = ["tranquilterracegalle.com", "tranquilterracevilla.com"];
     return (
       targetHost === currentHost ||
-      targetHost.endsWith("tranquilterracegalle.com") ||
-      targetHost.endsWith("tranquilterracevilla.com") ||
-      targetHost.endsWith("vercel.app") ||
-      targetHost.startsWith("localhost") ||
-      targetHost.startsWith("127.0.0.1")
+      trusted.some((d) => targetHost === d || targetHost.endsWith(`.${d}`))
     );
   } catch {
     return false;

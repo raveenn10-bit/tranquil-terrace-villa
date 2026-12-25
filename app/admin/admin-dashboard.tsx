@@ -61,19 +61,20 @@ import {
   getStorageCounts,
   clearAllData,
   purgeLegacyDemoData,
-  initialDemoBookings,
-  initialDemoGuests,
+  getSetting,
+  saveSetting,
   type GuestRecord,
 } from "@/lib/admin-db";
+import { FIRM_STATUSES } from "@/lib/booking-conflict";
+import { STAY_PACKAGES, getPackagePriceLKR, isValidPackageId } from "@/lib/package-data";
+import { defaultPropertyInfo, type PropertyInfo } from "@/lib/property-info-types";
 import {
   formatDateDisplay,
-  formatDateTimeDisplay,
   calculateNights,
   parseSafeDate,
   toIsoDateString,
   getTodayIsoDate,
   addDaysToDate,
-  isRangeOverlapping,
   detectConflicts,
 } from "@/lib/admin-date-utils";
 import {
@@ -89,7 +90,7 @@ import {
   calculateFinancialSummary,
 } from "@/lib/admin-backup";
 
-type Props = { live: boolean; displayName: string; authHref: string };
+type Props = { live: boolean; defaultPassword?: boolean; displayName: string; authHref: string };
 
 type DashboardTab =
   | "reservations"
@@ -102,7 +103,7 @@ type DashboardTab =
 
 type Currency = "LKR" | "USD";
 
-const USD_EXCHANGE_RATE = 300; // 1 USD = 300 LKR
+const USD_EXCHANGE_RATE = 308; // Same rate as the public website
 
 const blankBookingForm = {
   guestName: "",
@@ -115,13 +116,46 @@ const blankBookingForm = {
   source: "direct",
   status: "confirmed" as BookingStatus,
   paymentStatus: "unpaid" as PaymentStatus,
-  totalAmount: 35000,
+  totalAmount: 0,
   paidAmount: 0,
   specialRequest: "",
   adminNotes: "",
   packageId: "night-package",
   timingOption: "",
 };
+
+type BookingForm = typeof blankBookingForm;
+
+/** Keeps check-out and the rate in step with the villa, package and dates. */
+function applyStayRules(form: BookingForm, keepAmount = false): BookingForm {
+  const next = { ...form };
+  if (!next.checkin) return next;
+  if (next.packageId === "day-package") {
+    next.checkout = next.checkin;
+  } else if (!next.checkout || next.checkout <= next.checkin) {
+    next.checkout = addDaysToDate(next.checkin, 1);
+  }
+  if (next.packageId !== "day-night-package") next.timingOption = "";
+  else if (!next.timingOption) next.timingOption = "A";
+  if (!keepAmount && isValidPackageId(next.packageId)) {
+    next.totalAmount = getPackagePriceLKR(
+      next.packageId,
+      next.villaName,
+      calculateNights(next.checkin, next.checkout)
+    );
+  }
+  return next;
+}
+
+/** "1 night", "2 nights" or "Day use" */
+function stayLength(b: { checkin: string; checkout: string }): string {
+  const nights = calculateNights(b.checkin, b.checkout);
+  return nights === 0 ? "Day use" : `${nights} night${nights === 1 ? "" : "s"}`;
+}
+
+function packageLabel(packageId?: string): string {
+  return STAY_PACKAGES.find((p) => p.id === packageId)?.name ?? "Other stay";
+}
 
 const label = (value: string) =>
   value.replaceAll("_", " ").replace(/\b\w/g, (m) => m.toUpperCase());
@@ -139,10 +173,10 @@ export function getBookingPackageTimings(packageId?: string, timingOption?: stri
     }
     return { checkin: "11:00 AM", checkout: "9:00 AM (Next Day)" };
   }
-  return { checkin: "10:00 AM / 5:00 PM", checkout: "3:00 PM / 9:00 AM" };
+  return { checkin: "2:00 PM", checkout: "11:00 AM" };
 }
 
-export default function AdminDashboard({ live, displayName, authHref }: Props) {
+export default function AdminDashboard({ defaultPassword, displayName, authHref }: Props) {
   // Navigation & View state
   const [activeTab, setActiveTab] = useState<DashboardTab>("reservations");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -198,6 +232,12 @@ export default function AdminDashboard({ live, displayName, authHref }: Props) {
   const [icsParsedEvents, setIcsParsedEvents] = useState<{ event: BookingRecord; conflicts: BookingRecord[]; selected: boolean }[]>([]);
   const [icsParsing, setIcsParsing] = useState(false);
 
+  // Property details used in messages and invoices
+  const [propertyInfo, setPropertyInfo] = useState<PropertyInfo>(defaultPropertyInfo);
+  const [propertyDraft, setPropertyDraft] = useState<PropertyInfo>(defaultPropertyInfo);
+  const [clearDialogOpen, setClearDialogOpen] = useState(false);
+  const [clearConfirmText, setClearConfirmText] = useState("");
+
   // Backup & Storage State
   const [backupRestoreFile, setBackupRestoreFile] = useState<File | null>(null);
   const [backupValidation, setBackupValidation] = useState<any>(null);
@@ -228,6 +268,13 @@ export default function AdminDashboard({ live, displayName, authHref }: Props) {
 
       const counts = await getStorageCounts();
       setStorageStats(counts);
+
+      const info = {
+        ...defaultPropertyInfo,
+        ...((await getSetting<Partial<PropertyInfo>>("propertyInfo")) || {}),
+      };
+      setPropertyInfo(info);
+      setPropertyDraft(info);
     } catch (err) {
       console.error("Storage error:", err);
       setError("Failed to load records from database.");
@@ -239,6 +286,19 @@ export default function AdminDashboard({ live, displayName, authHref }: Props) {
   useEffect(() => {
     void loadDataFromStorage();
   }, []);
+
+  async function handleSavePropertyInfo() {
+    setSaving(true);
+    try {
+      await saveSetting("propertyInfo", propertyDraft);
+      setPropertyInfo(propertyDraft);
+      showToast("Property details saved.");
+    } catch {
+      setError("Failed to save property details.");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   function showToast(msg: string) {
     setToastMessage(msg);
@@ -260,16 +320,10 @@ export default function AdminDashboard({ live, displayName, authHref }: Props) {
   // ---------------------------------------------------------------------------
   const systemConflicts = useMemo(() => {
     const list: { villa: string; a: BookingRecord; b: BookingRecord }[] = [];
-    const active = bookings.filter((b) => b.status !== "cancelled");
-    for (let i = 0; i < active.length; i++) {
-      for (let j = i + 1; j < active.length; j++) {
-        const b1 = active[i];
-        const b2 = active[j];
-        if (b1.villaName.toLowerCase() === b2.villaName.toLowerCase()) {
-          if (isRangeOverlapping(b1.checkin, b1.checkout, b2.checkin, b2.checkout)) {
-            list.push({ villa: b1.villaName, a: b1, b: b2 });
-          }
-        }
+    const firm = bookings.filter((b) => FIRM_STATUSES.includes(b.status));
+    for (const a of firm) {
+      for (const b of detectConflicts(firm, a, a.id, true)) {
+        if (a.id < b.id) list.push({ villa: a.villaName, a, b });
       }
     }
     return list;
@@ -278,14 +332,10 @@ export default function AdminDashboard({ live, displayName, authHref }: Props) {
   // Real-time conflict checking in active Booking modal
   const formConflicts = useMemo(() => {
     if (!bookingForm.checkin || !bookingForm.checkout) return [];
-    return detectConflicts(
-      bookings,
-      bookingForm.villaName,
-      bookingForm.checkin,
-      bookingForm.checkout,
-      editingBooking?.id
-    );
-  }, [bookings, bookingForm.villaName, bookingForm.checkin, bookingForm.checkout, editingBooking?.id]);
+    return detectConflicts(bookings, bookingForm, editingBooking?.id);
+  }, [bookings, bookingForm, editingBooking?.id]);
+
+  const firmFormConflicts = formConflicts.filter((c) => FIRM_STATUSES.includes(c.status));
 
   // ---------------------------------------------------------------------------
   // Financial Summary Aggregations
@@ -315,33 +365,46 @@ export default function AdminDashboard({ live, displayName, authHref }: Props) {
   const aggregatedGuests = useMemo(() => {
     const guestMap = new Map<string, GuestRecord>();
 
-    // Seed from stored guests
+    // One entry per person: match on email first, then phone
+    const keyOf = (email?: string, phone?: string, name?: string) =>
+      (email || "").trim().toLowerCase() || (phone || "").replace(/[^0-9]/g, "") || (name || "").trim().toLowerCase();
+    const byPhone = new Map<string, string>();
+
     for (const g of guests) {
-      guestMap.set(g.id, { ...g });
+      const key = keyOf(g.email, g.phone, g.name);
+      const known = guestMap.get(key);
+      if (known) {
+        if (!known.notes && g.notes) guestMap.set(key, { ...known, notes: g.notes, id: g.id });
+        continue;
+      }
+      guestMap.set(key, { ...g, totalBookings: 0, totalSpentLKR: 0 });
+      const digits = (g.phone || "").replace(/[^0-9]/g, "");
+      if (digits) byPhone.set(digits, key);
     }
 
-    // Accumulate from bookings
+    // Stays and payments always come from the bookings themselves
     for (const b of bookings) {
-      const key = (b.email || b.phone || b.guestName).toLowerCase().trim();
+      let key = keyOf(b.email, b.phone, b.guestName);
+      const digits = (b.phone || "").replace(/[^0-9]/g, "");
+      if (!guestMap.has(key) && digits && byPhone.has(digits)) key = byPhone.get(digits)!;
       const existing = guestMap.get(key) || {
-        id: `guest-${key.replace(/[^a-z0-9]/g, "-")}`,
+        id: crypto.randomUUID(),
         name: b.guestName,
         email: b.email,
         phone: b.phone,
         totalBookings: 0,
         totalSpentLKR: 0,
-        lastStay: b.checkin,
+        lastStay: "",
         notes: "",
         createdAt: b.createdAt,
         updatedAt: b.updatedAt,
       };
+      if (digits) byPhone.set(digits, key);
 
       if (b.status !== "cancelled") {
         existing.totalBookings += 1;
-        existing.totalSpentLKR += b.totalAmount || 0;
-      }
-      if (!existing.lastStay || b.checkin > existing.lastStay) {
-        existing.lastStay = b.checkin;
+        existing.totalSpentLKR += b.paidAmount || 0;
+        if (!existing.lastStay || b.checkin > existing.lastStay) existing.lastStay = b.checkin;
       }
       if (!existing.email && b.email) existing.email = b.email;
       if (!existing.phone && b.phone) existing.phone = b.phone;
@@ -367,25 +430,21 @@ export default function AdminDashboard({ live, displayName, authHref }: Props) {
   function openNewBookingModal(defaultDate?: string) {
     setEditingBooking(null);
     const inDate = defaultDate || getTodayIsoDate();
-    const outDate = addDaysToDate(inDate, 2);
-    setBookingForm({
-      ...blankBookingForm,
-      checkin: inDate,
-      checkout: outDate,
-      totalAmount: 70000,
-    });
+    setError("");
+    setBookingForm(applyStayRules({ ...blankBookingForm, checkin: inDate }));
     setBookingModalOpen(true);
   }
 
   function openEditBookingModal(booking: BookingRecord) {
     setEditingBooking(booking);
+    setError("");
     setBookingForm({
       guestName: booking.guestName,
       email: booking.email,
       phone: booking.phone,
       villaName: booking.villaName,
-      checkin: booking.checkin,
-      checkout: booking.checkout,
+      checkin: toIsoDateString(booking.checkin),
+      checkout: toIsoDateString(booking.checkout),
       guests: booking.guests,
       source: booking.source,
       status: booking.status,
@@ -394,7 +453,7 @@ export default function AdminDashboard({ live, displayName, authHref }: Props) {
       paidAmount: booking.paidAmount,
       specialRequest: booking.specialRequest,
       adminNotes: booking.adminNotes,
-      packageId: booking.packageId || "night-package",
+      packageId: booking.packageId || "",
       timingOption: booking.timingOption || "",
     });
     setBookingModalOpen(true);
@@ -406,7 +465,8 @@ export default function AdminDashboard({ live, displayName, authHref }: Props) {
       setError("Please select both check-in and check-out dates.");
       return;
     }
-    if (bookingForm.checkout <= bookingForm.checkin) {
+    const isDayUse = bookingForm.packageId === "day-package";
+    if (isDayUse ? bookingForm.checkout < bookingForm.checkin : bookingForm.checkout <= bookingForm.checkin) {
       setError("Check-out date must be after check-in date.");
       return;
     }
@@ -421,7 +481,7 @@ export default function AdminDashboard({ live, displayName, authHref }: Props) {
         `TTG-${Date.now().toString(36).toUpperCase().slice(-5)}`;
 
       const recordToSave: BookingRecord = {
-        id: editingBooking?.id || `booking-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        id: editingBooking?.id || crypto.randomUUID(),
         reference,
         guestName: bookingForm.guestName.trim(),
         email: bookingForm.email.trim(),
@@ -444,23 +504,6 @@ export default function AdminDashboard({ live, displayName, authHref }: Props) {
       };
 
       await dbSaveBooking(recordToSave);
-
-      // Auto update guest record in DB
-      const guestKey = (recordToSave.email || recordToSave.phone || recordToSave.guestName).toLowerCase().trim();
-      if (guestKey) {
-        const guestId = `guest-${guestKey.replace(/[^a-z0-9]/g, "-")}`;
-        await dbSaveGuest({
-          id: guestId,
-          name: recordToSave.guestName,
-          email: recordToSave.email,
-          phone: recordToSave.phone,
-          totalBookings: 1,
-          totalSpentLKR: recordToSave.totalAmount,
-          lastStay: recordToSave.checkin,
-          createdAt: nowIso,
-          updatedAt: nowIso,
-        });
-      }
 
       await loadDataFromStorage();
       setBookingModalOpen(false);
@@ -490,8 +533,8 @@ export default function AdminDashboard({ live, displayName, authHref }: Props) {
       await dbSaveBooking(updated);
       await loadDataFromStorage();
       showToast(`Status updated to ${label(newStatus)}.`);
-    } catch {
-      setError("Failed to update status.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to update status.");
     }
   }
 
@@ -531,7 +574,6 @@ export default function AdminDashboard({ live, displayName, authHref }: Props) {
   }
 
   function buildTemplateText(b: BookingRecord, type: "confirmation" | "reminder" | "arrival") {
-    const nightsCount = calculateNights(b.checkin, b.checkout);
     const balanceLkr = Math.max(0, b.totalAmount - b.paidAmount);
     const balanceFormatted = formatMoney(balanceLkr);
     const totalFormatted = formatMoney(b.totalAmount);
@@ -554,7 +596,7 @@ We are pleased to confirm your reservation.
 • Villa: Villa ${b.villaName}
 • Check-in: ${inDateDisplay} (${bTimings.checkin})
 • Check-out: ${outDateDisplay} (${bTimings.checkout})
-• Stay Duration: ${nightsCount} night(s)
+• Package: ${packageLabel(b.packageId)} (${stayLength(b)})
 • Guests: ${b.guests}
 
 ✦ PAYMENT SUMMARY:
@@ -583,13 +625,13 @@ This is a gentle reminder regarding your upcoming stay at Villa ${b.villaName} (
 • Paid to Date: ${paidFormatted}
 • Outstanding Balance: ${balanceFormatted}
 
-Payment can be completed via bank transfer or settled in cash (LKR or USD) upon your arrival.
+${propertyInfo.accountNumber ? `Payment can be completed via bank transfer or settled in cash (LKR or USD) upon your arrival.
 
 Bank Transfer Details:
-Bank: Commercial Bank of Ceylon
-Account Name: Tranquil Terrace Galle (Pvt) Ltd
-Account No: 1000 8923 4410
-Branch: Galle Fort
+Bank: ${propertyInfo.bankName}
+Account Name: ${propertyInfo.accountName}
+Account No: ${propertyInfo.accountNumber}
+Branch: ${propertyInfo.branch}` : "You can settle the balance in cash (LKR or USD) upon your arrival. For a bank transfer, please ask us for the account details."}
 
 Please share the payment receipt once processed. Thank you!
 
@@ -604,8 +646,7 @@ We are excited to welcome you to Tranquil Terrace Galle!
 ✦ ARRIVAL INFORMATION:
 • Check-in Time: ${bTimings.checkin}
 • Villa: Villa ${b.villaName}
-• Wi-Fi Network: TranquilTerrace_Guest
-• Wi-Fi Password: GalleLuxury2026
+${propertyInfo.wifiName ? `• Wi-Fi Network: ${propertyInfo.wifiName}\n• Wi-Fi Password: ${propertyInfo.wifiPassword}` : "• Wi-Fi: our host will share the details when you arrive"}
 
 ✦ DIRECTIONS:
 Our sanctuary is located just 10 minutes inland from the historic Galle Fort:
@@ -659,7 +700,7 @@ Tranquil Terrace Galle Team`;
       }
 
       const eventsWithConflicts = parsed.map((item) => {
-        const conflicts = detectConflicts(bookings, icsImportVilla, item.checkin, item.checkout);
+        const conflicts = detectConflicts(bookings, item);
         return {
           event: item,
           conflicts,
@@ -749,23 +790,31 @@ Tranquil Terrace Galle Team`;
       return;
     }
 
+    if (
+      backupRestoreMode === "replace" &&
+      !confirm("This deletes every current booking and guest, then loads the backup file. Continue?")
+    ) return;
+
     setSaving(true);
     try {
       if (backupRestoreMode === "replace") {
         await clearAllData();
       }
 
+      // One bad row must not stop the rest
+      let failed = 0;
       for (const b of backupValidation.data.bookings) {
-        await dbSaveBooking(b);
+        try { await dbSaveBooking(b); } catch { failed++; }
       }
       for (const g of backupValidation.data.guests) {
-        await dbSaveGuest(g);
+        try { await dbSaveGuest(g); } catch { failed++; }
       }
 
       await loadDataFromStorage();
       setBackupRestoreFile(null);
       setBackupValidation(null);
-      showToast("Database restored successfully from backup.");
+      if (failed > 0) setError(`${failed} records could not be restored. Keep the backup file and check the list.`);
+      else showToast("Database restored successfully from backup.");
     } catch {
       setError("Failed to restore backup into database.");
     } finally {
@@ -773,8 +822,10 @@ Tranquil Terrace Galle Team`;
     }
   }
 
-  async function handleResetToDemoData() {
-    if (!confirm("Are you sure you want to clear all reservation and guest records? All bookings and guest entries will be permanently erased for a completely clean database.")) return;
+  async function handleClearAllData() {
+    if (clearConfirmText !== "DELETE") return;
+    setClearDialogOpen(false);
+    setClearConfirmText("");
     setSaving(true);
     try {
       await clearAllData();
@@ -797,6 +848,8 @@ Tranquil Terrace Galle Team`;
     const startDayIndex = (firstDayDate.getDay() + 6) % 7;
     const daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
 
+    const isoDay = (d: Date) =>
+      `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     const days: { dateStr: string; dayNum: number; isCurrentMonth: boolean }[] = [];
 
     // Leading days from previous month
@@ -805,7 +858,7 @@ Tranquil Terrace Galle Team`;
       const d = prevMonthDays - i;
       const prevDate = new Date(calendarYear, calendarMonth - 1, d);
       days.push({
-        dateStr: toIsoDateString(prevDate),
+        dateStr: isoDay(prevDate),
         dayNum: d,
         isCurrentMonth: false,
       });
@@ -815,7 +868,7 @@ Tranquil Terrace Galle Team`;
     for (let d = 1; d <= daysInMonth; d++) {
       const currDate = new Date(calendarYear, calendarMonth, d);
       days.push({
-        dateStr: toIsoDateString(currDate),
+        dateStr: isoDay(currDate),
         dayNum: d,
         isCurrentMonth: true,
       });
@@ -827,7 +880,7 @@ Tranquil Terrace Galle Team`;
       for (let d = 1; d <= remaining; d++) {
         const nextDate = new Date(calendarYear, calendarMonth + 1, d);
         days.push({
-          dateStr: toIsoDateString(nextDate),
+          dateStr: isoDay(nextDate),
           dayNum: d,
           isCurrentMonth: false,
         });
@@ -874,7 +927,8 @@ Tranquil Terrace Galle Team`;
       .filter((b) => b.status !== "cancelled")
       .reduce((sum, b) => sum + calculateNights(b.checkin, b.checkout), 0);
 
-    const avgStay = confirmed > 0 ? (totalNights / confirmed).toFixed(1) : "0.0";
+    const stays = total - cancelled;
+    const avgStay = stays > 0 ? (totalNights / stays).toFixed(1) : "0.0";
     const adrLkr = totalNights > 0 ? Math.round(financialSummary.totalRevenueLKR / totalNights) : 0;
 
     // Villa comparison
@@ -1075,7 +1129,7 @@ Tranquil Terrace Galle Team`;
                     {tab.name}
                   </span>
                   {tab.id === "calendar" && systemConflicts.length > 0 && (
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-rose-500/20 text-[10px] font-bold text-rose-400">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-rose-500/20 text-[10px] font-bold text-rose-700">
                       !
                     </span>
                   )}
@@ -1224,26 +1278,32 @@ Tranquil Terrace Galle Team`;
             </div>
           )}
 
+          {defaultPassword && (
+            <div className="mb-6 rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-800">
+              <strong>Set a private password.</strong> This dashboard still uses the built-in password. Ask your web developer to set ADMIN_PASSWORD.
+            </div>
+          )}
+
           {/* Conflict Alert Banner if any detected */}
           {systemConflicts.length > 0 && (
-            <div className="mb-6 rounded-2xl border border-rose-500/30 bg-rose-950/20 p-5 shadow-lg">
+            <div className="mb-6 rounded-2xl border border-rose-500/30 bg-rose-50 p-5 shadow-lg">
               <div className="flex items-start justify-between">
                 <div className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-rose-500/20 text-rose-400">
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-rose-500/20 text-rose-700">
                     <AlertTriangle size={18} />
                   </span>
                   <div>
-                    <h3 className="text-sm font-semibold text-rose-300">
+                    <h3 className="text-sm font-semibold text-rose-800">
                       ⚠️ Overlapping Reservation Conflicts Detected ({systemConflicts.length})
                     </h3>
-                    <p className="mt-1 text-xs text-rose-200/80">
+                    <p className="mt-1 text-xs text-rose-800">
                       Two or more reservations overlap on the same villa dates. Please review and resolve.
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       {systemConflicts.slice(0, 3).map((item, idx) => (
                         <span
                           key={idx}
-                          className="inline-flex items-center gap-2 rounded-lg bg-rose-900/40 px-3 py-1 text-xs text-rose-200 border border-rose-700/40"
+                          className="inline-flex items-center gap-2 rounded-lg bg-rose-100 px-3 py-1 text-xs text-rose-800 border border-rose-200"
                         >
                           Villa {item.villa}: Ref {item.a.reference} ↔ {item.b.reference}
                         </span>
@@ -1253,7 +1313,7 @@ Tranquil Terrace Galle Team`;
                 </div>
                 <button
                   onClick={() => setActiveTab("calendar")}
-                  className="rounded-xl bg-rose-500/20 px-3.5 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-500/30 transition-colors"
+                  className="rounded-xl bg-rose-500/20 px-3.5 py-2 text-xs font-semibold text-rose-800 hover:bg-rose-500/30 transition-colors"
                 >
                   View on Calendar
                 </button>
@@ -1263,12 +1323,12 @@ Tranquil Terrace Galle Team`;
 
           {/* Error Message */}
           {error && (
-            <div className="mb-6 flex items-center justify-between rounded-xl border border-red-500/40 bg-red-950/30 p-4 text-sm text-red-200">
+            <div className="mb-6 flex items-center justify-between rounded-xl border border-red-500/40 bg-red-50 p-4 text-sm text-red-800">
               <div className="flex items-center gap-2">
-                <AlertTriangle size={18} className="text-red-400" />
+                <AlertTriangle size={18} className="text-red-700" />
                 <span>{error}</span>
               </div>
-              <button onClick={() => setError("")} className="text-red-400 hover:text-red-200">
+              <button onClick={() => setError("")} className="text-red-700 hover:text-red-800">
                 <X size={16} />
               </button>
             </div>
@@ -1295,9 +1355,9 @@ Tranquil Terrace Galle Team`;
                 <div className="rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-5 shadow-sm">
                   <div className="flex items-center justify-between text-[#5A6660]">
                     <span className="text-xs uppercase tracking-wider">Active Bookings</span>
-                    <BedDouble size={18} className="text-emerald-400" />
+                    <BedDouble size={18} className="text-emerald-700" />
                   </div>
-                  <div className="mt-3 font-serif text-3xl font-medium text-emerald-400">
+                  <div className="mt-3 font-serif text-3xl font-medium text-emerald-700">
                     {bookings.filter((b) => ["confirmed", "checked_in"].includes(b.status)).length}
                   </div>
                   <p className="mt-2 text-[11px] text-[#7A8882]">Confirmed & Checked-in</p>
@@ -1306,9 +1366,9 @@ Tranquil Terrace Galle Team`;
                 <div className="rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-5 shadow-sm">
                   <div className="flex items-center justify-between text-[#5A6660]">
                     <span className="text-xs uppercase tracking-wider">Pending Balances</span>
-                    <CreditCard size={18} className="text-amber-400" />
+                    <CreditCard size={18} className="text-amber-700" />
                   </div>
-                  <div className="mt-3 font-serif text-3xl font-medium text-amber-400">
+                  <div className="mt-3 font-serif text-3xl font-medium text-amber-700">
                     {formatMoney(financialSummary.pendingRevenueLKR)}
                   </div>
                   <p className="mt-2 text-[11px] text-[#7A8882]">Awaiting guest settlement</p>
@@ -1420,23 +1480,17 @@ Tranquil Terrace Galle Team`;
                         </tr>
                       ) : (
                         filteredBookings.map((b) => {
-                          const nightsCount = calculateNights(b.checkin, b.checkout);
                           const balanceDue = Math.max(0, b.totalAmount - b.paidAmount);
 
                           // Check if this booking has an overlap conflict
-                          const hasConflict = detectConflicts(
-                            bookings,
-                            b.villaName,
-                            b.checkin,
-                            b.checkout,
-                            b.id
-                          ).length > 0;
+                          const hasConflict =
+                            FIRM_STATUSES.includes(b.status) && detectConflicts(bookings, b, b.id, true).length > 0;
 
                           return (
                             <tr
                               key={b.id}
                               className={`hover:bg-[#FAF8F5] transition-colors ${
-                                hasConflict ? "bg-rose-950/10" : ""
+                                hasConflict ? "bg-rose-50" : ""
                               }`}
                             >
                               {/* Guest info */}
@@ -1453,7 +1507,7 @@ Tranquil Terrace Galle Team`;
                                   </span>
                                 </button>
                                 {hasConflict && (
-                                  <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-semibold text-rose-400">
+                                  <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-semibold text-rose-700">
                                     <AlertTriangle size={11} /> Overlapping Stay
                                   </span>
                                 )}
@@ -1472,7 +1526,7 @@ Tranquil Terrace Galle Team`;
                                   {formatDateDisplay(b.checkin)} → {formatDateDisplay(b.checkout)}
                                 </span>
                                 <span className="block text-[11px] text-[#7A8882]">
-                                  {nightsCount} night{nightsCount === 1 ? "" : "s"} · {b.guests} guest{b.guests === 1 ? "" : "s"}
+                                  {packageLabel(b.packageId)} · {stayLength(b)} · {b.guests} guest{b.guests === 1 ? "" : "s"}
                                 </span>
                               </td>
 
@@ -1496,7 +1550,7 @@ Tranquil Terrace Galle Team`;
                                   }`}
                                 >
                                   {bookingStatuses.map((s) => (
-                                    <option key={s} value={s} className="bg-[#FFFFFF] text-white">
+                                    <option key={s} value={s} className="bg-[#FFFFFF] text-[#183D32]">
                                       {label(s)}
                                     </option>
                                   ))}
@@ -1513,8 +1567,8 @@ Tranquil Terrace Galle Team`;
                                       : b.paymentStatus === "partial"
                                       ? "border-amber-200 bg-amber-50 text-amber-800"
                                       : b.paymentStatus === "refunded"
-                                      ? "border-zinc-700 bg-zinc-800 text-[#5A6660]"
-                                      : "border-rose-500/30 bg-rose-950/50 text-rose-300"
+                                      ? "border-[#E5DFD3] bg-[#EFE9DC] text-[#5A6660]"
+                                      : "border-rose-500/30 bg-rose-50 text-rose-800"
                                   }`}
                                 >
                                   {label(b.paymentStatus)}
@@ -1528,7 +1582,7 @@ Tranquil Terrace Galle Team`;
                                 </span>
                                 <span
                                   className={`block text-[11px] ${
-                                    balanceDue > 0 ? "text-amber-400" : "text-[#7A8882]"
+                                    balanceDue > 0 ? "text-amber-700" : "text-[#7A8882]"
                                   }`}
                                 >
                                   {balanceDue > 0 ? `Due: ${formatMoney(balanceDue)}` : "Fully Paid"}
@@ -1574,7 +1628,7 @@ Tranquil Terrace Galle Team`;
                                   <button
                                     onClick={() => setDeleteConfirmId(b.id)}
                                     title="Delete Reservation"
-                                    className="rounded-lg border border-[#E5DFD3] p-1.5 text-[#5A6660] hover:border-rose-500/40 hover:text-rose-400 transition-colors"
+                                    className="rounded-lg border border-[#E5DFD3] p-1.5 text-[#5A6660] hover:border-rose-500/40 hover:text-rose-700 transition-colors"
                                   >
                                     <Trash2 size={14} />
                                   </button>
@@ -1690,14 +1744,16 @@ Tranquil Terrace Galle Team`;
                     const dayBookings = bookings.filter((b) => {
                       if (b.status === "cancelled") return false;
                       if (calendarVilla !== "All" && b.villaName !== calendarVilla) return false;
-                      // Occupied if checkin <= dateStr < checkout
-                      return b.checkin <= cell.dateStr && b.checkout > cell.dateStr;
+                      // Overnight stays fill each night; a day package shows on its own day
+                      const from = toIsoDateString(b.checkin);
+                      const to = toIsoDateString(b.checkout);
+                      return from === to ? from === cell.dateStr : from <= cell.dateStr && cell.dateStr < to;
                     });
 
                     // Detect if multiple active bookings exist for same villa on this date
-                    const araliyaCount = dayBookings.filter((b) => b.villaName === "Araliya").length;
-                    const oluCount = dayBookings.filter((b) => b.villaName === "Olu").length;
-                    const hasDayConflict = araliyaCount > 1 || oluCount > 1;
+                    const hasDayConflict = systemConflicts.some(
+                      (c) => dayBookings.some((b) => b.id === c.a.id) && dayBookings.some((b) => b.id === c.b.id)
+                    );
 
                     return (
                       <div
@@ -1732,7 +1788,7 @@ Tranquil Terrace Galle Team`;
                           {hasDayConflict && (
                             <span
                               title="Double Booking Conflict on this date!"
-                              className="flex items-center gap-1 rounded bg-rose-500/20 px-1 py-0.5 text-[9px] font-bold text-rose-400 border border-rose-500/30"
+                              className="flex items-center gap-1 rounded bg-rose-500/20 px-1 py-0.5 text-[9px] font-bold text-rose-700 border border-rose-500/30"
                             >
                               <AlertTriangle size={10} /> Conflict
                             </span>
@@ -1750,12 +1806,12 @@ Tranquil Terrace Galle Team`;
                               }}
                               className={`truncate rounded px-1.5 py-0.5 text-[10px] font-medium border transition-transform hover:scale-[1.02] ${
                                 b.status === "confirmed"
-                                  ? "border-emerald-500/40 bg-emerald-950/80 text-emerald-200"
+                                  ? "border-emerald-500/40 bg-emerald-50 text-emerald-900"
                                   : b.status === "checked_in"
-                                  ? "border-indigo-500/40 bg-indigo-950/80 text-indigo-200"
+                                  ? "border-indigo-500/40 bg-indigo-50 text-indigo-900"
                                   : b.status === "inquiry"
-                                  ? "border-sky-500/40 bg-sky-950/80 text-sky-200"
-                                  : "border-amber-500/40 bg-amber-950/80 text-amber-200"
+                                  ? "border-sky-500/40 bg-sky-50 text-sky-900"
+                                  : "border-amber-500/40 bg-amber-50 text-amber-900"
                               }`}
                             >
                               <span className="font-semibold text-[#C8A45D] mr-1">
@@ -1815,8 +1871,7 @@ Tranquil Terrace Galle Team`;
                             </span>
                           </div>
                           <p className="text-xs text-[#5A6660]">
-                            Stay: {formatDateDisplay(b.checkin)} → {formatDateDisplay(b.checkout)} (
-                            {calculateNights(b.checkin, b.checkout)} nights)
+                            Stay: {formatDateDisplay(b.checkin)} → {formatDateDisplay(b.checkout)} ({stayLength(b)})
                           </p>
                           <div className="flex items-center justify-between text-xs text-[#5A6660] pt-2 border-t border-[#E5DFD3]">
                             <span>
@@ -2124,11 +2179,11 @@ Tranquil Terrace Galle Team`;
                               <td className="px-4 py-3">{nights} nights</td>
                               <td className="px-4 py-3">
                                 {hasConflicts ? (
-                                  <span className="inline-flex items-center gap-1 rounded bg-rose-500/20 px-2 py-0.5 text-[11px] font-semibold text-rose-300 border border-rose-500/30">
+                                  <span className="inline-flex items-center gap-1 rounded bg-rose-500/20 px-2 py-0.5 text-[11px] font-semibold text-rose-800 border border-rose-500/30">
                                     <AlertTriangle size={12} /> Conflict with {item.conflicts.map((c) => c.reference).join(", ")}
                                   </span>
                                 ) : (
-                                  <span className="inline-flex items-center gap-1 rounded bg-emerald-500/20 px-2 py-0.5 text-[11px] font-semibold text-emerald-300 border border-emerald-500/30">
+                                  <span className="inline-flex items-center gap-1 rounded bg-emerald-500/20 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 border border-emerald-500/30">
                                     <Check size={12} /> Conflict Free
                                   </span>
                                 )}
@@ -2161,7 +2216,7 @@ Tranquil Terrace Galle Team`;
 
                 <div className="rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-5">
                   <span className="text-xs uppercase tracking-wider text-[#5A6660]">Total Collected</span>
-                  <div className="mt-2 font-serif text-3xl font-medium text-emerald-400">
+                  <div className="mt-2 font-serif text-3xl font-medium text-emerald-700">
                     {formatMoney(financialSummary.paidRevenueLKR)}
                   </div>
                   <p className="mt-2 text-[11px] text-[#7A8882]">Advance payments in hand</p>
@@ -2169,7 +2224,7 @@ Tranquil Terrace Galle Team`;
 
                 <div className="rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-5">
                   <span className="text-xs uppercase tracking-wider text-[#5A6660]">Outstanding Balances</span>
-                  <div className="mt-2 font-serif text-3xl font-medium text-amber-400">
+                  <div className="mt-2 font-serif text-3xl font-medium text-amber-700">
                     {formatMoney(financialSummary.pendingRevenueLKR)}
                   </div>
                   <p className="mt-2 text-[11px] text-[#7A8882]">Due upon guest check-in</p>
@@ -2235,7 +2290,7 @@ Tranquil Terrace Galle Team`;
                                       : b.paymentStatus === "partial"
                                       ? "border-amber-200 bg-amber-50 text-amber-800"
                                       : b.paymentStatus === "refunded"
-                                      ? "border-zinc-700 bg-zinc-800 text-[#5A6660]"
+                                      ? "border-[#E5DFD3] bg-[#EFE9DC] text-[#5A6660]"
                                       : "border-rose-200 bg-rose-50 text-rose-800"
                                   }`}
                                 >
@@ -2245,13 +2300,13 @@ Tranquil Terrace Galle Team`;
                               <td className="px-4 py-3 font-medium text-[#183D32]">
                                 {formatMoney(b.totalAmount)}
                               </td>
-                              <td className="px-4 py-3 text-emerald-400 font-medium">
+                              <td className="px-4 py-3 text-emerald-700 font-medium">
                                 {formatMoney(b.paidAmount)}
                               </td>
                               <td className="px-4 py-3">
                                 <span
                                   className={`font-semibold ${
-                                    balanceDue > 0 ? "text-amber-400" : "text-[#7A8882]"
+                                    balanceDue > 0 ? "text-amber-700" : "text-[#7A8882]"
                                   }`}
                                 >
                                   {balanceDue > 0 ? formatMoney(balanceDue) : "Cleared"}
@@ -2344,7 +2399,7 @@ Tranquil Terrace Galle Team`;
                                 {g.email || "—"}
                               </td>
                               <td className="px-4 py-4 font-medium">
-                                <span className="rounded-full bg-zinc-800 px-2.5 py-1 text-xs">
+                                <span className="rounded-full bg-[#EFE9DC] px-2.5 py-1 text-xs">
                                   {g.totalBookings} stay{g.totalBookings === 1 ? "" : "s"}
                                 </span>
                               </td>
@@ -2364,7 +2419,7 @@ Tranquil Terrace Galle Team`;
                                       )}`}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-950/40 px-2.5 py-1.5 text-xs text-emerald-300 hover:bg-emerald-900/60 transition-colors"
+                                      className="flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-50 px-2.5 py-1.5 text-xs text-emerald-800 hover:bg-emerald-900/60 transition-colors"
                                     >
                                       <MessageCircle size={13} /> WhatsApp
                                     </a>
@@ -2427,7 +2482,7 @@ Tranquil Terrace Galle Team`;
 
                 <div className="rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-5">
                   <span className="text-xs uppercase tracking-wider text-[#5A6660]">Cancellation Rate</span>
-                  <div className="mt-2 font-serif text-3xl font-medium text-rose-400">
+                  <div className="mt-2 font-serif text-3xl font-medium text-rose-700">
                     {analyticsData.cancelRate}%
                   </div>
                   <p className="mt-2 text-[11px] text-[#7A8882]">
@@ -2504,7 +2559,7 @@ Tranquil Terrace Galle Team`;
                           {analyticsData.araliyaNights} nights · {formatMoney(analyticsData.araliyaRevenue)}
                         </span>
                       </div>
-                      <div className="h-3 w-full rounded-full bg-zinc-800 overflow-hidden">
+                      <div className="h-3 w-full rounded-full bg-[#EFE9DC] overflow-hidden">
                         <div
                           style={{
                             width: `${
@@ -2526,7 +2581,7 @@ Tranquil Terrace Galle Team`;
                           {analyticsData.oluNights} nights · {formatMoney(analyticsData.oluRevenue)}
                         </span>
                       </div>
-                      <div className="h-3 w-full rounded-full bg-zinc-800 overflow-hidden">
+                      <div className="h-3 w-full rounded-full bg-[#EFE9DC] overflow-hidden">
                         <div
                           style={{
                             width: `${
@@ -2560,7 +2615,7 @@ Tranquil Terrace Galle Team`;
                               {count} bookings ({pct}%)
                             </span>
                           </div>
-                          <div className="h-2 w-full rounded-full bg-zinc-800 overflow-hidden">
+                          <div className="h-2 w-full rounded-full bg-[#EFE9DC] overflow-hidden">
                             <div
                               style={{ width: `${pct}%` }}
                               className="h-full rounded-full bg-gradient-to-r from-[#B38F46] to-[#C8A45D]"
@@ -2589,7 +2644,7 @@ Tranquil Terrace Galle Team`;
                     </span>
                     <h3 className="font-serif text-xl text-[#183D32]">Supabase Database Diagnostics</h3>
                   </div>
-                  <span className="flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-950/40 px-3 py-1 text-xs text-emerald-300">
+                  <span className="flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-50 px-3 py-1 text-xs text-emerald-800">
                     <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
                     Cloud Database Connected
                   </span>
@@ -2606,7 +2661,7 @@ Tranquil Terrace Galle Team`;
                   </div>
                   <div className="rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] p-4">
                     <p className="text-xs text-[#5A6660]">Active Conflicts</p>
-                    <p className={`mt-1 font-serif text-2xl font-medium ${systemConflicts.length > 0 ? "text-rose-400" : "text-emerald-400"}`}>
+                    <p className={`mt-1 font-serif text-2xl font-medium ${systemConflicts.length > 0 ? "text-rose-700" : "text-emerald-700"}`}>
                       {systemConflicts.length}
                     </p>
                   </div>
@@ -2667,12 +2722,12 @@ Tranquil Terrace Galle Team`;
                     {backupValidation && (
                       <div className={`rounded-xl p-3 text-xs border ${
                         backupValidation.valid
-                          ? "border-emerald-500/30 bg-emerald-950/20 text-emerald-200"
-                          : "border-rose-500/30 bg-rose-950/20 text-rose-200"
+                          ? "border-emerald-500/30 bg-emerald-50 text-emerald-800"
+                          : "border-rose-500/30 bg-rose-50 text-rose-800"
                       }`}>
                         {backupValidation.valid ? (
                           <div className="space-y-2">
-                            <p className="font-semibold text-emerald-300">✓ Valid Tranquil Terrace Backup</p>
+                            <p className="font-semibold text-emerald-800">✓ Valid Tranquil Terrace Backup</p>
                             <p className="text-[11px] text-[#5A6660]">
                               Contains {backupValidation.data.bookings.length} reservations and {backupValidation.data.guests.length} guest records.
                             </p>
@@ -2695,7 +2750,7 @@ Tranquil Terrace Galle Team`;
                                   onChange={() => setBackupRestoreMode("replace")}
                                   className="text-[#C8A45D]"
                                 />
-                                <span className="text-rose-400">Replace entire DB</span>
+                                <span className="text-rose-700">Replace entire DB</span>
                               </label>
                             </div>
                             <button
@@ -2715,19 +2770,67 @@ Tranquil Terrace Galle Team`;
                 </div>
               </div>
 
-              {/* Danger Zone: Reset to Factory Demo */}
-              <div className="rounded-2xl border border-rose-900/30 bg-rose-950/10 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              {/* Property details */}
+              <div className="rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-6 shadow-lg">
+                <h3 className="font-serif text-lg text-[#183D32]">Bank, Wi-Fi & Calendar Settings</h3>
+                <p className="mt-1 text-xs text-[#5A6660]">
+                  Used in WhatsApp messages and invoices. Until you add an account number, guests are asked to contact you for bank details.
+                </p>
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {([
+                    ["bankName", "Bank"],
+                    ["accountName", "Account Name"],
+                    ["accountNumber", "Account Number"],
+                    ["branch", "Branch"],
+                    ["wifiName", "Wi-Fi Name"],
+                    ["wifiPassword", "Wi-Fi Password"],
+                  ] as const).map(([key, text]) => (
+                    <label key={key} className="block text-[11px] font-semibold text-[#5A6660]">
+                      {text}
+                      <input
+                        type="text"
+                        autoComplete="off"
+                        value={propertyDraft[key]}
+                        onChange={(e) => setPropertyDraft({ ...propertyDraft, [key]: e.target.value })}
+                        className="mt-1 w-full rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] px-3.5 py-2 text-xs font-normal text-[#183D32] outline-none focus:border-[#C8A45D]"
+                      />
+                    </label>
+                  ))}
+                </div>
+                <label className="mt-4 flex items-start gap-2.5 text-xs text-[#183D32]">
+                  <input
+                    type="checkbox"
+                    checked={propertyDraft.inquiriesBlockDates}
+                    onChange={(e) => setPropertyDraft({ ...propertyDraft, inquiriesBlockDates: e.target.checked })}
+                    className="mt-0.5"
+                  />
+                  <span>
+                    Website inquiries also close dates on the public calendar
+                    <span className="block text-[#5A6660]">Turn this off once your real bookings are marked Confirmed.</span>
+                  </span>
+                </label>
+                <button
+                  onClick={handleSavePropertyInfo}
+                  disabled={saving}
+                  className="mt-4 rounded-xl bg-[#C8A45D] px-4 py-2 text-xs font-semibold text-[#131514] hover:bg-[#DFBF7A] disabled:opacity-60"
+                >
+                  Save Settings
+                </button>
+              </div>
+
+              {/* Delete everything */}
+              <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                  <h4 className="text-sm font-semibold text-rose-300">Clear All Reservation & Guest Records</h4>
-                  <p className="text-xs text-rose-200/70 mt-0.5">
-                    Permanently wipe all demo and test bookings to start with a fresh, empty production database.
+                  <h4 className="text-sm font-semibold text-rose-800">Delete All Bookings & Guests</h4>
+                  <p className="text-xs text-rose-800 mt-0.5">
+                    Erases every real booking and guest. This cannot be undone. Download a backup first.
                   </p>
                 </div>
                 <button
-                  onClick={handleResetToDemoData}
-                  className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 transition-colors"
+                  onClick={() => { setClearConfirmText(""); setClearDialogOpen(true); }}
+                  className="rounded-xl border border-rose-300 bg-white px-4 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition-colors"
                 >
-                  Reset Demo Data
+                  Delete All Data
                 </button>
               </div>
             </div>
@@ -2769,16 +2872,21 @@ Tranquil Terrace Galle Team`;
             </div>
 
             {/* Real-time Conflict Alert in Form */}
-            {formConflicts.length > 0 && (
-              <div className="rounded-xl border border-rose-500/40 bg-rose-950/30 p-3.5 text-xs text-rose-200">
-                <p className="font-semibold text-rose-400 flex items-center gap-1.5">
+            {firmFormConflicts.length === 0 && formConflicts.length > 0 && (
+              <p className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900">
+                An unanswered inquiry asks for the same time: {formConflicts.map((c) => `${c.guestName} (${c.reference})`).join(", ")}. You can still save this booking.
+              </p>
+            )}
+            {firmFormConflicts.length > 0 && (
+              <div className="rounded-xl border border-rose-500/40 bg-rose-50 p-3.5 text-xs text-rose-800">
+                <p className="font-semibold text-rose-700 flex items-center gap-1.5">
                   <AlertTriangle size={15} /> Warning: Date Conflict Detected!
                 </p>
-                <p className="mt-1 text-[11px] text-rose-200/80">
+                <p className="mt-1 text-[11px] text-rose-800">
                   Villa {bookingForm.villaName} already has overlapping reservations:
                 </p>
                 <ul className="mt-1 list-disc pl-4 space-y-0.5 text-[11px]">
-                  {formConflicts.map((c) => (
+                  {firmFormConflicts.map((c) => (
                     <li key={c.id}>
                       {c.guestName} ({c.reference}) from {formatDateDisplay(c.checkin)} to {formatDateDisplay(c.checkout)}
                     </li>
@@ -2836,13 +2944,56 @@ Tranquil Terrace Galle Team`;
                 </label>
                 <select
                   value={bookingForm.villaName}
-                  onChange={(e) => setBookingForm({ ...bookingForm, villaName: e.target.value as VillaName })}
+                  onChange={(e) => setBookingForm(applyStayRules({ ...bookingForm, villaName: e.target.value as VillaName }))}
                   className="w-full rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] px-3.5 py-2 text-xs text-[#183D32] outline-none"
                 >
                   <option value="Araliya">Villa Araliya (Courtyard & Pool)</option>
                   <option value="Olu">Villa Olu (Tropical Veranda)</option>
                 </select>
               </div>
+
+              <div>
+                <label htmlFor="booking-package" className="block text-[11px] font-semibold text-[#5A6660] mb-1">
+                  Stay Package *
+                </label>
+                <select
+                  id="booking-package"
+                  value={bookingForm.packageId}
+                  onChange={(e) => {
+                    const packageId = e.target.value;
+                    const checkout =
+                      bookingForm.packageId === "day-package" && bookingForm.checkin
+                        ? addDaysToDate(bookingForm.checkin, 1)
+                        : bookingForm.checkout;
+                    setBookingForm(applyStayRules({ ...bookingForm, packageId, checkout }));
+                  }}
+                  className="w-full rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] px-3.5 py-2 text-xs text-[#183D32] outline-none"
+                >
+                  <option value="day-package">Day Package (10 AM – 3 PM)</option>
+                  <option value="night-package">Night Package (5 PM – 9 AM)</option>
+                  <option value="day-night-package">Day & Night Package</option>
+                  <option value="">Other / Booking site (2 PM – 11 AM)</option>
+                </select>
+              </div>
+
+              {bookingForm.packageId === "day-night-package" ? (
+                <div>
+                  <label htmlFor="booking-timing" className="block text-[11px] font-semibold text-[#5A6660] mb-1">
+                    Day & Night Times *
+                  </label>
+                  <select
+                    id="booking-timing"
+                    value={bookingForm.timingOption || "A"}
+                    onChange={(e) => setBookingForm({ ...bookingForm, timingOption: e.target.value })}
+                    className="w-full rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] px-3.5 py-2 text-xs text-[#183D32] outline-none"
+                  >
+                    <option value="A">11:00 AM – 9:00 AM next day</option>
+                    <option value="B">5:00 PM – 3:00 PM next day</option>
+                  </select>
+                </div>
+              ) : (
+                <div className="hidden sm:block" />
+              )}
 
               {/* Checkin & Checkout */}
               <div>
@@ -2854,12 +3005,15 @@ Tranquil Terrace Galle Team`;
                   type="date"
                   value={bookingForm.checkin}
                   onChange={(e) => {
-                    const newIn = e.target.value;
-                    let newOut = bookingForm.checkout;
-                    if (!newOut || newOut <= newIn) {
-                      newOut = addDaysToDate(newIn, 1);
-                    }
-                    setBookingForm({ ...bookingForm, checkin: newIn, checkout: newOut });
+                    const nights = Math.max(1, calculateNights(bookingForm.checkin, bookingForm.checkout));
+                    const checkin = e.target.value;
+                    setBookingForm(
+                      applyStayRules({
+                        ...bookingForm,
+                        checkin,
+                        checkout: checkin ? addDaysToDate(checkin, nights) : "",
+                      })
+                    );
                   }}
                   className="w-full rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] px-3.5 py-2 text-xs text-[#183D32] outline-none focus:border-[#C8A45D]"
                 />
@@ -2872,9 +3026,10 @@ Tranquil Terrace Galle Team`;
                 <input
                   required
                   type="date"
-                  min={bookingForm.checkin ? addDaysToDate(bookingForm.checkin, 1) : undefined}
+                  min={bookingForm.checkin && bookingForm.packageId !== "day-package" ? addDaysToDate(bookingForm.checkin, 1) : undefined}
                   value={bookingForm.checkout}
-                  onChange={(e) => setBookingForm({ ...bookingForm, checkout: e.target.value })}
+                  disabled={bookingForm.packageId === "day-package"}
+                  onChange={(e) => setBookingForm(applyStayRules({ ...bookingForm, checkout: e.target.value }))}
                   className="w-full rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] px-3.5 py-2 text-xs text-[#183D32] outline-none focus:border-[#C8A45D]"
                 />
               </div>
@@ -2884,7 +3039,7 @@ Tranquil Terrace Galle Team`;
                 <span>
                   Stay Duration:{" "}
                   <strong className="text-[#C8A45D]">
-                    {calculateNights(bookingForm.checkin, bookingForm.checkout)} night(s)
+                    {stayLength(bookingForm)}
                   </strong>
                 </span>
                 <span>
@@ -2903,7 +3058,6 @@ Tranquil Terrace Galle Team`;
                 >
                   <option value={1}>1 Guest</option>
                   <option value={2}>2 Guests (Standard)</option>
-                  <option value={3}>3 Guests (Extra bed)</option>
                 </select>
               </div>
 
@@ -3025,6 +3179,7 @@ Tranquil Terrace Galle Team`;
               >
                 Cancel
               </button>
+              {error && <p role="alert" className="mr-auto self-center text-xs font-medium text-rose-700">{error}</p>}
               <button
                 type="submit"
                 disabled={saving}
@@ -3089,13 +3244,13 @@ Tranquil Terrace Galle Team`;
                 <p className="mt-3 text-xs text-zinc-600 leading-relaxed max-w-xs">
                   Luxury Private Villas & Hospitality Sanctuary<br />
                   Galle Fort Environs, Southern Province, Sri Lanka<br />
-                  Phone: +94 77 123 4567 · info@tranquilterracevilla.com
+                  Phone: +94 77 068 2366 · info@tranquilterracevilla.com
                 </p>
               </div>
 
               <div className="text-left sm:text-right">
                 <span className="inline-block rounded-md bg-[#f7f3ea] px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#93712d]">
-                  Official Tax Invoice
+                  Invoice
                 </span>
                 <p className="mt-2 font-mono text-sm font-semibold text-zinc-900">
                   INV-{invoiceModalBooking.reference}
@@ -3143,7 +3298,7 @@ Tranquil Terrace Galle Team`;
                   );
                 })()}
                 <p className="text-zinc-600 font-medium text-[#93712d]">
-                  Duration: {calculateNights(invoiceModalBooking.checkin, invoiceModalBooking.checkout)} Nights · {invoiceModalBooking.guests} Guests
+                  Package: {packageLabel(invoiceModalBooking.packageId)} · {stayLength(invoiceModalBooking)} · {invoiceModalBooking.guests} Guests
                 </p>
               </div>
             </div>
@@ -3208,12 +3363,16 @@ Tranquil Terrace Galle Team`;
               <h5 className="font-semibold uppercase tracking-wider text-[10px] text-[#93712d]">
                 Bank Transfer Instructions & Settlement
               </h5>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-                <p><strong>Bank:</strong> Commercial Bank of Ceylon</p>
-                <p><strong>Account Name:</strong> Tranquil Terrace Galle (Pvt) Ltd</p>
-                <p><strong>Account Number:</strong> 1000 8923 4410</p>
-                <p><strong>Branch / SWIFT:</strong> Galle Fort (CCEYLKLX)</p>
-              </div>
+              {propertyInfo.accountNumber ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                  <p><strong>Bank:</strong> {propertyInfo.bankName}</p>
+                  <p><strong>Account Name:</strong> {propertyInfo.accountName}</p>
+                  <p><strong>Account Number:</strong> {propertyInfo.accountNumber}</p>
+                  <p><strong>Branch:</strong> {propertyInfo.branch}</p>
+                </div>
+              ) : (
+                <p className="text-[11px]">Pay in cash on arrival, or contact us for bank transfer details.</p>
+              )}
               <p className="text-[10px] text-[#7A8882] pt-2 border-t border-zinc-200">
                 Please quote reference <strong>{invoiceModalBooking.reference}</strong> when completing payments. Thank you for choosing Tranquil Terrace Galle!
               </p>
@@ -3293,7 +3452,7 @@ Tranquil Terrace Galle Team`;
                 onClick={handleCopyMessage}
                 className="flex items-center gap-1.5 rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] px-4 py-2.5 text-xs font-semibold text-[#183D32] hover:text-[#183D32]"
               >
-                {copiedNotice ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
+                {copiedNotice ? <Check size={14} className="text-emerald-700" /> : <Copy size={14} />}
                 {copiedNotice ? "Copied!" : "Copy Text"}
               </button>
 
@@ -3349,10 +3508,10 @@ Tranquil Terrace Galle Team`;
 
             <div className="rounded-xl bg-[#FDFBF7] p-3 text-xs text-[#5A6660] space-y-1">
               <p>
-                Guest: <strong className="text-white">{paymentModalBooking.guestName}</strong>
+                Guest: <strong className="text-[#183D32]">{paymentModalBooking.guestName}</strong>
               </p>
               <p>
-                Reference: <strong className="text-white">{paymentModalBooking.reference}</strong>
+                Reference: <strong className="text-[#183D32]">{paymentModalBooking.reference}</strong>
               </p>
               <p>
                 Total Invoiced: <strong className="text-[#C8A45D]">{formatMoney(paymentModalBooking.totalAmount)}</strong>
@@ -3495,6 +3654,35 @@ Tranquil Terrace Galle Team`;
       {/* ----------------------------------------------------------------------- */}
       {/* MODAL 6: DELETE RESERVATION CONFIRMATION                                */}
       {/* ----------------------------------------------------------------------- */}
+      {clearDialogOpen && (
+        <div className="fixed inset-0 z-[95] grid place-items-center bg-black/45 p-4 backdrop-blur-sm">
+          <div role="dialog" aria-modal="true" aria-labelledby="clear-title" className="w-full max-w-sm rounded-2xl border border-rose-200 bg-white p-6 shadow-2xl space-y-4">
+            <h3 id="clear-title" className="font-serif text-lg font-bold text-rose-800">Delete all bookings and guests?</h3>
+            <label className="block text-xs text-[#5A6660]">
+              This removes {bookings.length} bookings for good. Type DELETE to continue.
+              <input
+                autoFocus
+                value={clearConfirmText}
+                onChange={(e) => setClearConfirmText(e.target.value)}
+                className="mt-2 w-full rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] px-3.5 py-2 text-sm text-[#183D32] outline-none focus:border-rose-400"
+              />
+            </label>
+            <div className="flex justify-end gap-2">
+              <button onClick={() => setClearDialogOpen(false)} className="rounded-xl border border-[#E5DFD3] px-4 py-2 text-xs text-[#5A6660]">
+                Cancel
+              </button>
+              <button
+                onClick={handleClearAllData}
+                disabled={clearConfirmText !== "DELETE"}
+                className="rounded-xl bg-rose-700 px-4 py-2 text-xs font-semibold text-white disabled:opacity-40"
+              >
+                Delete All Data
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {deleteConfirmId && (
         <div
           className="fixed inset-0 z-[95] grid place-items-center bg-black/45 p-4 backdrop-blur-sm"
@@ -3503,12 +3691,12 @@ Tranquil Terrace Galle Team`;
           }}
         >
           <div className="w-full max-w-sm rounded-2xl border border-rose-900/40 bg-[#FFFFFF] p-6 shadow-2xl space-y-4">
-            <div className="flex items-center gap-3 text-rose-400">
+            <div className="flex items-center gap-3 text-rose-700">
               <AlertTriangle size={24} />
               <h3 className="font-serif text-lg font-bold">Delete Reservation?</h3>
             </div>
             <p className="text-xs text-[#183D32]">
-              Are you sure you want to delete this reservation from local storage? This action cannot be undone.
+              Are you sure you want to delete this reservation ? This action cannot be undone.
             </p>
             <div className="flex justify-end gap-2 pt-2">
               <button

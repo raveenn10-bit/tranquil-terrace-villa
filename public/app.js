@@ -18,7 +18,7 @@ motionSections.forEach((section,sectionIndex)=>{
 });
 if(!reduced&&'IntersectionObserver'in window){document.body.classList.add('motion-ready');const io=new IntersectionObserver(entries=>entries.forEach(e=>{e.target.classList.toggle('in-view',e.isIntersecting)}),{threshold:.08,rootMargin:'0px 0px 35px 0px'});$$('.reveal,.motion-item,.motion-section,.motion-heading,.motion-media').forEach(e=>io.observe(e));}
 requestAnimationFrame(()=>document.body.classList.add('page-ready'));
-const menu=$('.menu-toggle'),nav=$('nav');if(menu&&nav){menu.addEventListener('click',()=>{let open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');nav.classList.toggle('open',open)});$('nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')}));}
+const menu=$('.menu-toggle'),nav=$('nav');if(menu&&nav){menu.addEventListener('click',()=>{let open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');nav.classList.toggle('open',open)});$$('nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')}));}
 let ticking=false;function scrollEffects(){let y=scrollY,total=document.documentElement.scrollHeight-innerHeight;const p=$('.progress');if(p)p.style.width=`${total>0?y/total*100:0}%`;const h=$('header');if(h)h.classList.toggle('compact',y>35);const fb=$('.floating-book');if(fb)fb.classList.toggle('visible',y>750);if(!reduced){if(y<1000&&$('.hero-media'))$('.hero-media').style.transform=`translateY(${y*.2}px)`;if(innerWidth>800)$$('.motion-parallax').forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)el.style.setProperty('--motion-y',`${Math.max(-18,Math.min(18,(innerHeight/2-r.top-r.height/2)*.035))}px`)})}ticking=false}addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(scrollEffects);ticking=true}},{passive:true});scrollEffects();
 const booking=$('#booking'),form=$('#booking-form'),quick=$('#availability'),summary=$('#booking-summary'),error=$('#booking-error');
 if(form&&!form.elements.phone){const phoneLabel=document.createElement('label');phoneLabel.innerHTML='PHONE / WHATSAPP<input autocomplete="tel" maxlength="30" name="phone" placeholder="+94 77 000 0000" required type="tel"/>';form.elements.email.closest('label').before(phoneLabel);const trap=document.createElement('input');trap.type='text';trap.name='website';trap.tabIndex=-1;trap.autocomplete='off';trap.hidden=true;form.append(trap)}
@@ -65,7 +65,7 @@ if($('#stay-calendar')){
 
  async function fetchAvailability(vName){
   isSyncing=true;
-  if(status)status.textContent=`Syncing live calendar with Booking.com, Agoda & Airbnb for Villa ${vName}…`;
+  if(status)status.textContent=`Checking dates for Villa ${vName}…`;
   try{
    const res=await fetch(`/api/calendar/availability?villa=${encodeURIComponent(vName)}`);
    if(res.ok){
@@ -98,10 +98,8 @@ if($('#stay-calendar')){
    const isBooked=blockedDates.has(value);
    const endpoint=value===start||value===end;
    const inRange=start&&end&&value>start&&value<end;
-   const rangeInfo=isBooked?bookedRanges.find(r=>r.start<=value&&value<r.end):null;
-   const srcLabel=rangeInfo?rangeInfo.source:'Reserved';
-   const titleTxt=isBooked?`Reserved via ${srcLabel}`:shortDate(value);
-   const ariaTxt=isBooked?`${shortDate(value)} (Reserved via ${srcLabel})`:`${shortDate(value)}${value===start?', check-in':value===end?', check-out':''}`;
+   const titleTxt=isBooked?'Reserved':shortDate(value);
+   const ariaTxt=isBooked?`${shortDate(value)} (Reserved)`:`${shortDate(value)}${value===start?', check-in':value===end?', check-out':''}`;
 
    days+=`<button type="button" data-date="${value}" class="cal-day${isBooked?' booked':''}${endpoint?' chosen':''}${inRange?' in-range':''}${value===today?' today':''}" ${(past||isBooked)?'disabled':''} title="${titleTxt}" aria-label="${ariaTxt}" aria-pressed="${endpoint}" ${value===today?'aria-current="date"':''}>${n}</button>`;
   }

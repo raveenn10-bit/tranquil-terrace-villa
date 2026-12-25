@@ -16,8 +16,7 @@
       name: "Day Package (10 AM – 3 PM)",
       shortName: "Day Package",
       timing: "10:00 AM – 3:00 PM (5 Hours)",
-      priceLKR: 12500,
-      bothPriceLKR: 25000,
+      prices: { "Villa Araliya": 12500, "Villa Olu": 13500 },
       description: "Day escape • Lunch & Welcome Drink included",
       hasFloatingBreakfast: false,
       isDayUse: true,
@@ -26,8 +25,7 @@
       name: "Night Package (5 PM – 9 AM)",
       shortName: "Night Package",
       timing: "5:00 PM – 9:00 AM (Next Day)",
-      priceLKR: 14500,
-      bothPriceLKR: 29000,
+      prices: { "Villa Araliya": 15500, "Villa Olu": 16500 },
       description: "Overnight retreat • Signature Floating Breakfast & Dinner included",
       hasFloatingBreakfast: true,
       isDayUse: false,
@@ -36,8 +34,7 @@
       name: "Day & Night Package",
       shortName: "Day & Night Package",
       timing: "Option A: 11 AM – 9 AM or Option B: 5 PM – 3 PM (Next Day)",
-      priceLKR: 26000,
-      bothPriceLKR: 52000,
+      prices: { "Villa Araliya": 26000, "Villa Olu": 28000 },
       description: "Complete immersion • All Meals & Floating Breakfast included",
       hasFloatingBreakfast: true,
       isDayUse: false,
@@ -47,6 +44,12 @@
       },
     },
   };
+
+  // Rate for one night (or one day package). "Both Villas" is the two villa rates added together.
+  function getRate(pkg, villaKey) {
+    if (villaKey === "Both Villas") return pkg.prices["Villa Araliya"] + pkg.prices["Villa Olu"];
+    return pkg.prices[villaKey] || pkg.prices["Villa Araliya"];
+  }
 
   // Official Villa Definitions
   const VILLAS = {
@@ -188,7 +191,7 @@
             </div>
           </div>
 
-          <!-- Night Package (5 PM – 9 AM) · LKR 14,500 (Default) -->
+          <!-- Night Package (5 PM – 9 AM) · LKR 15,500 (Default) -->
           <div class="tt-wa-pkg-tile selected" data-pkg="night-package">
             <div class="tt-wa-pkg-radio"></div>
             <div class="tt-wa-pkg-info">
@@ -199,8 +202,8 @@
               <div class="tt-wa-pkg-meta">5:00 PM – 9:00 AM Next Day • Floating Breakfast &amp; Dinner</div>
             </div>
             <div class="tt-wa-pkg-price-col">
-              <div class="tt-wa-pkg-price-lkr" id="tt-wa-price-night-lkr">LKR 14,500</div>
-              <div class="tt-wa-pkg-price-usd" id="tt-wa-price-night-usd">approx. $47 USD</div>
+              <div class="tt-wa-pkg-price-lkr" id="tt-wa-price-night-lkr">LKR 15,500</div>
+              <div class="tt-wa-pkg-price-usd" id="tt-wa-price-night-usd">approx. $50 USD</div>
             </div>
           </div>
 
@@ -279,8 +282,8 @@
             <div style="font-size: 11.5px; color: #737A72;" id="tt-wa-rate-dates">Check-in: 5:00 PM | Check-out: 9:00 AM Next Day</div>
           </div>
           <div class="tt-wa-rate-numbers">
-            <div class="tt-wa-rate-main" id="tt-wa-rate-lkr">LKR 14,500</div>
-            <div class="tt-wa-rate-sub" id="tt-wa-rate-usd">approx. $47 USD</div>
+            <div class="tt-wa-rate-main" id="tt-wa-rate-lkr">LKR 15,500</div>
+            <div class="tt-wa-rate-sub" id="tt-wa-rate-usd">approx. $50 USD</div>
           </div>
         </div>
         <div class="tt-wa-rate-perks">
@@ -593,7 +596,6 @@
       }
 
       // Update Package Tile Prices for single villa vs both villas
-      const isBoth = key === "Both Villas";
       const pDayLkr = document.getElementById("tt-wa-price-day-lkr");
       const pDayUsd = document.getElementById("tt-wa-price-day-usd");
       const pNightLkr = document.getElementById("tt-wa-price-night-lkr");
@@ -601,12 +603,12 @@
       const pDayNightLkr = document.getElementById("tt-wa-price-daynight-lkr");
       const pDayNightUsd = document.getElementById("tt-wa-price-daynight-usd");
 
-      if (pDayLkr) pDayLkr.textContent = formatLKR(isBoth ? 25000 : 12500);
-      if (pDayUsd) pDayUsd.textContent = formatUSD(isBoth ? 25000 : 12500);
-      if (pNightLkr) pNightLkr.textContent = formatLKR(isBoth ? 29000 : 14500);
-      if (pNightUsd) pNightUsd.textContent = formatUSD(isBoth ? 29000 : 14500);
-      if (pDayNightLkr) pDayNightLkr.textContent = formatLKR(isBoth ? 52000 : 26000);
-      if (pDayNightUsd) pDayNightUsd.textContent = formatUSD(isBoth ? 52000 : 26000);
+      if (pDayLkr) pDayLkr.textContent = formatLKR(getRate(PACKAGES["day-package"], key));
+      if (pDayUsd) pDayUsd.textContent = formatUSD(getRate(PACKAGES["day-package"], key));
+      if (pNightLkr) pNightLkr.textContent = formatLKR(getRate(PACKAGES["night-package"], key));
+      if (pNightUsd) pNightUsd.textContent = formatUSD(getRate(PACKAGES["night-package"], key));
+      if (pDayNightLkr) pDayNightLkr.textContent = formatLKR(getRate(PACKAGES["day-night-package"], key));
+      if (pDayNightUsd) pDayNightUsd.textContent = formatUSD(getRate(PACKAGES["day-night-package"], key));
 
       this.recalculate();
     }
@@ -652,7 +654,7 @@
         if (diffDays > 0) nights = diffDays;
       }
 
-      const baseRate = isBoth ? pkg.bothPriceLKR : pkg.priceLKR;
+      const baseRate = getRate(pkg, villaKey);
       const totalLKR = baseRate * nights;
 
       // Update elements
@@ -695,6 +697,14 @@
         if (checkinInput) {
           checkinInput.value = preset.checkin;
           this.adjustDatesOnCheckinChange();
+        }
+      }
+
+      if (preset.checkout) {
+        const checkoutInput = document.getElementById("tt-wa-checkout");
+        const currentPkg = document.getElementById("tt-wa-selected-pkg")?.value;
+        if (checkoutInput && currentPkg !== "day-package" && preset.checkout >= checkoutInput.min) {
+          checkoutInput.value = preset.checkout;
         }
       }
 
@@ -804,7 +814,7 @@
         const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
         if (days > 0) nights = days;
       }
-      const baseRate = isBoth ? pkg.bothPriceLKR : pkg.priceLKR;
+      const baseRate = getRate(pkg, villaKey);
       const totalAmount = baseRate * nights;
 
       const payload = {
@@ -828,32 +838,54 @@
         submitBtn.innerHTML = `<span>Opening WhatsApp Concierge...</span>`;
       }
 
-      // 1. Fire background lead save to /api/bookings (never blocks user)
-      try {
-        fetch("/api/bookings", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            guestName,
-            phone,
-            villaName: isBoth ? "Villa Araliya" : villaKey,
-            packageId,
-            timingOption: timing,
-            checkin,
-            checkout,
-            guests: isBoth ? 2 : Math.min(2, guests),
-            specialRequest: requests ? requests.trim() : `Enquiry for ${villaKey}`,
-            source: "WhatsApp Booking Modal",
-          }),
-        }).catch(() => {});
-      } catch (err) {}
+      const restoreButton = () => {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        }
+      };
 
-      // 2. Build luxury WhatsApp message
+      // 1. Open the tab now, while the browser still allows it, and send it to WhatsApp once the request is saved
+      const waTab = window.open("", "_blank");
+
+      // 2. Save one request per villa. A taken date stops here; a network problem never blocks the guest.
+      const villas = isBoth ? ["Villa Araliya", "Villa Olu"] : [villaKey];
+      for (const villaName of villas) {
+        try {
+          const res = await fetch("/api/bookings", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(10000) : undefined,
+            body: JSON.stringify({
+              guestName,
+              phone,
+              villaName,
+              packageId,
+              timingOption: timing,
+              checkin,
+              checkout,
+              guests: isBoth ? Math.max(1, Math.ceil(guests / 2)) : Math.min(2, guests),
+              specialRequest: [isBoth ? "Both villas requested." : "", requests ? requests.trim() : ""].join(" ").trim(),
+              source: "WhatsApp Booking Modal",
+            }),
+          });
+          if (res.status === 409 || res.status === 400) {
+            const data = await res.json().catch(() => ({}));
+            if (waTab) waTab.close();
+            restoreButton();
+            alert(data.error || "Those dates are not available. Please choose another date or villa.");
+            return;
+          }
+        } catch (err) {
+          console.warn("Booking request was not saved:", err);
+        }
+      }
+
+      // 3. Continue to WhatsApp
       const message = this.compileWhatsAppMessage(payload);
       const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
-
-      // 3. Open WhatsApp in new tab
-      window.open(waUrl, "_blank");
+      if (waTab) waTab.location.href = waUrl;
+      else window.location.href = waUrl;
 
       // 4. Reset button and close modal after brief delay
       setTimeout(() => {
