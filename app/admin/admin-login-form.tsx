@@ -59,7 +59,7 @@ export default function AdminLoginForm() {
         <div className="absolute -bottom-[20%] right-[10%] h-[450px] w-[450px] rounded-full bg-[#183D32]/10 blur-[140px]" />
       </div>
 
-      <div className="relative w-full max-w-md rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-8 shadow-[0_20px_50px_rgba(24,61,50,0.06)] backdrop-blur-xl sm:p-10">
+      <div className="relative w-full max-w-md rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-6 shadow-[0_20px_50px_rgba(24,61,50,0.06)] backdrop-blur-xl sm:p-10">
         {/* Top subtle gold highlight */}
         <div className="absolute inset-x-8 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#C8A45D] to-transparent" />
 
@@ -129,7 +129,7 @@ export default function AdminLoginForm() {
                 placeholder="Admin"
                 required
                 disabled={loading || Boolean(success)}
-                className="w-full rounded-xl border border-[#DCD5C9] bg-[#FDFBF7] py-3 pl-10 pr-4 text-sm text-[#183D32] placeholder-[#9CA3AF] transition-colors focus:border-[#183D32] focus:bg-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#183D32] disabled:opacity-50"
+                className="w-full rounded-xl border border-[#DCD5C9] bg-[#FDFBF7] py-3 pl-10 pr-4 text-base text-[#183D32] placeholder-[#9CA3AF] transition-colors focus:border-[#183D32] focus:bg-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#183D32] disabled:opacity-50"
               />
             </div>
           </div>
@@ -157,7 +157,7 @@ export default function AdminLoginForm() {
                 placeholder="••••••••"
                 required
                 disabled={loading || Boolean(success)}
-                className="w-full rounded-xl border border-[#DCD5C9] bg-[#FDFBF7] py-3 pl-10 pr-11 text-sm text-[#183D32] placeholder-[#9CA3AF] transition-colors focus:border-[#183D32] focus:bg-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#183D32] disabled:opacity-50"
+                className="w-full rounded-xl border border-[#DCD5C9] bg-[#FDFBF7] py-3 pl-10 pr-11 text-base text-[#183D32] placeholder-[#9CA3AF] transition-colors focus:border-[#183D32] focus:bg-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#183D32] disabled:opacity-50"
               />
               <button
                 type="button"

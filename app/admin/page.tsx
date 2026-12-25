@@ -1,6 +1,16 @@
+import type { Viewport } from "next";
 import { isDefaultPasswordInUse, isServerAdminAuthenticated } from "@/lib/admin-auth";
 import AdminDashboard from "./admin-dashboard";
 import AdminLoginForm from "./admin-login-form";
+
+
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#FDFBF7",
+};
 
 export const dynamic = "force-dynamic";
 

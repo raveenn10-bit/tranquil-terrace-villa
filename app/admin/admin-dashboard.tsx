@@ -32,8 +32,7 @@ import {
   LoaderCircle,
   LogOut,
   Mail,
-  Menu,
-  MessageCircle,
+   MessageCircle,
   MessageSquare,
   Phone,
   Plus,
@@ -89,6 +88,18 @@ import {
   downloadFile,
   calculateFinancialSummary,
 } from "@/lib/admin-backup";
+
+import {
+  BookingCards,
+  BottomNav,
+  GuestCards,
+  ListViewChips,
+  MonthAgenda,
+  PaymentCards,
+  filterForPhone,
+  type MobileListView,
+} from "./mobile-views";
+import "./admin-mobile.css";
 
 type Props = { live: boolean; defaultPassword?: boolean; displayName: string; authHref: string };
 
@@ -180,6 +191,7 @@ export default function AdminDashboard({ defaultPassword, displayName, authHref 
   // Navigation & View state
   const [activeTab, setActiveTab] = useState<DashboardTab>("reservations");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [listView, setListView] = useState<MobileListView>("all");
   const [currency, setCurrency] = useState<Currency>("LKR");
 
   // Core Data state
@@ -328,6 +340,29 @@ export default function AdminDashboard({ defaultPassword, displayName, authHref 
     }
     return list;
   }, [bookings]);
+
+  const conflictIds = useMemo(
+    () => new Set(systemConflicts.flatMap((c) => [c.a.id, c.b.id])),
+    [systemConflicts]
+  );
+
+  // Keep the page still behind an open sheet or menu
+  const overlayOpen = Boolean(
+    mobileMenuOpen || bookingModalOpen || paymentModalBooking || invoiceModalBooking ||
+    messageModalBooking || editingGuestNotes || deleteConfirmId || clearDialogOpen || selectedDayBookings
+  );
+  useEffect(() => {
+    if (!overlayOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previous; };
+  }, [overlayOpen]);
+
+  function goToTab(tab: DashboardTab) {
+    setActiveTab(tab);
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0 });
+  }
 
   // Real-time conflict checking in active Booking modal
   const formConflicts = useMemo(() => {
@@ -997,10 +1032,10 @@ Tranquil Terrace Galle Team`;
   // RENDER MAIN COMPONENT
   // ---------------------------------------------------------------------------
   return (
-    <div className="min-h-screen bg-[#F8F6F0] text-[#183D32] antialiased selection:bg-[#C8A45D]/30 selection:text-[#183D32]">
+    <div className="tt-admin min-h-screen bg-[#F8F6F0] text-[#183D32] antialiased selection:bg-[#C8A45D]/30 selection:text-[#183D32]">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed right-6 top-6 z-[100] flex items-center gap-3 rounded-xl border border-[#C8A45D]/40 bg-[#FFFFFF] px-5 py-3.5 text-sm text-[#183D32] shadow-[0_12px_40px_rgba(24,61,50,0.12)] backdrop-blur-md transition-all">
+        <div className="fixed inset-x-4 top-4 z-[100] flex sm:inset-x-auto sm:right-6 sm:top-6 items-center gap-3 rounded-xl border border-[#C8A45D]/40 bg-[#FFFFFF] px-5 py-3.5 text-sm text-[#183D32] shadow-[0_12px_40px_rgba(24,61,50,0.12)] backdrop-blur-md transition-all">
           <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#183D32] text-white">
             <Check size={13} strokeWidth={3} />
           </span>
@@ -1049,9 +1084,17 @@ Tranquil Terrace Galle Team`;
       {/* ----------------------------------------------------------------------- */}
       {/* SIDEBAR NAVIGATION (Desktop & Mobile Drawer)                           */}
       {/* ----------------------------------------------------------------------- */}
+      {mobileMenuOpen && (
+        <button
+          type="button"
+          aria-label="Close menu"
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 z-[45] bg-black/45 lg:hidden"
+        />
+      )}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[280px] flex-col justify-between border-r border-[#E5DFD3] bg-[#FFFFFF] p-6 text-[#183D32] transition-transform duration-300 lg:translate-x-0 ${
-          mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+        className={`fixed inset-y-0 left-0 z-50 flex w-[min(300px,86vw)] flex-col justify-between overflow-y-auto border-r border-[#E5DFD3] bg-[#FFFFFF] p-5 text-[#183D32] transition-transform duration-300 lg:w-[280px] lg:translate-x-0 lg:p-6 ${
+          mobileMenuOpen ? "translate-x-0" : "invisible -translate-x-full lg:visible"
         }`}
       >
         <div>
@@ -1059,14 +1102,14 @@ Tranquil Terrace Galle Team`;
           <div className="flex items-center justify-between border-b border-[#E5DFD3] pb-5">
             <a href="/" className="group block">
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#C8A45D]/40 bg-[#C8A45D]/10 font-serif text-lg font-bold text-[#C8A45D]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#C8A45D]/40 bg-[#C8A45D]/10 font-serif text-lg font-bold text-[#8A6A24]">
                   TT
                 </span>
                 <div>
                   <span className="block font-serif text-base tracking-wide text-[#183D32]">
                     Tranquil Terrace
                   </span>
-                  <span className="block text-[10px] uppercase tracking-[0.25em] text-[#C8A45D]">
+                  <span className="block text-[10px] uppercase tracking-[0.25em] text-[#8A6A24]">
                     Galle · Sri Lanka
                   </span>
                 </div>
@@ -1074,17 +1117,17 @@ Tranquil Terrace Galle Team`;
             </a>
             <button
               onClick={() => setMobileMenuOpen(false)}
-              className="rounded-lg p-1.5 text-[#5A6660] hover:bg-[#F8F6F0] lg:hidden"
-              aria-label="Close menu"
+              className="flex h-11 w-11 items-center justify-center rounded-lg text-[#5A6660] hover:bg-[#F8F6F0] lg:hidden"
+              aria-label="Close navigation"
             >
-              <X size={20} />
+              <X size={22} />
             </button>
           </div>
 
           {/* Local Storage Engine Badge */}
           <div className="mt-5 rounded-xl border border-[#C8A45D]/20 bg-[#FFFFFF] p-3 text-xs">
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-2 text-[11px] font-medium text-[#C8A45D]">
+              <span className="flex items-center gap-2 text-[11px] font-medium text-[#8A6A24]">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C8A45D] opacity-75"></span>
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-[#C8A45D]"></span>
@@ -1115,8 +1158,7 @@ Tranquil Terrace Galle Team`;
                 <button
                   key={tab.id}
                   onClick={() => {
-                    setActiveTab(tab.id as DashboardTab);
-                    setMobileMenuOpen(false);
+                    goToTab(tab.id as DashboardTab);
                   }}
                   className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-all ${
                     isActive
@@ -1161,7 +1203,7 @@ Tranquil Terrace Galle Team`;
             <span className="truncate">Host: {displayName}</span>
             <a
               href={authHref}
-              className="flex items-center gap-1.5 text-xs text-[#C8A45D] hover:underline"
+              className="flex items-center gap-1.5 text-xs text-[#8A6A24] hover:underline"
             >
               <LogOut size={13} /> Sign Out
             </a>
@@ -1174,27 +1216,35 @@ Tranquil Terrace Galle Team`;
       {/* ----------------------------------------------------------------------- */}
       <main className="min-h-screen lg:ml-[280px]">
         {/* Top Sticky Header */}
-        <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-[#E5DFD3] bg-[#FDFBF7]/90 px-6 backdrop-blur-xl sm:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-[#E5DFD3] bg-[#FDFBF7]/95 px-4 lg:h-20 backdrop-blur-xl sm:px-8">
           <div className="flex items-center gap-4">
-            <button
-              onClick={() => setMobileMenuOpen(true)}
-              className="rounded-xl border border-[#E5DFD3] p-2 text-[#183D32] hover:bg-[#F8F6F0] lg:hidden"
-              aria-label="Open navigation menu"
-            >
-              <Menu size={20} />
-            </button>
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#C8A45D]">
+              <p className="hidden text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8A6A24] lg:block">
                 Tranquil Terrace Admin
               </p>
-              <h1 className="font-serif text-xl sm:text-2xl text-[#183D32]">
-                {activeTab === "reservations" && "Reservation Management"}
-                {activeTab === "calendar" && "Multi-View Calendar"}
-                {activeTab === "ics-sync" && "OTA & iCalendar Synchronization"}
-                {activeTab === "financials" && "Financial Overview & Balance"}
-                {activeTab === "guests" && "Guest Directory & CRM"}
-                {activeTab === "analytics" && "Villa Performance Analytics"}
-                {activeTab === "backup" && "Database Backup & Restore"}
+              <h1 className="font-serif text-2xl text-[#183D32]">
+                <span className="lg:hidden">
+                  {({
+                    reservations: "Bookings",
+                    calendar: "Calendar",
+                    "ics-sync": "Booking sites",
+                    financials: "Payments",
+                    guests: "Guests",
+                    analytics: "Reports",
+                    backup: "Backup & settings",
+                  } as const)[activeTab]}
+                </span>
+                <span className="hidden lg:inline">
+                  {({
+                    reservations: "Reservation Management",
+                    calendar: "Multi-View Calendar",
+                    "ics-sync": "OTA & iCalendar Synchronization",
+                    financials: "Financial Overview & Balance",
+                    guests: "Guest Directory & CRM",
+                    analytics: "Villa Performance Analytics",
+                    backup: "Database Backup & Restore",
+                  } as const)[activeTab]}
+                </span>
               </h1>
             </div>
           </div>
@@ -1204,7 +1254,7 @@ Tranquil Terrace Galle Team`;
             <div className="flex items-center rounded-xl border border-[#E5DFD3] bg-[#F8F6F0] p-1">
               <button
                 onClick={() => setCurrency("LKR")}
-                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                className={`min-h-9 rounded-lg px-3 py-1 text-xs font-semibold transition-all lg:min-h-0 lg:px-2.5 ${
                   currency === "LKR"
                     ? "bg-[#C8A45D] text-[#131514] shadow"
                     : "text-[#5A6660] hover:text-[#183D32]"
@@ -1214,7 +1264,7 @@ Tranquil Terrace Galle Team`;
               </button>
               <button
                 onClick={() => setCurrency("USD")}
-                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                className={`min-h-9 rounded-lg px-3 py-1 text-xs font-semibold transition-all lg:min-h-0 lg:px-2.5 ${
                   currency === "USD"
                     ? "bg-[#C8A45D] text-[#131514] shadow"
                     : "text-[#5A6660] hover:text-[#183D32]"
@@ -1235,20 +1285,20 @@ Tranquil Terrace Galle Team`;
 
             <button
               onClick={() => openNewBookingModal()}
-              className="flex items-center gap-2 rounded-xl bg-[#C8A45D] px-4 py-2 text-xs font-semibold text-[#131514] hover:bg-[#DFBF7A] transition-colors"
+              className="hidden items-center gap-2 rounded-xl bg-[#C8A45D] px-4 py-2 text-xs font-semibold text-[#131514] hover:bg-[#DFBF7A] transition-colors lg:flex"
             >
-              <Plus size={16} /> <span className="hidden sm:inline">Add Booking</span>
+              <Plus size={16} /> <span>Add Booking</span>
             </button>
           </div>
         </header>
 
         {/* Content Container */}
-        <div className="mx-auto max-w-7xl p-5 sm:p-8">
+        <div className="mx-auto max-w-7xl p-4 sm:p-8">
           {/* Module 11/10: Prominent Local Browser Storage Disclosure Banner */}
           {!noticeDismissed && (
-            <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-[#C8A45D]/30 bg-[#FFFFFF] p-5 sm:flex-row sm:items-center sm:justify-between shadow-lg">
+            <div className="mb-6 hidden flex-col gap-3 rounded-2xl border border-[#C8A45D]/30 bg-[#FFFFFF] p-5 md:flex sm:flex-row sm:items-center sm:justify-between shadow-lg">
               <div className="flex items-start gap-3.5">
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#C8A45D]/15 text-[#C8A45D]">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#C8A45D]/15 text-[#8A6A24]">
                   <ShieldAlert size={18} />
                 </span>
                 <div>
@@ -1263,7 +1313,7 @@ Tranquil Terrace Galle Team`;
               <div className="flex items-center gap-2.5 self-end sm:self-auto shrink-0">
                 <button
                   onClick={handleExportJsonBackup}
-                  className="rounded-xl border border-[#C8A45D]/40 bg-[#C8A45D]/10 px-3.5 py-1.5 text-xs font-medium text-[#C8A45D] hover:bg-[#C8A45D]/20 transition-colors"
+                  className="rounded-xl border border-[#C8A45D]/40 bg-[#C8A45D]/10 px-3.5 py-1.5 text-xs font-medium text-[#8A6A24] hover:bg-[#C8A45D]/20 transition-colors"
                 >
                   Export Backup
                 </button>
@@ -1340,11 +1390,11 @@ Tranquil Terrace Galle Team`;
           {activeTab === "reservations" && (
             <div className="space-y-6">
               {/* Summary Cards */}
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="tt-stats grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
                 <div className="rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-5 shadow-sm">
                   <div className="flex items-center justify-between text-[#5A6660]">
                     <span className="text-xs uppercase tracking-wider">Total Bookings</span>
-                    <CalendarDays size={18} className="text-[#C8A45D]" />
+                    <CalendarDays size={18} className="text-[#8A6A24]" />
                   </div>
                   <div className="mt-3 font-serif text-3xl font-medium text-[#183D32]">
                     {bookings.length}
@@ -1377,44 +1427,48 @@ Tranquil Terrace Galle Team`;
                 <div className="rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-5 shadow-sm">
                   <div className="flex items-center justify-between text-[#5A6660]">
                     <span className="text-xs uppercase tracking-wider">Total Collected</span>
-                    <CircleDollarSign size={18} className="text-[#C8A45D]" />
+                    <CircleDollarSign size={18} className="text-[#8A6A24]" />
                   </div>
-                  <div className="mt-3 font-serif text-3xl font-medium text-[#C8A45D]">
+                  <div className="mt-3 font-serif text-3xl font-medium text-[#8A6A24]">
                     {formatMoney(financialSummary.paidRevenueLKR)}
                   </div>
                   <p className="mt-2 text-[11px] text-[#7A8882]">Gross advance payments</p>
                 </div>
               </div>
 
+              <ListViewChips bookings={bookings} value={listView} onChange={setListView} />
+
               {/* Reservations Table Box */}
-              <div className="overflow-hidden rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] shadow-xl">
+              <div className="md:overflow-hidden md:rounded-2xl md:border md:border-[#E5DFD3] md:bg-[#FFFFFF] md:shadow-xl">
                 {/* Search & Filter Header */}
-                <div className="flex flex-col gap-4 border-b border-[#E5DFD3] p-5 lg:flex-row lg:items-center lg:justify-between">
-                  <div>
+                <div className="mb-4 flex flex-col gap-4 md:mb-0 md:border-b md:border-[#E5DFD3] md:p-5 lg:flex-row lg:items-center lg:justify-between">
+                  <div className="hidden md:block">
                     <h2 className="font-serif text-xl text-[#183D32]">Reservation Records</h2>
                     <p className="text-xs text-[#5A6660]">
                       Showing {filteredBookings.length} of {bookings.length} reservations
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="flex gap-2.5 md:flex-wrap md:items-center">
                     {/* Search */}
-                    <div className="flex items-center gap-2 rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] px-3 py-1.5">
+                    <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-[#E5DFD3] bg-white px-3 md:flex-none md:bg-[#FDFBF7] md:py-1.5">
                       <Search size={15} className="text-[#5A6660]" />
                       <input
                         type="text"
                         placeholder="Search guest, phone, ref..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-48 bg-transparent text-xs text-[#183D32] placeholder-zinc-500 outline-none"
+                        aria-label="Search bookings"
+                        className="w-full bg-transparent md:w-48 text-xs text-[#183D32] placeholder-zinc-500 outline-none"
                       />
                     </div>
 
                     {/* Villa Filter */}
                     <select
+                      aria-label="Filter by villa"
                       value={villaFilter}
                       onChange={(e) => setVillaFilter(e.target.value as any)}
-                      className="rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] px-3 py-2 text-xs text-[#183D32] outline-none"
+                      className="rounded-xl border border-[#E5DFD3] bg-white md:bg-[#FDFBF7] px-3 py-2 text-xs text-[#183D32] outline-none"
                     >
                       <option value="all">All Villas</option>
                       <option value="Araliya">Villa Araliya</option>
@@ -1425,7 +1479,8 @@ Tranquil Terrace Galle Team`;
                     <select
                       value={statusFilter}
                       onChange={(e) => setStatusFilter(e.target.value)}
-                      className="rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] px-3 py-2 text-xs text-[#183D32] outline-none"
+                      aria-label="Filter by status"
+                      className="hidden md:block rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] px-3 py-2 text-xs text-[#183D32] outline-none"
                     >
                       <option value="all">All Statuses</option>
                       {bookingStatuses.map((s) => (
@@ -1438,15 +1493,28 @@ Tranquil Terrace Galle Team`;
                     {/* CSV Export */}
                     <button
                       onClick={handleExportCsv}
-                      className="flex items-center gap-1.5 rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] px-3.5 py-2 text-xs font-semibold text-[#183D32] hover:text-[#183D32] transition-colors"
+                      className="hidden md:flex items-center gap-1.5 rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] px-3.5 py-2 text-xs font-semibold text-[#183D32] hover:text-[#183D32] transition-colors"
                     >
                       <Download size={14} /> CSV
                     </button>
                   </div>
                 </div>
 
+                <BookingCards
+                  bookings={filterForPhone(filteredBookings, listView)}
+                  loading={loading}
+                  conflictIds={conflictIds}
+                  money={formatMoney}
+                  onEdit={openEditBookingModal}
+                  onStatus={handleQuickStatusChange}
+                  onPayment={openPaymentModal}
+                  onMessage={openMessageGenerator}
+                  onInvoice={setInvoiceModalBooking}
+                  onDelete={setDeleteConfirmId}
+                />
+
                 {/* Table */}
-                <div className="overflow-x-auto">
+                <div className="hidden overflow-x-auto md:block">
                   <table className="w-full min-w-[980px] text-left text-xs">
                     <thead className="border-b border-[#E5DFD3] bg-[#FDFBF7]/60 text-[10px] uppercase tracking-wider text-[#5A6660]">
                       <tr>
@@ -1499,7 +1567,7 @@ Tranquil Terrace Galle Team`;
                                   onClick={() => openEditBookingModal(b)}
                                   className="text-left group"
                                 >
-                                  <span className="block font-medium text-[#183D32] group-hover:text-[#C8A45D] transition-colors">
+                                  <span className="block font-medium text-[#183D32] group-hover:text-[#8A6A24] transition-colors">
                                     {b.guestName}
                                   </span>
                                   <span className="block text-[11px] text-[#7A8882]">
@@ -1515,7 +1583,7 @@ Tranquil Terrace Galle Team`;
 
                               {/* Villa */}
                               <td className="px-4 py-4">
-                                <span className="inline-flex rounded-lg border border-[#C8A45D]/30 bg-[#C8A45D]/10 px-2.5 py-1 text-[11px] font-medium text-[#C8A45D]">
+                                <span className="inline-flex rounded-lg border border-[#C8A45D]/30 bg-[#C8A45D]/10 px-2.5 py-1 text-[11px] font-medium text-[#8A6A24]">
                                   Villa {b.villaName}
                                 </span>
                               </td>
@@ -1601,7 +1669,7 @@ Tranquil Terrace Galle Team`;
                                   <button
                                     onClick={() => openMessageGenerator(b)}
                                     title="Open WhatsApp & Email Generator"
-                                    className="rounded-lg border border-[#E5DFD3] p-1.5 text-[#5A6660] hover:border-[#C8A45D]/40 hover:text-[#C8A45D] transition-colors"
+                                    className="rounded-lg border border-[#E5DFD3] p-1.5 text-[#5A6660] hover:border-[#C8A45D]/40 hover:text-[#8A6A24] transition-colors"
                                   >
                                     <MessageSquare size={14} />
                                   </button>
@@ -1610,7 +1678,7 @@ Tranquil Terrace Galle Team`;
                                   <button
                                     onClick={() => setInvoiceModalBooking(b)}
                                     title="Generate 5-Star PDF Invoice"
-                                    className="rounded-lg border border-[#E5DFD3] p-1.5 text-[#5A6660] hover:border-[#C8A45D]/40 hover:text-[#C8A45D] transition-colors"
+                                    className="rounded-lg border border-[#E5DFD3] p-1.5 text-[#5A6660] hover:border-[#C8A45D]/40 hover:text-[#8A6A24] transition-colors"
                                   >
                                     <Printer size={14} />
                                   </button>
@@ -1651,34 +1719,34 @@ Tranquil Terrace Galle Team`;
           {activeTab === "calendar" && (
             <div className="space-y-6">
               {/* Calendar Controls Bar */}
-              <div className="flex flex-col gap-4 rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-5 sm:flex-row sm:items-center sm:justify-between shadow-lg">
+              <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:rounded-2xl md:border md:border-[#E5DFD3] md:bg-[#FFFFFF] md:p-5 md:shadow-lg">
                 {/* Villa Filter Tabs */}
                 <div className="flex items-center rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] p-1">
                   {(["All", "Araliya", "Olu"] as const).map((v) => (
                     <button
                       key={v}
                       onClick={() => setCalendarVilla(v)}
-                      className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition-all ${
+                      className={`min-h-10 flex-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all md:min-h-0 md:flex-none md:px-4 ${
                         calendarVilla === v
                           ? "bg-[#C8A45D] text-[#131514] shadow"
                           : "text-[#5A6660] hover:text-[#183D32]"
                       }`}
                     >
-                      {v === "All" ? "All Villas" : `Villa ${v}`}
+                      {v === "All" ? "All Villas" : <><span className="hidden md:inline">Villa </span>{v}</>}
                     </button>
                   ))}
                 </div>
 
                 {/* Month Navigation */}
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 md:gap-3">
                   <button
                     onClick={prevMonth}
-                    className="rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] p-2 text-[#183D32] hover:border-[#C8A45D]/40 hover:text-[#183D32] transition-colors"
+                    className="rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] p-3 md:p-2 text-[#183D32] hover:border-[#C8A45D]/40 hover:text-[#183D32] transition-colors"
                     aria-label="Previous Month"
                   >
                     <ChevronLeft size={16} />
                   </button>
-                  <span className="font-serif text-lg font-medium text-[#183D32] min-w-44 text-center">
+                  <span className="font-serif flex-1 text-xl font-medium text-[#183D32] text-center md:min-w-44 md:flex-none md:text-lg">
                     {new Date(calendarYear, calendarMonth, 1).toLocaleDateString("en-US", {
                       month: "long",
                       year: "numeric",
@@ -1686,14 +1754,14 @@ Tranquil Terrace Galle Team`;
                   </span>
                   <button
                     onClick={nextMonth}
-                    className="rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] p-2 text-[#183D32] hover:border-[#C8A45D]/40 hover:text-[#183D32] transition-colors"
+                    className="rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] p-3 md:p-2 text-[#183D32] hover:border-[#C8A45D]/40 hover:text-[#183D32] transition-colors"
                     aria-label="Next Month"
                   >
                     <ChevronRight size={16} />
                   </button>
                   <button
                     onClick={goToToday}
-                    className="rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] px-3 py-2 text-xs font-semibold text-[#183D32] hover:border-[#C8A45D]/40 hover:text-[#183D32] transition-colors"
+                    className="rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] min-h-11 px-3 py-2 text-xs md:min-h-0 font-semibold text-[#183D32] hover:border-[#C8A45D]/40 hover:text-[#183D32] transition-colors"
                   >
                     Today
                   </button>
@@ -1701,8 +1769,8 @@ Tranquil Terrace Galle Team`;
               </div>
 
               {/* Status Color Legend */}
-              <div className="flex flex-wrap items-center gap-4 text-[11px] text-[#5A6660]">
-                <span className="font-semibold text-[#7A8882] uppercase tracking-wider text-[10px]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-[#5A6660]">
+                <span className="hidden md:inline font-semibold text-[#7A8882] uppercase tracking-wider text-[10px]">
                   Status Guide:
                 </span>
                 <span className="flex items-center gap-1.5">
@@ -1726,13 +1794,13 @@ Tranquil Terrace Galle Team`;
               <div className="overflow-hidden rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] shadow-xl">
                 {/* Day Headers (Mon to Sun) */}
                 <div className="grid grid-cols-7 border-b border-[#E5DFD3] bg-[#FDFBF7]/70 text-center text-xs font-semibold uppercase tracking-wider text-[#5A6660] py-3">
-                  <span>Mon</span>
-                  <span>Tue</span>
-                  <span>Wed</span>
-                  <span>Thu</span>
-                  <span>Fri</span>
-                  <span>Sat</span>
-                  <span>Sun</span>
+                  <span>M<span className="hidden md:inline">on</span></span>
+                  <span>T<span className="hidden md:inline">ue</span></span>
+                  <span>W<span className="hidden md:inline">ed</span></span>
+                  <span>T<span className="hidden md:inline">hu</span></span>
+                  <span>F<span className="hidden md:inline">ri</span></span>
+                  <span>S<span className="hidden md:inline">at</span></span>
+                  <span>S<span className="hidden md:inline">un</span></span>
                 </div>
 
                 {/* Day Cells */}
@@ -1765,16 +1833,16 @@ Tranquil Terrace Galle Team`;
                             openNewBookingModal(cell.dateStr);
                           }
                         }}
-                        className={`group relative min-h-[110px] p-2 transition-colors cursor-pointer ${
+                        className={`group relative min-h-[60px] p-1 md:min-h-[110px] md:p-2 transition-colors cursor-pointer ${
                           !cell.isCurrentMonth
                             ? "bg-[#FDFBF7]/40 text-zinc-600"
                             : "hover:bg-[#F8F6F0]/40"
                         } ${isToday ? "ring-1 ring-[#C8A45D]/60 bg-[#C8A45D]/5" : ""}`}
                       >
                         {/* Day Number Header */}
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-center md:justify-between">
                           <span
-                            className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium ${
+                            className={`flex h-7 w-7 md:h-6 md:w-6 items-center justify-center rounded-full text-xs font-medium ${
                               isToday
                                 ? "bg-[#C8A45D] font-bold text-[#131514]"
                                 : cell.isCurrentMonth
@@ -1788,7 +1856,7 @@ Tranquil Terrace Galle Team`;
                           {hasDayConflict && (
                             <span
                               title="Double Booking Conflict on this date!"
-                              className="flex items-center gap-1 rounded bg-rose-500/20 px-1 py-0.5 text-[9px] font-bold text-rose-700 border border-rose-500/30"
+                              className="hidden items-center gap-1 rounded bg-rose-500/20 px-1 py-0.5 md:flex text-[9px] font-bold text-rose-700 border border-rose-500/30"
                             >
                               <AlertTriangle size={10} /> Conflict
                             </span>
@@ -1796,7 +1864,7 @@ Tranquil Terrace Galle Team`;
                         </div>
 
                         {/* Booking Badges */}
-                        <div className="mt-1.5 space-y-1">
+                        <div className="mt-0.5 flex justify-center gap-0.5 md:mt-1.5 md:block md:space-y-1">
                           {dayBookings.map((b) => (
                             <div
                               key={b.id}
@@ -1804,7 +1872,7 @@ Tranquil Terrace Galle Team`;
                                 e.stopPropagation();
                                 openEditBookingModal(b);
                               }}
-                              className={`truncate rounded px-1.5 py-0.5 text-[10px] font-medium border transition-transform hover:scale-[1.02] ${
+                              className={`pointer-events-none flex h-5 min-w-5 items-center justify-center truncate rounded px-1 text-[10px] font-medium border md:pointer-events-auto md:block md:h-auto md:px-1.5 md:py-0.5 transition-transform hover:scale-[1.02] ${
                                 b.status === "confirmed"
                                   ? "border-emerald-500/40 bg-emerald-50 text-emerald-900"
                                   : b.status === "checked_in"
@@ -1814,10 +1882,10 @@ Tranquil Terrace Galle Team`;
                                   : "border-amber-500/40 bg-amber-50 text-amber-900"
                               }`}
                             >
-                              <span className="font-semibold text-[#C8A45D] mr-1">
-                                {b.villaName[0]}:
+                              <span className="font-bold md:mr-1">
+                                {b.villaName[0]}<span className="hidden md:inline">:</span>
                               </span>
-                              {b.guestName}
+                              <span className="hidden md:inline">{b.guestName}</span>
                             </div>
                           ))}
                         </div>
@@ -1827,10 +1895,18 @@ Tranquil Terrace Galle Team`;
                 </div>
               </div>
 
+              <MonthAgenda
+                bookings={bookings}
+                year={calendarYear}
+                month={calendarMonth}
+                villa={calendarVilla}
+                onOpen={openEditBookingModal}
+              />
+
               {/* Day Click Popover Modal */}
               {selectedDayBookings && (
                 <div
-                  className="fixed inset-0 z-[70] grid place-items-center bg-[#070908]/75 p-4 backdrop-blur-sm"
+                  className="tt-sheet fixed inset-0 z-[70] grid place-items-center bg-[#070908]/75 p-4 backdrop-blur-sm"
                   onMouseDown={(e) => {
                     if (e.target === e.currentTarget) setSelectedDayBookings(null);
                   }}
@@ -1838,7 +1914,7 @@ Tranquil Terrace Galle Team`;
                   <div className="w-full max-w-lg rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-6 shadow-2xl">
                     <div className="flex items-center justify-between border-b border-[#E5DFD3] pb-4">
                       <div>
-                        <span className="text-[10px] uppercase tracking-wider text-[#C8A45D]">
+                        <span className="text-[10px] uppercase tracking-wider text-[#8A6A24]">
                           Daily Schedule
                         </span>
                         <h3 className="font-serif text-xl text-[#183D32]">
@@ -1850,6 +1926,7 @@ Tranquil Terrace Galle Team`;
                       </div>
                       <button
                         onClick={() => setSelectedDayBookings(null)}
+                        aria-label="Close"
                         className="rounded-lg p-1.5 text-[#5A6660] hover:bg-[#F8F6F0]"
                       >
                         <X size={18} />
@@ -1866,7 +1943,7 @@ Tranquil Terrace Galle Team`;
                             <span className="font-serif text-base text-[#183D32]">
                               {b.guestName}
                             </span>
-                            <span className="rounded-md border border-[#C8A45D]/30 bg-[#C8A45D]/10 px-2 py-0.5 text-xs text-[#C8A45D]">
+                            <span className="rounded-md border border-[#C8A45D]/30 bg-[#C8A45D]/10 px-2 py-0.5 text-xs text-[#8A6A24]">
                               Villa {b.villaName}
                             </span>
                           </div>
@@ -1883,7 +1960,7 @@ Tranquil Terrace Galle Team`;
                                   setSelectedDayBookings(null);
                                   openMessageGenerator(b);
                                 }}
-                                className="text-xs text-[#C8A45D] hover:underline"
+                                className="text-xs text-[#8A6A24] hover:underline"
                               >
                                 WhatsApp
                               </button>
@@ -1928,15 +2005,15 @@ Tranquil Terrace Galle Team`;
               {/* Manual RFC 5545 Sync Notice Banner */}
               <div className="rounded-2xl border border-[#C8A45D]/30 bg-[#FFFFFF] p-6 shadow-xl">
                 <div className="flex items-start gap-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#C8A45D]/15 text-[#C8A45D]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#C8A45D]/15 text-[#8A6A24]">
                     <RefreshCw size={22} />
                   </span>
                   <div>
                     <h2 className="font-serif text-xl text-[#183D32]">
-                      Manual RFC 5545 iCalendar Synchronization
+                      Calendar files for booking sites
                     </h2>
                     <p className="mt-1 text-xs text-[#5A6660] leading-relaxed">
-                      Manual RFC 5545 ICS sync. No external backend required. Tranquil Terrace enables universal calendar importing and exporting compatible with Booking.com, Airbnb, and Agoda right from your browser.
+                      Move bookings between this dashboard and Booking.com, Airbnb or Agoda with .ics calendar files. This does not update by itself: repeat it when bookings change.
                     </p>
                   </div>
                 </div>
@@ -1947,7 +2024,7 @@ Tranquil Terrace Galle Team`;
                 {/* Left: Inbound ICS Import */}
                 <div className="rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-6 shadow-xl space-y-4">
                   <div className="border-b border-[#E5DFD3] pb-4">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#C8A45D]">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#8A6A24]">
                       Inbound Channel Sync
                     </span>
                     <h3 className="font-serif text-lg text-[#183D32]">
@@ -1998,7 +2075,7 @@ Tranquil Terrace Galle Team`;
                       type="file"
                       accept=".ics,text/calendar"
                       onChange={handleFileUploadIcs}
-                      className="w-full rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] p-2 text-xs text-[#5A6660] file:mr-3 file:rounded-lg file:border-0 file:bg-[#C8A45D]/15 file:px-3 file:py-1 file:text-xs file:font-semibold file:text-[#C8A45D]"
+                      className="w-full rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] p-2 text-xs text-[#5A6660] file:mr-3 file:rounded-lg file:border-0 file:bg-[#C8A45D]/15 file:px-3 file:py-1 file:text-xs file:font-semibold file:text-[#8A6A24]"
                     />
                   </div>
 
@@ -2029,7 +2106,7 @@ Tranquil Terrace Galle Team`;
                 <div className="rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-6 shadow-xl space-y-5 flex flex-col justify-between">
                   <div>
                     <div className="border-b border-[#E5DFD3] pb-4">
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-[#C8A45D]">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-[#8A6A24]">
                         Outbound Channel Sync
                       </span>
                       <h3 className="font-serif text-lg text-[#183D32]">
@@ -2055,7 +2132,7 @@ Tranquil Terrace Galle Team`;
                             downloadIcsFile("tranquil-terrace-araliya.ics", content);
                             showToast("Downloaded tranquil-terrace-araliya.ics");
                           }}
-                          className="flex items-center gap-1.5 rounded-xl border border-[#C8A45D]/40 bg-[#C8A45D]/10 px-3.5 py-2 text-xs font-medium text-[#C8A45D] hover:bg-[#C8A45D]/20 transition-colors"
+                          className="flex items-center gap-1.5 rounded-xl border border-[#C8A45D]/40 bg-[#C8A45D]/10 px-3.5 py-2 text-xs font-medium text-[#8A6A24] hover:bg-[#C8A45D]/20 transition-colors"
                         >
                           <Download size={14} /> Export Araliya .ics
                         </button>
@@ -2075,7 +2152,7 @@ Tranquil Terrace Galle Team`;
                             downloadIcsFile("tranquil-terrace-olu.ics", content);
                             showToast("Downloaded tranquil-terrace-olu.ics");
                           }}
-                          className="flex items-center gap-1.5 rounded-xl border border-[#C8A45D]/40 bg-[#C8A45D]/10 px-3.5 py-2 text-xs font-medium text-[#C8A45D] hover:bg-[#C8A45D]/20 transition-colors"
+                          className="flex items-center gap-1.5 rounded-xl border border-[#C8A45D]/40 bg-[#C8A45D]/10 px-3.5 py-2 text-xs font-medium text-[#8A6A24] hover:bg-[#C8A45D]/20 transition-colors"
                         >
                           <Download size={14} /> Export Olu .ics
                         </button>
@@ -2164,7 +2241,7 @@ Tranquil Terrace Galle Team`;
                                       list.map((it, i) => (i === idx ? { ...it, selected: checked } : it))
                                     );
                                   }}
-                                  className="rounded border-[#E5DFD3] bg-[#FDFBF7] text-[#C8A45D]"
+                                  className="rounded border-[#E5DFD3] bg-[#FDFBF7] text-[#8A6A24]"
                                 />
                               </td>
                               <td className="px-4 py-3 font-medium text-[#183D32]">
@@ -2205,7 +2282,7 @@ Tranquil Terrace Galle Team`;
           {activeTab === "financials" && (
             <div className="space-y-6">
               {/* Financial Summary KPI Cards */}
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="tt-stats grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
                 <div className="rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-5">
                   <span className="text-xs uppercase tracking-wider text-[#5A6660]">Total Gross Revenue</span>
                   <div className="mt-2 font-serif text-3xl font-medium text-[#183D32]">
@@ -2232,7 +2309,7 @@ Tranquil Terrace Galle Team`;
 
                 <div className="rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-5">
                   <span className="text-xs uppercase tracking-wider text-[#5A6660]">Exchange Rate Active</span>
-                  <div className="mt-2 font-serif text-2xl font-medium text-[#C8A45D]">
+                  <div className="mt-2 font-serif text-2xl font-medium text-[#8A6A24]">
                     1 USD = {USD_EXCHANGE_RATE} LKR
                   </div>
                   <p className="mt-2 text-[11px] text-[#7A8882]">Standard hospitality conversion</p>
@@ -2241,19 +2318,20 @@ Tranquil Terrace Galle Team`;
 
               {/* Pending Balances Settlement Table */}
               <div className="overflow-hidden rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] shadow-xl">
-                <div className="border-b border-[#E5DFD3] p-5 flex items-center justify-between">
+                <div className="border-b border-[#E5DFD3] p-4 md:p-5 flex items-center justify-between">
                   <div>
                     <h3 className="font-serif text-xl text-[#183D32]">Guest Balance & Payment Ledger</h3>
                     <p className="text-xs text-[#5A6660]">
                       Track advance deposits, unpaid bookings, and balance settlement.
                     </p>
                   </div>
-                  <div className="text-xs text-[#5A6660]">
+                  <div className="hidden text-xs text-[#5A6660] md:block">
                     Showing {bookings.filter((b) => b.status !== "cancelled").length} active bookings
                   </div>
                 </div>
 
-                <div className="overflow-x-auto">
+                <PaymentCards bookings={bookings} money={formatMoney} onPayment={openPaymentModal} />
+                <div className="hidden overflow-x-auto md:block">
                   <table className="w-full text-left text-xs">
                     <thead className="border-b border-[#E5DFD3] bg-[#FDFBF7] text-[10px] uppercase tracking-wider text-[#5A6660]">
                       <tr>
@@ -2315,7 +2393,7 @@ Tranquil Terrace Galle Team`;
                               <td className="px-5 py-3 text-right">
                                 <button
                                   onClick={() => openPaymentModal(b)}
-                                  className="rounded-xl border border-[#C8A45D]/40 bg-[#C8A45D]/10 px-3 py-1.5 text-xs font-semibold text-[#C8A45D] hover:bg-[#C8A45D]/20 transition-colors"
+                                  className="rounded-xl border border-[#C8A45D]/40 bg-[#C8A45D]/10 px-3 py-1.5 text-xs font-semibold text-[#8A6A24] hover:bg-[#C8A45D]/20 transition-colors"
                                 >
                                   Record Payment
                                 </button>
@@ -2352,13 +2430,23 @@ Tranquil Terrace Galle Team`;
                       placeholder="Search name, phone, email..."
                       value={guestSearchQuery}
                       onChange={(e) => setGuestSearchQuery(e.target.value)}
-                      className="w-56 bg-transparent text-xs text-[#183D32] placeholder-zinc-500 outline-none"
+                      aria-label="Search guests"
+                      className="w-full bg-transparent md:w-56 text-xs text-[#183D32] placeholder-zinc-500 outline-none"
                     />
                   </div>
                 </div>
 
+                <GuestCards
+                  guests={aggregatedGuests}
+                  money={formatMoney}
+                  onNotes={(g) => {
+                    setEditingGuestNotes(g);
+                    setGuestNotesInput(g.notes || "");
+                  }}
+                />
+
                 {/* Guests Table */}
-                <div className="overflow-x-auto">
+                <div className="hidden overflow-x-auto md:block">
                   <table className="w-full min-w-[850px] text-left text-xs">
                     <thead className="border-b border-[#E5DFD3] bg-[#FDFBF7] text-[10px] uppercase tracking-wider text-[#5A6660]">
                       <tr>
@@ -2403,7 +2491,7 @@ Tranquil Terrace Galle Team`;
                                   {g.totalBookings} stay{g.totalBookings === 1 ? "" : "s"}
                                 </span>
                               </td>
-                              <td className="px-4 py-4 font-serif text-sm font-medium text-[#C8A45D]">
+                              <td className="px-4 py-4 font-serif text-sm font-medium text-[#8A6A24]">
                                 {formatMoney(g.totalSpentLKR)}
                               </td>
                               <td className="px-4 py-4 text-[#5A6660]">
@@ -2433,7 +2521,7 @@ Tranquil Terrace Galle Team`;
                                       href={`mailto:${g.email}?subject=${encodeURIComponent(
                                         "Tranquil Terrace Galle - Guest Inquiry"
                                       )}`}
-                                      className="flex items-center gap-1 rounded-lg border border-[#C8A45D]/40 bg-[#C8A45D]/10 px-2.5 py-1.5 text-xs text-[#C8A45D] hover:bg-[#C8A45D]/20 transition-colors"
+                                      className="flex items-center gap-1 rounded-lg border border-[#C8A45D]/40 bg-[#C8A45D]/10 px-2.5 py-1.5 text-xs text-[#8A6A24] hover:bg-[#C8A45D]/20 transition-colors"
                                     >
                                       <Mail size={13} /> Email
                                     </a>
@@ -2469,7 +2557,7 @@ Tranquil Terrace Galle Team`;
           {activeTab === "analytics" && (
             <div className="space-y-6">
               {/* Analytics Metric Cards */}
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="tt-stats grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
                 <div className="rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-5">
                   <span className="text-xs uppercase tracking-wider text-[#5A6660]">Total Bookings</span>
                   <div className="mt-2 font-serif text-3xl font-medium text-[#183D32]">
@@ -2492,7 +2580,7 @@ Tranquil Terrace Galle Team`;
 
                 <div className="rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-5">
                   <span className="text-xs uppercase tracking-wider text-[#5A6660]">Average Daily Rate (ADR)</span>
-                  <div className="mt-2 font-serif text-3xl font-medium text-[#C8A45D]">
+                  <div className="mt-2 font-serif text-3xl font-medium text-[#8A6A24]">
                     {formatMoney(analyticsData.adrLkr)}
                   </div>
                   <p className="mt-2 text-[11px] text-[#7A8882]">Per occupied villa night</p>
@@ -2516,15 +2604,31 @@ Tranquil Terrace Galle Team`;
                       Revenue and booked nights breakdown over the last 6 months.
                     </p>
                   </div>
-                  <span className="text-xs text-[#C8A45D] font-medium">Currency: {currency}</span>
+                  <span className="text-xs text-[#8A6A24] font-medium">Currency: {currency}</span>
                 </div>
 
-                <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                <ul className="mt-4 space-y-3 md:hidden">
+                  {analyticsData.monthlyTrends.map((m) => (
+                    <li key={m.label}>
+                      <div className="flex items-baseline justify-between gap-3 text-sm">
+                        <span className="font-semibold text-[#183D32]">{m.label}</span>
+                        <span className="text-[#5A6660]">{m.nights} nights · <span className="font-semibold text-[#183D32]">{formatMoney(m.revenue)}</span></span>
+                      </div>
+                      <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[#EFE9DC]">
+                        <div
+                          className="h-full rounded-full bg-[#B38F46]"
+                          style={{ width: `${Math.round((m.revenue / analyticsData.maxMonthlyRevenue) * 100)}%` }}
+                        />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6 hidden md:grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
                   {analyticsData.monthlyTrends.map((m, idx) => {
                     const heightPercent = Math.max(12, Math.round((m.revenue / analyticsData.maxMonthlyRevenue) * 100));
                     return (
                       <div key={idx} className="flex flex-col items-center justify-end h-64 p-3 rounded-xl bg-[#FDFBF7] border border-[#E5DFD3]">
-                        <span className="text-[11px] font-semibold text-[#C8A45D] mb-1">
+                        <span className="text-[11px] font-semibold text-[#8A6A24] mb-1">
                           {formatMoney(m.revenue)}
                         </span>
                         <div className="w-full flex items-end justify-center h-40">
@@ -2639,7 +2743,7 @@ Tranquil Terrace Galle Team`;
               <div className="rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-6 shadow-xl">
                 <div className="flex items-center justify-between border-b border-[#E5DFD3] pb-4">
                   <div>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#C8A45D]">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#8A6A24]">
                       Database Health
                     </span>
                     <h3 className="font-serif text-xl text-[#183D32]">Supabase Database Diagnostics</h3>
@@ -2682,7 +2786,7 @@ Tranquil Terrace Galle Team`;
                   <div className="space-y-3 pt-2">
                     <button
                       onClick={handleExportJsonBackup}
-                      className="flex w-full items-center justify-between rounded-xl border border-[#C8A45D]/40 bg-[#C8A45D]/10 px-4 py-3 text-xs font-semibold text-[#C8A45D] hover:bg-[#C8A45D]/20 transition-colors"
+                      className="flex w-full items-center justify-between rounded-xl border border-[#C8A45D]/40 bg-[#C8A45D]/10 px-4 py-3 text-xs font-semibold text-[#8A6A24] hover:bg-[#C8A45D]/20 transition-colors"
                     >
                       <span className="flex items-center gap-2">
                         <FileDown size={16} /> Download Full JSON Backup (.json)
@@ -2716,7 +2820,7 @@ Tranquil Terrace Galle Team`;
                       type="file"
                       accept=".json,application/json"
                       onChange={handleSelectBackupFile}
-                      className="w-full rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] p-2 text-xs text-[#5A6660] file:mr-3 file:rounded-lg file:border-0 file:bg-[#C8A45D]/15 file:px-3 file:py-1 file:text-xs file:font-semibold file:text-[#C8A45D]"
+                      className="w-full rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] p-2 text-xs text-[#5A6660] file:mr-3 file:rounded-lg file:border-0 file:bg-[#C8A45D]/15 file:px-3 file:py-1 file:text-xs file:font-semibold file:text-[#8A6A24]"
                     />
 
                     {backupValidation && (
@@ -2738,7 +2842,7 @@ Tranquil Terrace Galle Team`;
                                   name="restoreMode"
                                   checked={backupRestoreMode === "merge"}
                                   onChange={() => setBackupRestoreMode("merge")}
-                                  className="text-[#C8A45D]"
+                                  className="text-[#8A6A24]"
                                 />
                                 <span>Merge with existing</span>
                               </label>
@@ -2748,7 +2852,7 @@ Tranquil Terrace Galle Team`;
                                   name="restoreMode"
                                   checked={backupRestoreMode === "replace"}
                                   onChange={() => setBackupRestoreMode("replace")}
-                                  className="text-[#C8A45D]"
+                                  className="text-[#8A6A24]"
                                 />
                                 <span className="text-rose-700">Replace entire DB</span>
                               </label>
@@ -2838,12 +2942,20 @@ Tranquil Terrace Galle Team`;
         </div>
       </main>
 
+      <BottomNav
+        active={activeTab}
+        inquiries={bookings.filter((b) => b.status === "inquiry").length}
+        onSelect={goToTab}
+        onAdd={() => openNewBookingModal()}
+        onMore={() => setMobileMenuOpen(true)}
+      />
+
       {/* ----------------------------------------------------------------------- */}
       {/* MODAL 1: ADD / EDIT BOOKING                                            */}
       {/* ----------------------------------------------------------------------- */}
       {bookingModalOpen && (
         <div
-          className="fixed inset-0 z-[80] grid place-items-center bg-black/45 p-4 backdrop-blur-sm"
+          className="tt-sheet fixed inset-0 z-[80] grid place-items-center bg-black/45 p-4 backdrop-blur-sm"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setBookingModalOpen(false);
           }}
@@ -2855,7 +2967,7 @@ Tranquil Terrace Galle Team`;
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-[#E5DFD3] pb-4">
               <div>
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#C8A45D]">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#8A6A24]">
                   {editingBooking ? `Reference: ${editingBooking.reference}` : "New Reservation"}
                 </span>
                 <h3 className="font-serif text-2xl text-[#183D32]">
@@ -3038,7 +3150,7 @@ Tranquil Terrace Galle Team`;
               <div className="sm:col-span-2 text-xs text-[#5A6660] bg-[#FDFBF7] p-3 rounded-xl border border-[#E5DFD3] flex items-center justify-between">
                 <span>
                   Stay Duration:{" "}
-                  <strong className="text-[#C8A45D]">
+                  <strong className="text-[#8A6A24]">
                     {stayLength(bookingForm)}
                   </strong>
                 </span>
@@ -3171,7 +3283,7 @@ Tranquil Terrace Galle Team`;
             </div>
 
             {/* Modal Actions */}
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#E5DFD3]">
+            <div className="tt-sheet-actions flex items-center justify-end gap-3 pt-4 border-t border-[#E5DFD3]">
               <button
                 type="button"
                 onClick={() => setBookingModalOpen(false)}
@@ -3198,15 +3310,15 @@ Tranquil Terrace Galle Team`;
       {/* ----------------------------------------------------------------------- */}
       {invoiceModalBooking && (
         <div
-          className="fixed inset-0 z-[90] grid place-items-center bg-[#070908]/85 p-4 backdrop-blur-md overflow-y-auto"
+          className="fixed inset-0 z-[90] grid items-start justify-items-center bg-[#070908]/85 p-0 sm:p-4 backdrop-blur-md overflow-y-auto"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setInvoiceModalBooking(null);
           }}
         >
-          <div className="my-8 w-full max-w-3xl rounded-2xl border border-[#E5DFD3] bg-white text-zinc-900 shadow-2xl p-8 sm:p-10 invoice-printable">
+          <div className="min-h-dvh w-full max-w-3xl border border-[#E5DFD3] bg-white text-zinc-900 shadow-2xl p-5 sm:my-8 sm:min-h-0 sm:rounded-2xl sm:p-10 invoice-printable">
             {/* Modal Top Actions (Hidden in Print) */}
-            <div className="no-print mb-6 flex items-center justify-between border-b border-zinc-200 pb-4">
-              <span className="text-xs font-semibold text-[#7A8882] uppercase tracking-wider">
+            <div className="no-print mb-6 flex items-center justify-end sm:justify-between border-b border-zinc-200 pb-4">
+              <span className="hidden sm:inline text-xs font-semibold text-[#5A6660] uppercase tracking-wider">
                 Luxury Printable Invoice
               </span>
               <div className="flex items-center gap-3">
@@ -3218,6 +3330,7 @@ Tranquil Terrace Galle Team`;
                 </button>
                 <button
                   onClick={() => setInvoiceModalBooking(null)}
+                  aria-label="Close"
                   className="rounded-lg p-2 text-[#7A8882] hover:bg-zinc-100"
                 >
                   <X size={18} />
@@ -3386,7 +3499,7 @@ Tranquil Terrace Galle Team`;
       {/* ----------------------------------------------------------------------- */}
       {messageModalBooking && (
         <div
-          className="fixed inset-0 z-[85] grid place-items-center bg-black/45 p-4 backdrop-blur-sm"
+          className="tt-sheet fixed inset-0 z-[85] grid place-items-center bg-black/45 p-4 backdrop-blur-sm"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setMessageModalBooking(null);
           }}
@@ -3394,7 +3507,7 @@ Tranquil Terrace Galle Team`;
           <div className="w-full max-w-xl rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-[#E5DFD3] pb-3">
               <div>
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#C8A45D]">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#8A6A24]">
                   Message Generator
                 </span>
                 <h3 className="font-serif text-xl text-[#183D32]">
@@ -3403,6 +3516,7 @@ Tranquil Terrace Galle Team`;
               </div>
               <button
                 onClick={() => setMessageModalBooking(null)}
+                aria-label="Close"
                 className="rounded-lg p-1.5 text-[#5A6660] hover:bg-[#F8F6F0]"
               >
                 <X size={18} />
@@ -3447,7 +3561,7 @@ Tranquil Terrace Galle Team`;
             </div>
 
             {/* Quick Actions */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E5DFD3]">
+            <div className="tt-message-actions flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E5DFD3]">
               <button
                 onClick={handleCopyMessage}
                 className="flex items-center gap-1.5 rounded-xl border border-[#E5DFD3] bg-[#FDFBF7] px-4 py-2.5 text-xs font-semibold text-[#183D32] hover:text-[#183D32]"
@@ -3460,7 +3574,7 @@ Tranquil Terrace Galle Team`;
                 {messageModalBooking.email && (
                   <button
                     onClick={() => handleSendEmail(messageModalBooking.email, messageModalBooking.reference)}
-                    className="flex items-center gap-1.5 rounded-xl border border-[#C8A45D]/40 bg-[#C8A45D]/10 px-3.5 py-2.5 text-xs font-semibold text-[#C8A45D] hover:bg-[#C8A45D]/20 transition-colors"
+                    className="flex items-center gap-1.5 rounded-xl border border-[#C8A45D]/40 bg-[#C8A45D]/10 px-3.5 py-2.5 text-xs font-semibold text-[#8A6A24] hover:bg-[#C8A45D]/20 transition-colors"
                   >
                     <Mail size={14} /> Open Email
                   </button>
@@ -3485,7 +3599,7 @@ Tranquil Terrace Galle Team`;
       {/* ----------------------------------------------------------------------- */}
       {paymentModalBooking && (
         <div
-          className="fixed inset-0 z-[85] grid place-items-center bg-black/45 p-4 backdrop-blur-sm"
+          className="tt-sheet fixed inset-0 z-[85] grid place-items-center bg-black/45 p-4 backdrop-blur-sm"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setPaymentModalBooking(null);
           }}
@@ -3493,13 +3607,14 @@ Tranquil Terrace Galle Team`;
           <div className="w-full max-w-md rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-[#E5DFD3] pb-3">
               <div>
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#C8A45D]">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#8A6A24]">
                   Payment Ledger
                 </span>
                 <h3 className="font-serif text-xl text-[#183D32]">Record Guest Payment</h3>
               </div>
               <button
                 onClick={() => setPaymentModalBooking(null)}
+                aria-label="Close"
                 className="rounded-lg p-1.5 text-[#5A6660] hover:bg-[#F8F6F0]"
               >
                 <X size={18} />
@@ -3514,7 +3629,7 @@ Tranquil Terrace Galle Team`;
                 Reference: <strong className="text-[#183D32]">{paymentModalBooking.reference}</strong>
               </p>
               <p>
-                Total Invoiced: <strong className="text-[#C8A45D]">{formatMoney(paymentModalBooking.totalAmount)}</strong>
+                Total Invoiced: <strong className="text-[#8A6A24]">{formatMoney(paymentModalBooking.totalAmount)}</strong>
               </p>
             </div>
 
@@ -3585,7 +3700,7 @@ Tranquil Terrace Galle Team`;
       {/* ----------------------------------------------------------------------- */}
       {editingGuestNotes && (
         <div
-          className="fixed inset-0 z-[85] grid place-items-center bg-black/45 p-4 backdrop-blur-sm"
+          className="tt-sheet fixed inset-0 z-[85] grid place-items-center bg-black/45 p-4 backdrop-blur-sm"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setEditingGuestNotes(null);
           }}
@@ -3593,13 +3708,14 @@ Tranquil Terrace Galle Team`;
           <div className="w-full max-w-md rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-[#E5DFD3] pb-3">
               <div>
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#C8A45D]">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#8A6A24]">
                   Guest Preferences
                 </span>
                 <h3 className="font-serif text-xl text-[#183D32]">{editingGuestNotes.name}</h3>
               </div>
               <button
                 onClick={() => setEditingGuestNotes(null)}
+                aria-label="Close"
                 className="rounded-lg p-1.5 text-[#5A6660] hover:bg-[#F8F6F0]"
               >
                 <X size={18} />
@@ -3655,7 +3771,7 @@ Tranquil Terrace Galle Team`;
       {/* MODAL 6: DELETE RESERVATION CONFIRMATION                                */}
       {/* ----------------------------------------------------------------------- */}
       {clearDialogOpen && (
-        <div className="fixed inset-0 z-[95] grid place-items-center bg-black/45 p-4 backdrop-blur-sm">
+        <div className="tt-sheet fixed inset-0 z-[95] grid place-items-center bg-black/45 p-4 backdrop-blur-sm">
           <div role="dialog" aria-modal="true" aria-labelledby="clear-title" className="w-full max-w-sm rounded-2xl border border-rose-200 bg-white p-6 shadow-2xl space-y-4">
             <h3 id="clear-title" className="font-serif text-lg font-bold text-rose-800">Delete all bookings and guests?</h3>
             <label className="block text-xs text-[#5A6660]">
@@ -3685,7 +3801,7 @@ Tranquil Terrace Galle Team`;
 
       {deleteConfirmId && (
         <div
-          className="fixed inset-0 z-[95] grid place-items-center bg-black/45 p-4 backdrop-blur-sm"
+          className="tt-sheet fixed inset-0 z-[95] grid place-items-center bg-black/45 p-4 backdrop-blur-sm"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setDeleteConfirmId(null);
           }}
@@ -3696,7 +3812,7 @@ Tranquil Terrace Galle Team`;
               <h3 className="font-serif text-lg font-bold">Delete Reservation?</h3>
             </div>
             <p className="text-xs text-[#183D32]">
-              Are you sure you want to delete this reservation ? This action cannot be undone.
+              Are you sure you want to delete this reservation? This action cannot be undone.
             </p>
             <div className="flex justify-end gap-2 pt-2">
               <button
