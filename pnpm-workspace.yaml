@@ -19,3 +19,11 @@ verifyDepsBeforeRun: false
 optimisticRepeatInstall: false
 overrides:
   miniflare>sharp: 0.35.4
+  # Security fixes for indirect packages, within the same major version
+  "@babel/core@7": ^7.29.6
+  baseline-browser-mapping@2: ^2.11.0
+  browserslist@4: ^4.28.7
+  es-toolkit@1: ^1.53.1
+  semver@6: ^6.3.2
+  source-map-js@1: ^1.2.2
+  ws@8: ^8.23.0
