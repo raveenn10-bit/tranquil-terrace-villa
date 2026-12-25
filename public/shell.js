@@ -20,6 +20,7 @@
     menu.classList.toggle("is-open", open);
     burger.setAttribute("aria-expanded", String(open));
     burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    document.documentElement.classList.toggle("tv-menu-open", open);
     document.documentElement.style.overflow = open ? "hidden" : "";
     others().forEach((el) => { el.inert = open; });
   };

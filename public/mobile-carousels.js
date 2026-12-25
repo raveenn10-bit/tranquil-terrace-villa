@@ -341,16 +341,13 @@
 
   const CAROUSEL_TARGETS = [
     { sel: ".meta-villas-grid", itemSel: ".meta-villa-card" },
-    { sel: ".dual-villas-carousel", itemSel: ".named-villa" },
     { sel: ".booking-amenities-container", itemSel: ".booking-amenity-cat" },
     { sel: ".meta-amenities-grid", itemSel: ".meta-amenity-card" },
     { sel: ".luxury-packages-grid", itemSel: ".luxury-package-card" },
     { sel: ".special-offers-grid", itemSel: ".special-offer-card" },
     { sel: ".experience-marquee-track", itemSel: ".experience-marquee-card:not(:nth-child(n+5))" },
-    { sel: ".gallery-grid", itemSel: ".gallery-item" },
     { sel: ".meta-reviews-grid", itemSel: ".meta-review-card" },
     { sel: ".review-marquee-track", itemSel: ".review-marquee-card:not(:nth-child(n+9))" },
-    { sel: ".guide-grid", itemSel: "article" },
     { sel: ".meta-instagram-grid", itemSel: ".meta-insta-card" }
   ];
 

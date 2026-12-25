@@ -6,8 +6,8 @@
   --tv-gold: #ffe9a8;
   --tv-violet: #2c1d5c;
   --tv-mint: #d3eee9;
-  --tv-display: "Yeseva One", Georgia, serif;
-  --tv-text: "Mulish", Verdana, sans-serif;
+  --tv-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --tv-text: "Plus Jakarta Sans", system-ui, sans-serif;
   --tv-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -19,6 +19,16 @@
   color: var(--tv-ink);
   font-family: var(--tv-text);
   transition: transform 0.45s var(--tv-ease), box-shadow 0.3s;
+}
+/* On iPhones the page shows between the status bar and the header: cover that strip */
+.tv-bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 90px;
+  background: #fff;
 }
 .tv-bar.is-up { box-shadow: 0 6px 24px rgba(42, 27, 46, 0.08); }
 .tv-bar.is-hidden { transform: translateY(-105%); }
@@ -113,18 +123,19 @@
   clip-path: circle(150% at calc(100% - 40px) 34px);
   transition: clip-path 0.7s var(--tv-ease), visibility 0s;
 }
-.tv-menu nav { display: flex; flex-direction: column; }
-.tv-menu nav a {
+.tv-links { display: flex; flex-direction: column; }
+.tv-links a {
   color: #fff;
   text-decoration: none;
-  font: 400 clamp(29px, 8.6vw, 38px)/1.15 var(--tv-display);
+  font: 600 clamp(27px, 7.8vw, 34px)/1.2 var(--tv-display);
+  letter-spacing: -0.015em;
   padding: 9px 0;
   opacity: 0;
   transform: translateX(36px);
   transition: opacity 0.5s, transform 0.6s var(--tv-ease);
 }
-.tv-menu.is-open nav a { opacity: 1; transform: none; transition-delay: calc(0.14s + var(--i) * 0.05s); }
-.tv-menu nav a[aria-current] { color: var(--tv-gold); }
+.tv-menu.is-open .tv-links a { opacity: 1; transform: none; transition-delay: calc(0.14s + var(--i) * 0.05s); }
+.tv-links a[aria-current] { color: var(--tv-gold); }
 .tv-menu-foot { display: grid; gap: 10px; }
 .tv-menu-foot a {
   display: block;
@@ -137,6 +148,9 @@
   color: var(--tv-ink);
 }
 .tv-menu-foot a + a { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5); }
+
+/* Nothing floats over the open menu */
+.tv-menu-open :is(.meta-floating-whatsapp, .tt-wa-tooltip, .luxury-audio-toggle, [class*="sticky-book"], [class*="mobile-sticky"], .tv-dock) { display: none !important; }
 
 @media (max-width: 960px) {
   .tv-nav { display: none; }
@@ -151,5 +165,5 @@
 .tv-menu a:focus-visible { outline-color: var(--tv-gold); }
 
 @media (prefers-reduced-motion: reduce) {
-  .tv-bar, .tv-menu, .tv-menu nav a, .tv-burger span { transition: none !important; }
+  .tv-bar, .tv-menu, .tv-links a, .tv-burger span { transition: none !important; }
 }

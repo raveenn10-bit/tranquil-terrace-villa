@@ -27,8 +27,8 @@
   --color-gold-dark: #A6823C;
   --color-border-light: rgba(42, 27, 46, 0.08);
   --color-border-dark: rgba(255, 255, 255, 0.12);
-  --font-editorial: "Yeseva One", Georgia, serif;
-  --font-ui: "Mulish", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-editorial: "Plus Jakarta Sans", Georgia, serif;
+  --font-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.04);
   --shadow-card: 0 16px 40px -10px rgba(42, 27, 46, 0.08);
   --shadow-float: 0 25px 60px -15px rgba(0, 0, 0, 0.22);
@@ -148,7 +148,7 @@ header.compact {
 .luxury-nav-link {
   color: #2a1b2e;
   text-decoration: none;
-  font-family: "Mulish", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -249,7 +249,7 @@ header.compact .luxury-crest-svg {
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  font-family: "Mulish", -apple-system, sans-serif;
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
   font-size: 11px;
   letter-spacing: 0.14em;
   font-weight: 500;
@@ -290,7 +290,7 @@ header.compact .luxury-crest-svg {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: "Mulish", -apple-system, sans-serif;
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
   font-size: 11px;
   letter-spacing: 0.14em;
   font-weight: 500;
@@ -414,7 +414,7 @@ header.compact .luxury-crest-svg {
     background: #2a1b2e;
     color: #fffaec;
     border: 1px solid #8a5a00;
-    font-family: "Mulish", -apple-system, sans-serif;
+    font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.16em;
@@ -485,7 +485,7 @@ header.compact .luxury-crest-svg {
 }
 
 .drawer-eyebrow {
-  font-family: "Mulish", -apple-system, sans-serif;
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.22em;
@@ -561,7 +561,7 @@ header.compact .luxury-crest-svg {
   padding: 1rem 0;
   color: #2a1b2e;
   text-decoration: none;
-  font-family: "Yeseva One", Georgia, serif;
+  font-family: "Plus Jakarta Sans", Georgia, serif;
   font-size: 1.35rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -597,7 +597,7 @@ header.compact .luxury-crest-svg {
   text-decoration: none;
   padding: 0.95rem 1.8rem;
   border-radius: 9999px;
-  font-family: "Mulish", -apple-system, sans-serif;
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -619,7 +619,7 @@ header.compact .luxury-crest-svg {
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  font-family: "Mulish", -apple-system, sans-serif;
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
   font-size: 11px;
   letter-spacing: 0.14em;
   color: rgba(37, 40, 36, 0.7);
@@ -642,7 +642,7 @@ header.compact .luxury-crest-svg {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-family: "Mulish", -apple-system, sans-serif;
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
   font-size: 11px;
   color: rgba(37, 40, 36, 0.75);
   text-decoration: none;
@@ -1204,7 +1204,7 @@ body.luxury-drawer-open {
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  font-family: var(--font-ui, "Mulish", sans-serif);
+  font-family: var(--font-ui, "Plus Jakarta Sans", sans-serif);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -1331,7 +1331,7 @@ body.luxury-drawer-open {
 }
 
 .platform-card-name {
-  font-family: var(--font-ui, "Mulish", sans-serif);
+  font-family: var(--font-ui, "Plus Jakarta Sans", sans-serif);
   font-size: 0.86rem;
   font-weight: 700;
   color: #2a1b2e;
@@ -1348,7 +1348,7 @@ body.luxury-drawer-open {
 }
 
 .platform-card-sub {
-  font-family: var(--font-ui, "Mulish", sans-serif);
+  font-family: var(--font-ui, "Plus Jakarta Sans", sans-serif);
   font-size: 0.7rem;
   font-weight: 500;
   color: #68705C;
@@ -3616,7 +3616,7 @@ body.luxury-drawer-open {
 body.page-inner {
   background: #fffaec !important;
   color: #2a1b2e !important;
-  font-family: var(--font-ui, "Mulish", sans-serif) !important;
+  font-family: var(--font-ui, "Plus Jakarta Sans", sans-serif) !important;
 }
 
 /* Inner Page Hero Sections */
@@ -3634,7 +3634,7 @@ body.page-inner {
 }
 
 .page-inner .inner-hero h1 {
-  font-family: var(--font-editorial, "Yeseva One", Georgia, serif) !important;
+  font-family: var(--font-editorial, "Plus Jakarta Sans", Georgia, serif) !important;
   font-size: clamp(48px, 5.2vw, 76px) !important;
   line-height: 1.05 !important;
   color: #2a1b2e !important;
@@ -3650,7 +3650,7 @@ body.page-inner {
 }
 
 .page-inner .inner-copy .eyebrow {
-  font-family: var(--font-ui, "Mulish", sans-serif) !important;
+  font-family: var(--font-ui, "Plus Jakarta Sans", sans-serif) !important;
   font-size: 0.72rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.22em !important;
@@ -3661,7 +3661,7 @@ body.page-inner {
 }
 
 .page-inner .inner-copy .body-copy {
-  font-family: var(--font-ui, "Mulish", sans-serif) !important;
+  font-family: var(--font-ui, "Plus Jakarta Sans", sans-serif) !important;
   font-size: 1rem !important;
   line-height: 1.8 !important;
   color: #4a3a4f !important;
@@ -3688,7 +3688,7 @@ body.page-inner {
   position: absolute !important;
   left: 8% !important;
   bottom: 22px !important;
-  font-family: var(--font-ui, "Mulish", sans-serif) !important;
+  font-family: var(--font-ui, "Plus Jakarta Sans", sans-serif) !important;
   font-size: 0.68rem !important;
   font-weight: 600 !important;
   letter-spacing: 0.18em !important;
@@ -3727,7 +3727,7 @@ body.page-inner {
 }
 
 .page-inner .availability-intro span:last-child {
-  font-family: var(--font-editorial, "Yeseva One", serif) !important;
+  font-family: var(--font-editorial, "Plus Jakarta Sans", serif) !important;
   font-size: 1.3rem !important;
   font-weight: 600 !important;
   color: #2a1b2e !important;
@@ -3736,7 +3736,7 @@ body.page-inner {
 }
 
 .page-inner .availability label {
-  font-family: var(--font-ui, "Mulish", sans-serif) !important;
+  font-family: var(--font-ui, "Plus Jakarta Sans", sans-serif) !important;
   font-size: 0.68rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.12em !important;
@@ -3750,7 +3750,7 @@ body.page-inner {
 
 .page-inner .availability input,
 .page-inner .availability select {
-  font-family: var(--font-ui, "Mulish", sans-serif) !important;
+  font-family: var(--font-ui, "Plus Jakarta Sans", sans-serif) !important;
   font-size: 0.9rem !important;
   font-weight: 600 !important;
   color: #2a1b2e !important;
@@ -3763,7 +3763,7 @@ body.page-inner {
 .page-inner .availability .button {
   background: #8a5a00 !important;
   color: #2a1b2e !important;
-  font-family: var(--font-ui, "Mulish", sans-serif) !important;
+  font-family: var(--font-ui, "Plus Jakarta Sans", sans-serif) !important;
   font-size: 0.8rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.08em !important;
@@ -3827,7 +3827,7 @@ body.page-inner {
 
 .page-inner .title-row h2,
 .page-inner .section h2 {
-  font-family: var(--font-editorial, "Yeseva One", Georgia, serif) !important;
+  font-family: var(--font-editorial, "Plus Jakarta Sans", Georgia, serif) !important;
   font-size: clamp(38px, 4.2vw, 60px) !important;
   color: #2a1b2e !important;
   line-height: 1.1 !important;
@@ -3911,7 +3911,7 @@ body.page-inner {
 }
 
 .page-inner .villa-details h3 {
-  font-family: var(--font-editorial, "Yeseva One", serif) !important;
+  font-family: var(--font-editorial, "Plus Jakarta Sans", serif) !important;
   font-size: clamp(42px, 4vw, 56px) !important;
   color: #2a1b2e !important;
   line-height: 1.05 !important;
@@ -3951,7 +3951,7 @@ body.page-inner {
 }
 
 .page-inner .villa-facts li span {
-  font-family: var(--font-editorial, "Yeseva One", serif) !important;
+  font-family: var(--font-editorial, "Plus Jakarta Sans", serif) !important;
   font-size: 1.25rem !important;
   font-weight: 700 !important;
   color: #8a5a00 !important;
@@ -4074,7 +4074,7 @@ body.page-inner {
 }
 
 .page-inner .experience-card h3 {
-  font-family: var(--font-editorial, "Yeseva One", serif) !important;
+  font-family: var(--font-editorial, "Plus Jakarta Sans", serif) !important;
   font-size: 1.8rem !important;
   color: #2a1b2e !important;
   margin: 18px 0 10px !important;
@@ -4224,7 +4224,7 @@ body.page-inner {
 }
 
 .page-inner .faq-list summary {
-  font-family: var(--font-editorial, "Yeseva One", serif) !important;
+  font-family: var(--font-editorial, "Plus Jakarta Sans", serif) !important;
   font-size: 1.3rem !important;
   font-weight: 600 !important;
   color: #2a1b2e !important;
@@ -5517,7 +5517,7 @@ form.availability, .availability {
 }
 
 .meta-amenity-card h4 {
-  font-family: "Yeseva One", Georgia, serif !important;
+  font-family: "Plus Jakarta Sans", Georgia, serif !important;
   font-size: 1.35rem !important;
   font-weight: 600 !important;
   color: #2c1d5c !important;
@@ -5527,7 +5527,7 @@ form.availability, .availability {
 }
 
 .meta-amenity-card p {
-  font-family: "Mulish", -apple-system, sans-serif !important;
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif !important;
   font-size: 0.86rem !important;
   line-height: 1.6 !important;
   color: #556157 !important;
@@ -5557,7 +5557,7 @@ form.availability, .availability {
 }
 
 .meta-instagram-header-left h2 {
-  font-family: "Yeseva One", Georgia, serif !important;
+  font-family: "Plus Jakarta Sans", Georgia, serif !important;
   font-size: clamp(2.2rem, 3.8vw, 3.2rem) !important;
   font-weight: 500 !important;
   color: #2c1d5c !important;
@@ -5583,7 +5583,7 @@ form.availability, .availability {
   gap: 9px !important;
   background: linear-gradient(135deg, #8a5a00 0%, #B89248 100%) !important;
   color: #2c1d5c !important;
-  font-family: "Mulish", -apple-system, sans-serif !important;
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif !important;
   font-size: 0.88rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.04em !important;
@@ -5679,7 +5679,7 @@ form.availability, .availability {
 
 .insta-overlay-handle {
   color: #FFFFFF !important;
-  font-family: "Mulish", -apple-system, sans-serif !important;
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif !important;
   font-size: 0.72rem !important;
   font-weight: 600 !important;
   letter-spacing: 0.03em !important;
@@ -5703,7 +5703,7 @@ form.availability, .availability {
 }
 
 .meta-faq-container h2 {
-  font-family: "Yeseva One", Georgia, serif !important;
+  font-family: "Plus Jakarta Sans", Georgia, serif !important;
   font-size: clamp(2.2rem, 3.8vw, 3.2rem) !important;
   font-weight: 500 !important;
   color: #2c1d5c !important;
@@ -5750,7 +5750,7 @@ form.availability, .availability {
 }
 
 .meta-faq-question span:first-child {
-  font-family: "Yeseva One", Georgia, serif !important;
+  font-family: "Plus Jakarta Sans", Georgia, serif !important;
   font-size: 1.25rem !important;
   font-weight: 600 !important;
   color: #2c1d5c !important;
@@ -5794,7 +5794,7 @@ form.availability, .availability {
 }
 
 .meta-faq-answer p {
-  font-family: "Mulish", -apple-system, sans-serif !important;
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif !important;
   font-size: 0.92rem !important;
   line-height: 1.7 !important;
   color: #4A564C !important;
@@ -7008,7 +7008,7 @@ form.availability, .availability {
 h1.meta-hero-title,
 .hero .meta-hero-title {
   color: #FFFFFF !important;
-  font-family: var(--font-editorial, "Yeseva One", Georgia, serif) !important;
+  font-family: var(--font-editorial, "Plus Jakarta Sans", Georgia, serif) !important;
   font-weight: 500 !important;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 4px 28px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.9) !important;
   letter-spacing: -0.015em !important;
@@ -7018,7 +7018,7 @@ h1.meta-hero-title,
 .meta-hero-title em,
 h1.meta-hero-title em {
   color: #F8E2BE !important; /* Luminous warm champagne gold */
-  font-family: var(--font-editorial, "Yeseva One", Georgia, serif) !important;
+  font-family: var(--font-editorial, "Plus Jakarta Sans", Georgia, serif) !important;
   font-style: italic !important;
   font-weight: 400 !important;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 4px 28px rgba(0, 0, 0, 0.8) !important;
@@ -7073,7 +7073,7 @@ h1.meta-hero-title em {
   border: 1px solid rgba(212, 175, 55, 0.3);
   padding: 6px 16px;
   border-radius: 999px;
-  font-family: "Mulish", -apple-system, sans-serif;
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 2px;
@@ -7083,7 +7083,7 @@ h1.meta-hero-title em {
 }
 
 .not-found-title {
-  font-family: "Yeseva One", Georgia, serif;
+  font-family: "Plus Jakarta Sans", Georgia, serif;
   font-size: clamp(2.4rem, 5vw, 4.2rem);
   font-weight: 400;
   line-height: 1.15;
@@ -7099,7 +7099,7 @@ h1.meta-hero-title em {
 }
 
 .not-found-desc {
-  font-family: "Mulish", -apple-system, sans-serif;
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
   font-size: clamp(1rem, 1.8vw, 1.15rem);
   line-height: 1.6;
   color: rgba(250, 248, 245, 0.75);
@@ -7124,7 +7124,7 @@ h1.meta-hero-title em {
   color: #2a1b2e !important;
   padding: 14px 28px;
   border-radius: 999px;
-  font-family: "Mulish", -apple-system, sans-serif;
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
   font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 1px;
@@ -7149,7 +7149,7 @@ h1.meta-hero-title em {
   color: #fffaec !important;
   padding: 14px 28px;
   border-radius: 999px;
-  font-family: "Mulish", -apple-system, sans-serif;
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
   font-size: 0.88rem;
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -7173,7 +7173,7 @@ h1.meta-hero-title em {
   color: #fffaec !important;
   padding: 14px 24px;
   border-radius: 999px;
-  font-family: "Mulish", -apple-system, sans-serif;
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
   font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
@@ -7194,7 +7194,7 @@ h1.meta-hero-title em {
 }
 
 .not-found-dir-heading {
-  font-family: "Yeseva One", Georgia, serif;
+  font-family: "Plus Jakarta Sans", Georgia, serif;
   font-size: 1.6rem;
   font-weight: 500;
   color: #fffaec;
@@ -7228,7 +7228,7 @@ h1.meta-hero-title em {
 }
 
 .not-found-card-num {
-  font-family: "Mulish", sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
   color: #D4AF37;
@@ -7237,7 +7237,7 @@ h1.meta-hero-title em {
 }
 
 .not-found-card h3 {
-  font-family: "Yeseva One", Georgia, serif;
+  font-family: "Plus Jakarta Sans", Georgia, serif;
   font-size: 1.3rem;
   font-weight: 600;
   color: #fffaec;
@@ -7246,7 +7246,7 @@ h1.meta-hero-title em {
 }
 
 .not-found-card p {
-  font-family: "Mulish", sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 0.85rem;
   line-height: 1.5;
   color: rgba(250, 248, 245, 0.65);
@@ -7255,7 +7255,7 @@ h1.meta-hero-title em {
 }
 
 .not-found-card-link {
-  font-family: "Mulish", sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 0.8rem;
   font-weight: 700;
   color: #C5A880;

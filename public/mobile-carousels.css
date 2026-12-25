@@ -356,7 +356,7 @@ html, body {
 
   .booking-cat-title {
     font-size: 1.15rem !important;
-    font-family: var(--font-editorial, "Yeseva One", serif) !important;
+    font-family: var(--font-editorial, "Plus Jakarta Sans", serif) !important;
     color: #2a1b2e !important;
     gap: 8px !important;
     margin: 0 0 16px !important;
@@ -421,7 +421,7 @@ html, body {
   }
 
   .pkg-card-title {
-    font-family: var(--font-editorial, "Yeseva One", serif) !important;
+    font-family: var(--font-editorial, "Plus Jakarta Sans", serif) !important;
     font-size: 1.65rem !important;
     color: #2a1b2e !important;
     margin: 0 0 8px !important;
@@ -597,7 +597,7 @@ html, body {
   }
 
   .offer-card-body h3 {
-    font-family: var(--font-editorial, "Yeseva One", serif) !important;
+    font-family: var(--font-editorial, "Plus Jakarta Sans", serif) !important;
     font-size: 1.5rem !important;
     color: #2a1b2e !important;
     margin: 0 0 6px !important;
@@ -657,7 +657,7 @@ html, body {
   }
 
   .card-body h3 {
-    font-family: var(--font-editorial, "Yeseva One", serif) !important;
+    font-family: var(--font-editorial, "Plus Jakarta Sans", serif) !important;
     font-size: 1.55rem !important;
     color: #2a1b2e !important;
     margin: 0 0 8px !important;
@@ -783,7 +783,7 @@ html, body {
   }
 
   .guide-grid > article > span {
-    font-family: var(--font-editorial, "Yeseva One", serif) !important;
+    font-family: var(--font-editorial, "Plus Jakarta Sans", serif) !important;
     font-size: 2.2rem !important;
     font-weight: 700 !important;
     color: #8a5a00 !important;
@@ -793,7 +793,7 @@ html, body {
   }
 
   .guide-grid > article h3 {
-    font-family: var(--font-editorial, "Yeseva One", serif) !important;
+    font-family: var(--font-editorial, "Plus Jakarta Sans", serif) !important;
     font-size: 1.55rem !important;
     color: #2a1b2e !important;
     margin: 0 0 10px !important;
@@ -965,7 +965,7 @@ html, body {
 .review-marquee-card blockquote,
 .meta-review-quote {
   color: #2a1b2e !important;
-  font-family: var(--font-editorial, "Yeseva One", Georgia, serif) !important;
+  font-family: var(--font-editorial, "Plus Jakarta Sans", Georgia, serif) !important;
   font-size: 1.15rem !important;
   line-height: 1.6 !important;
   font-style: italic !important;
